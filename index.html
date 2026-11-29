@@ -7010,12 +7010,18 @@ window.nsewaCeoExportAuditTrail=function(){if(!rows.length){alert('Export गर
   };
 
   window.nsewaStoreUpdateOrder = async function(orderId, status) {
+    var allowedStatuses = ['CONFIRMED', 'DELIVERED', 'CANCELLED'];
+    status = String(status || '').toUpperCase();
+    if (!orderId || !allowedStatuses.includes(status)) { alert('अमान्य अर्डर अवस्था।'); return; }
     var sb = getSb();
+    if (!sb) { alert('Supabase जडान उपलब्ध छैन।'); return; }
     var note = prompt('अर्डर [' + status + '] को कैफियत लेख्नुहोस्:', 'Updated by CEO');
     if (note === null) return;
-    var res = await sb.from('nsewa_store_orders').update({ order_status: status, admin_note: note, updated_at: new Date().toISOString() }).eq('id', orderId);
-    if (res.error) alert('Error: ' + res.error.message);
-    else refreshStoreCenter();
+    try {
+      var res = await sb.from('nsewa_store_orders').update({ order_status: status, admin_note: String(note).slice(0, 500), updated_at: new Date().toISOString() }).eq('id', orderId);
+      if (res.error) alert('अर्डर अपडेट भएन। CEO अनुमति र अर्डर अवस्था जाँच्नुहोस्।');
+      else await refreshStoreCenter();
+    } catch (_) { alert('अर्डर अपडेट अहिले हुन सकेन। पछि फेरि प्रयास गर्नुहोस्।'); }
   };
 
   window.nsewaPrintOrderBill = function(orderId) {
@@ -7732,13 +7738,14 @@ window.nsewaCeoExportAuditTrail=function(){if(!rows.length){alert('Export गर
     if (!code) return;
     var sb = getSbV15();
     if (!sb) return;
-    var res = await sb.from('nsewa_store_coupons').select('*').eq('code', code).eq('is_active', true).single();
+    var res = await sb.from('nsewa_store_coupons').select('code,title,discount_value,is_active').eq('code', code).eq('is_active', true).maybeSingle();
     if (res.error || !res.data) {
       appliedCoupon = null;
-      showV15Toast('कुपन कोड मिलेन वा म्याद सकियो', true);
+      showV15Toast('कुपन कोड मिलेन वा म्याद सकियो।', true);
     } else {
-      appliedCoupon = res.data;
-      showV15Toast('कुपन ' + code + ' लागू भयो (' + res.data.discount_value + '% छुट)');
+      // The current public order RPC does not accept a coupon code. Never show a client-only discount as payable.
+      appliedCoupon = { code: String(res.data.code || '').slice(0, 40), title: String(res.data.title || '').slice(0, 80), discount_value: Number(res.data.discount_value) || 0, serverValidated: false };
+      showV15Toast('कुपन भेटियो; तर server-side checkout मा कुपन छुट जडान नभएकाले अहिले रकमबाट छुट घटाइएको छैन।', true);
     }
     openPubCheckoutModal();
   };
@@ -7749,12 +7756,13 @@ window.nsewaCeoExportAuditTrail=function(){if(!rows.length){alert('Export गर
     if (old) old.remove();
 
     var subTotal = pubCart.reduce(function(s, i) { return s + (i.price * i.qty); }, 0);
-    var discAmt = appliedCoupon ? Math.round(subTotal * (appliedCoupon.discount_value / 100)) : 0;
-    var grandTotal = Math.max(0, subTotal - discAmt);
+    // Server RPC recalculates authoritative prices and currently has no coupon argument.
+    var discAmt = 0;
+    var grandTotal = subTotal;
 
     var itemsHtml = pubCart.length ? pubCart.map(function(i, idx) {
       return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #1e293b;gap:8px;">' +
-        '<div style="flex:1;"><strong style="font-size:12px;color:#fff;">' + i.title + '</strong><div style="font-size:11px;color:#94a3b8;">रू. ' + i.price + ' प्रति थान</div></div>' +
+        '<div style="flex:1;"><strong style="font-size:12px;color:#fff;">' + window.nsewaEscapeHtml(i.title) + '</strong><div style="font-size:11px;color:#94a3b8;">रू. ' + Number(i.price || 0).toLocaleString('ne-NP') + ' प्रति थान</div></div>' +
         '<div style="display:flex;align-items:center;gap:5px;">' +
         '<button type="button" onclick="window.nsewaPubCartQty(' + idx + ',-1)" style="width:22px;height:22px;border:1px solid #475569;border-radius:5px;background:#1e293b;color:#fff;cursor:pointer;">-</button>' +
         '<span style="font-size:12px;font-weight:700;min-width:16px;text-align:center;">' + i.qty + '</span>' +
@@ -7772,11 +7780,11 @@ window.nsewaCeoExportAuditTrail=function(){if(!rows.length){alert('Export गर
       '<button type="button" onclick="document.getElementById(\'nsewa-pub-checkout-modal\').remove()" style="background:none;border:none;color:#94a3b8;font-size:18px;cursor:pointer;">✕</button></div>' +
       '<div style="max-height:190px;overflow-y:auto;margin:8px 0;">' + itemsHtml + '</div>' +
       '<div style="display:flex;gap:6px;margin-bottom:10px;">' +
-      '<input id="pub-coupon-input" type="text" placeholder="कुपन कोड (MERO10)" value="' + (appliedCoupon ? appliedCoupon.code : '') + '" style="flex:1;padding:7px 10px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:#fff;font-size:12px;" />' +
+      '<input id="pub-coupon-input" type="text" placeholder="कुपन कोड (MERO10)" value="' + (appliedCoupon ? window.nsewaEscapeHtml(appliedCoupon.code) : '') + '" style="flex:1;padding:7px 10px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:#fff;font-size:12px;" />' +
       '<button type="button" onclick="window.nsewaApplyPubCoupon()" style="padding:7px 12px;border:none;border-radius:8px;background:#7c3aed;color:#fff;font-size:12px;font-weight:700;cursor:pointer;">Apply</button></div>' +
       '<div style="padding:9px 11px;border-radius:9px;background:#1e293b;margin-bottom:10px;font-size:12px;">' +
       '<div style="display:flex;justify-content:space-between;"><span>उप-जम्मा (Subtotal):</span><span>रू. ' + subTotal + '</span></div>' +
-      (discAmt > 0 ? '<div style="display:flex;justify-content:space-between;color:#34d399;"><span>कुपन छुट:</span><span>- रू. ' + discAmt + '</span></div>' : '') +
+      (appliedCoupon ? '<div style="margin-top:5px;color:#fbbf24;font-size:11px;">कुपन भेटियो, तर server-side छुट सुविधा जडान नभएसम्म छुट रकम लागू हुँदैन।</div>' : '') +
       '<div style="display:flex;justify-content:space-between;font-size:14px;font-weight:800;color:#fbbf24;margin-top:4px;padding-top:4px;border-top:1px solid #334155;"><span>कुल भुक्तानी:</span><span>रू. ' + grandTotal + '</span></div></div>' +
       '<div style="display:grid;gap:7px;font-size:12px;">' +
       '<input id="pub-ord-name" type="text" placeholder="तपाईंको पूरा नाम *" style="padding:8px 10px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:#fff;" />' +
@@ -7800,46 +7808,77 @@ window.nsewaCeoExportAuditTrail=function(){if(!rows.length){alert('Export गर
       btn.disabled = true;
       btn.textContent = 'अर्डर पठाइँदैछ...';
       var sb = getSbV15();
-      var res = await sb.rpc('nsewa_public_place_order', {
-        p_customer_name: name, p_customer_phone: phone,
-        p_district: document.getElementById('pub-ord-dist').value.trim(),
-        p_address: addr, p_items: pubCart, p_total_amount: grandTotal,
-        p_payment_method: document.getElementById('pub-ord-pay').value
-      });
-
-      if (res.error) { showV15Toast('Error: ' + res.error.message, true); btn.disabled = false; btn.textContent = '✓ अर्डर पुष्टि गर्नुहोस्'; }
-      else {
+      if (!sb) { showV15Toast('Database जडान उपलब्ध छैन।', true); btn.disabled = false; btn.textContent = '✓ अर्डर पुष्टि गर्नुहोस्'; return; }
+      var paymentMethod = document.getElementById('pub-ord-pay')?.value || 'COD';
+      if (!['COD', 'ESEWA_STANDBY'].includes(paymentMethod)) { showV15Toast('भुक्तानी विधि मान्य छैन।', true); btn.disabled = false; btn.textContent = '✓ अर्डर पुष्टि गर्नुहोस्'; return; }
+      try {
+        var res = await sb.rpc('nsewa_public_place_order', {
+          p_customer_name: name, p_customer_phone: phone,
+          p_district: document.getElementById('pub-ord-dist').value.trim(),
+          p_address: addr, p_items: pubCart, p_total_amount: grandTotal,
+          p_payment_method: paymentMethod
+        });
+        if (res.error) { showV15Toast('अर्डर सुरक्षित हुन सकेन। सामानको स्टक र विवरण जाँचेर फेरि प्रयास गर्नुहोस्।', true); btn.disabled = false; btn.textContent = '✓ अर्डर पुष्टि गर्नुहोस्'; }
+        else {
         pubCart = []; appliedCoupon = null; updateCartCounter(); drawer.remove();
         alert('🎉 बधाई छ! अर्डर सफल भयो।\nOrder Code: ' + res.data + '\n(अर्डर ट्र्याक गर्न यो कोड सुरक्षित राख्नुहोस्)');
         loadPublicStorefront();
+        }
+      } catch (_) {
+        showV15Toast('अर्डर पठाउन अहिले समस्या भयो। कृपया फेरि प्रयास गर्नुहोस्।', true);
+        btn.disabled = false; btn.textContent = '✓ अर्डर पुष्टि गर्नुहोस्';
       }
     });
   };
 
-  // Live Order Progress Tracker Modal
+  // Live Order Progress Tracker — order code + matching customer phone required.
   window.nsewaTrackPublicOrder = async function() {
+    if (window.__nsewaTrackBusy) return;
     var code = prompt('तपाईंको Order Code लेख्नुहोस् (जस्तै: ORD-A1B2C3):');
     if (!code || code.trim().length < 4) return;
+    var phone = prompt('अर्डर गर्दा प्रयोग गरेको मोबाइल नम्बर लेख्नुहोस्:');
+    var normalizedPhone = String(phone || '').replace(/[^0-9]/g, '');
+    if (normalizedPhone.length < 7) { showV15Toast('सही मोबाइल नम्बर लेख्नुहोस्।', true); return; }
     var sb = getSbV15();
-    if (!sb) return;
-    var res = await sb.from('nsewa_store_orders').select('*').eq('order_code', code.trim().toUpperCase()).single();
-    if (res.error || !res.data) { showV15Toast('यो Order Code भेटिएन', true); return; }
-    var o = res.data;
-    var steps = ['PENDING', 'CONFIRMED', 'PACKED', 'SHIPPED', 'DELIVERED'];
-    var curIdx = Math.max(0, steps.indexOf(o.order_status));
-    var pct = o.order_status === 'CANCELLED' ? 0 : Math.round(((curIdx + 1) / steps.length) * 100);
-
-    var m = document.createElement('div');
-    m.id = 'nsewa-track-modal';
-    m.style.cssText = 'position:fixed;inset:0;background:rgba(2,6,23,0.85);z-index:999999;display:flex;align-items:center;justify-content:center;padding:16px;';
-    m.innerHTML =
-      '<div class="nsewa-modal-pop" style="width:100%;max-width:400px;background:#0f172a;border:1px solid #38bdf8;border-radius:14px;padding:18px;color:#f8fafc;">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong style="color:#38bdf8;">📦 Live Order Tracker</strong>' +
-      '<button type="button" onclick="document.getElementById(\'nsewa-track-modal\').remove()" style="background:none;border:none;color:#94a3b8;font-size:18px;cursor:pointer;">✕</button></div>' +
-      '<div style="font-size:13px;margin-bottom:8px;">Order Code: <strong>' + o.order_code + '</strong> · अवस्था: <strong style="color:#34d399;">' + o.order_status + '</strong></div>' +
-      '<div style="width:100%;height:8px;background:#1e293b;border-radius:999px;overflow:hidden;margin-bottom:10px;"><div style="width:' + pct + '%;height:100%;background:linear-gradient(90deg,#38bdf8,#10b981);"></div></div>' +
-      '<div style="font-size:12px;color:#cbd5e1;">ग्राहक: ' + o.customer_name + '<br>ठेगाना: ' + o.delivery_district + ', ' + o.delivery_address + '<br>कुल रकम: <strong>रू. ' + o.total_amount + '</strong></div></div>';
-    document.body.appendChild(m);
+    if (!sb) { showV15Toast('Database जडान उपलब्ध छैन।', true); return; }
+    window.__nsewaTrackBusy = true;
+    try {
+      var res = await sb.rpc('nsewa_public_track_order', {
+        p_order_code: code.trim().toUpperCase(), p_customer_phone: normalizedPhone
+      });
+      if (res.error || !res.data || typeof res.data !== 'object') {
+        showV15Toast('Order Code वा मोबाइल नम्बर मिलेन।', true); return;
+      }
+      var o = res.data;
+      var allowed = ['PENDING', 'CONFIRMED', 'PACKED', 'SHIPPED', 'DELIVERED', 'CANCELLED'];
+      var status = String(o.order_status || 'PENDING').toUpperCase();
+      if (!allowed.includes(status)) status = 'PENDING';
+      var steps = ['PENDING', 'CONFIRMED', 'PACKED', 'SHIPPED', 'DELIVERED'];
+      var curIdx = steps.indexOf(status);
+      var pct = status === 'CANCELLED' ? 0 : Math.round(((Math.max(0, curIdx) + 1) / steps.length) * 100);
+      var amount = Number(o.total_amount);
+      var amountText = Number.isFinite(amount) ? amount.toLocaleString('ne-NP') : '—';
+      var dateText = function(value) { var d = value ? new Date(value) : null; return d && !isNaN(d.getTime()) ? d.toLocaleString('ne-NP') : '—'; };
+      var safe = function(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function(c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+      document.getElementById('nsewa-track-modal')?.remove();
+      var m = document.createElement('div');
+      m.id = 'nsewa-track-modal';
+      m.style.cssText = 'position:fixed;inset:0;background:rgba(2,6,23,0.85);z-index:999999;display:flex;align-items:center;justify-content:center;padding:16px;';
+      m.innerHTML =
+        '<div class="nsewa-modal-pop" style="width:100%;max-width:400px;background:#0f172a;border:1px solid #38bdf8;border-radius:14px;padding:18px;color:#f8fafc;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong style="color:#38bdf8;">📦 Live Order Tracker</strong>' +
+        '<button type="button" data-close-track style="background:none;border:none;color:#94a3b8;font-size:18px;cursor:pointer;" aria-label="Close">✕</button></div>' +
+        '<div style="font-size:13px;margin-bottom:8px;">Order Code: <strong>' + safe(o.order_code) + '</strong> · अवस्था: <strong style="color:#34d399;">' + safe(status) + '</strong></div>' +
+        '<div style="width:100%;height:8px;background:#1e293b;border-radius:999px;overflow:hidden;margin-bottom:10px;"><div style="width:' + pct + '%;height:100%;background:linear-gradient(90deg,#38bdf8,#10b981);"></div></div>' +
+        '<div style="font-size:12px;color:#cbd5e1;">कुल रकम: <strong>रू. ' + safe(amountText) + '</strong><br>अर्डर मिति: ' + safe(dateText(o.created_at)) + '<br>अन्तिम अपडेट: ' + safe(dateText(o.updated_at)) + '</div></div>';
+      document.body.appendChild(m);
+      m.querySelector('[data-close-track]')?.addEventListener('click', function() { m.remove(); });
+      m.addEventListener('click', function(event) { if (event.target === m) m.remove(); });
+    } catch (e) {
+      showV15Toast('अर्डर विवरण अहिले प्राप्त भएन। कृपया पछि फेरि प्रयास गर्नुहोस्।', true);
+    } finally {
+      window.__nsewaTrackBusy = false;
+    }
   };
 
   window.nsewaSetPubSearch = function(query) {
@@ -8211,17 +8250,26 @@ window.nsewaCeoExportAuditTrail=function(){if(!rows.length){alert('Export गर
     var sb = getSbV24();
     if (!banner || !sb) return;
     try {
-      var res = await sb.from('nsewa_store_coupons').select('*').eq('is_active', true).order('created_at', { ascending: false }).limit(1);
-      var c = (res.data && res.data) ? res.data : null;
+      var res = await sb.from('nsewa_store_coupons').select('code,title,discount_value,is_active').eq('is_active', true).order('created_at', { ascending: false }).limit(1);
+      var c = (res.data && res.data.length) ? res.data[0] : null;
       if (c) {
+        var offerTitle = window.nsewaEscapeHtml(String(c.title || '').slice(0, 90));
+        var offerCode = String(c.code || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+        var offerDiscount = Number(c.discount_value);
+        if (!offerCode || !Number.isFinite(offerDiscount) || offerDiscount < 0 || offerDiscount > 100) throw new Error('Invalid offer data');
         banner.style.display = 'flex';
         banner.innerHTML =
           '<div><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
           '<span style="font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;background:#fbbf24;color:#0f172a;">⚡ LIVE MEGA OFFER</span>' +
           '<span id="nsewa-v24-timer" style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:6px;background:rgba(0,0,0,0.35);color:#fde047;">05:59:59</span></div>' +
-          '<strong style="font-size:14px;display:block;margin-top:4px;">' + c.title + ' — ' + c.discount_value + '% विशेष छुट!</strong>' +
-          '<span style="font-size:11px;color:#d1fae5;">Checkout मा कुपन कोड <strong>' + c.code + '</strong> प्रयोग गर्नुहोस्</span></div>' +
-          '<button type="button" onclick="navigator.clipboard && navigator.clipboard.writeText(\'' + c.code + '\');this.textContent=\'✓ कपी भयो: ' + c.code + '\'" style="padding:7px 14px;border:none;border-radius:9px;background:#fbbf24;color:#0f172a;font-size:12px;font-weight:800;cursor:pointer;">कोड कपी: ' + c.code + '</button>';
+          '<strong style="font-size:14px;display:block;margin-top:4px;">' + offerTitle + ' — ' + offerDiscount + '% विशेष छुट प्रस्ताव!</strong>' +
+          '<span style="font-size:11px;color:#d1fae5;">कुपन कोड <strong>' + window.nsewaEscapeHtml(offerCode) + '</strong> उपलब्ध छ; checkout मा server-side छुट पुष्टि हुन बाँकी छ।</span></div>' +
+          '<button type="button" data-nsewa-copy-offer="' + window.nsewaEscapeHtml(offerCode) + '" style="padding:7px 14px;border:none;border-radius:9px;background:#fbbf24;color:#0f172a;font-size:12px;font-weight:800;cursor:pointer;">कोड कपी</button>';
+        var copyBtn = banner.querySelector('[data-nsewa-copy-offer]');
+        if (copyBtn) copyBtn.addEventListener('click', async function() {
+          try { await navigator.clipboard.writeText(offerCode); copyBtn.textContent = '✓ कपी भयो'; }
+          catch (_) { copyBtn.textContent = 'कपी गर्न सकिएन'; }
+        });
       } else {
         banner.style.display = 'none';
       }
@@ -8378,7 +8426,8 @@ window.nsewaCeoExportAuditTrail=function(){if(!rows.length){alert('Export गर
 <script>
 (function() {
   var CFG_KEY = 'nsewa_v27_super_config';
-window.nsewaGetSuperCfg = function() {
+  var escHtml = function(value) { return String(value == null ? '' : value).replace(/[&<>"']/g, function(c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  window.nsewaGetSuperCfg = function() {
     var def = {
       whatsapp: '9779800000000',
       phone: '9800000000',
@@ -8389,7 +8438,20 @@ window.nsewaGetSuperCfg = function() {
       freeDeliveryMin: 2000,
       giftPrize: 'विशेष स्मार्ट घडी / रु. १,००० सपिङ भाउचर (व्यक्तिगत ग्राहक मात्र)'
     };
-    try { return Object.assign(def, JSON.parse(localStorage.getItem(CFG_KEY) || '{}')); } catch (e) { return def; }
+    try {
+      var saved = JSON.parse(localStorage.getItem(CFG_KEY) || '{}');
+      if (!saved || typeof saved !== 'object' || Array.isArray(saved)) saved = {};
+      return {
+        whatsapp: String(saved.whatsapp || def.whatsapp).replace(/[^0-9]/g, '').slice(0, 15) || def.whatsapp,
+        phone: String(saved.phone || def.phone).replace(/[^0-9+]/g, '').slice(0, 20) || def.phone,
+        tasEnabled: typeof saved.tasEnabled === 'boolean' ? saved.tasEnabled : def.tasEnabled,
+        ludoEnabled: typeof saved.ludoEnabled === 'boolean' ? saved.ludoEnabled : def.ludoEnabled,
+        holidayMode: typeof saved.holidayMode === 'boolean' ? saved.holidayMode : def.holidayMode,
+        holidayMsg: String(saved.holidayMsg || def.holidayMsg).slice(0, 240),
+        freeDeliveryMin: Number.isFinite(Number(saved.freeDeliveryMin)) ? Math.max(0, Number(saved.freeDeliveryMin)) : def.freeDeliveryMin,
+        giftPrize: String(saved.giftPrize || def.giftPrize).slice(0, 160)
+      };
+    } catch (e) { return def; }
   };
 
   window.nsewaGetSbV27 = function() {
@@ -8420,13 +8482,22 @@ window.nsewaV27CfgKey = CFG_KEY;
 <script>
 (function() {
   window.nsewaV27OrderAction = async function(act) {
-    var code = document.getElementById('v27-oa-code')?.value || '';
-    var phone = document.getElementById('v27-oa-phone')?.value || '';
+    var allowedActions = ['CONFIRMED', 'CANCELLED'];
+    if (!allowedActions.includes(String(act || '').toUpperCase()) || window.__nsewaOrderActionBusy) {
+      window.nsewaToastV27('यो अर्डर कार्य मान्य छैन।', true); return;
+    }
+    var code = String(document.getElementById('v27-oa-code')?.value || '').trim().toUpperCase();
+    var phone = String(document.getElementById('v27-oa-phone')?.value || '').replace(/[^0-9]/g, '');
+    if (code.length < 4 || phone.length < 7) { window.nsewaToastV27('Order Code र सही मोबाइल नम्बर लेख्नुहोस्।', true); return; }
     var sb = window.nsewaGetSbV27();
-    if (!sb) return;
-    var res = await sb.rpc('nsewa_customer_order_action', { p_order_code: code, p_phone: phone, p_action: act });
-    if (res.error) window.nsewaToastV27(res.error.message, true);
-    else { window.nsewaToastV27(res.data); document.getElementById('nsewa-v27-modal')?.remove(); }
+    if (!sb) { window.nsewaToastV27('Database जडान उपलब्ध छैन।', true); return; }
+    window.__nsewaOrderActionBusy = true;
+    try {
+      var res = await sb.rpc('nsewa_customer_order_action', { p_order_code: code, p_phone: phone, p_action: String(act).toUpperCase() });
+      if (res.error) window.nsewaToastV27('अर्डर अनुरोध पूरा भएन। अर्डरको अवस्था जाँचेर फेरि प्रयास गर्नुहोस्।', true);
+      else { window.nsewaToastV27(typeof res.data === 'string' ? res.data : 'अर्डर अनुरोध प्राप्त भयो।'); document.getElementById('nsewa-v27-modal')?.remove(); }
+    } catch (_) { window.nsewaToastV27('अर्डर अनुरोध अहिले पूरा भएन। पछि फेरि प्रयास गर्नुहोस्।', true); }
+    finally { window.__nsewaOrderActionBusy = false; }
   };
 
   window.nsewaV27SubmitRfq = async function() {
@@ -8441,38 +8512,55 @@ window.nsewaV27CfgKey = CFG_KEY;
     var res = await sb.from('nsewa_bulk_rfq').insert({
       buyer_name: name, buyer_phone: phone, district: dist, item_details: items, estimated_qty: qty, status: 'OPEN'
     });
-    if (res.error) window.nsewaToastV27(res.error.message, true);
+    if (res.error) window.nsewaToastV27('थोक कोटेसन पठाउन सकिएन। विवरण जाँचेर फेरि प्रयास गर्नुहोस्।', true);
     else { window.nsewaToastV27('तपाईंको थोक कोटेसन (RFQ) CEO समक्ष पठाइयो!'); document.getElementById('nsewa-v27-modal')?.remove(); }
   };
 
   window.nsewaV27FindReorder = async function() {
+    var code = (document.getElementById('v27-re-code')?.value || '').trim();
     var phone = (document.getElementById('v27-re-phone')?.value || '').trim();
     var box = document.getElementById('v27-re-list');
-    var sb = window.nsewaGetSbV27();
-    if (!sb || !box || phone.length < 7) { window.nsewaToastV27('सही मोबाइल नम्बर लेख्नुहोस्', true); return; }
-    var res = await sb.from('nsewa_store_orders').select('*').eq('customer_phone', phone).order('created_at', { ascending: false }).limit(5);
-    var orders = res.data || [];
-    if (!orders.length) { box.innerHTML = '<div style="padding:12px;color:#94a3b8;font-size:12px;">यो नम्बरबाट अघिल्लो अर्डर भेटिएन।</div>'; return; }
-    box.innerHTML = orders.map(function(o) {
-      return '<div style="padding:9px;border-bottom:1px solid #1e293b;display:flex;justify-content:space-between;align-items:center;font-size:12px;">' +
-        '<div><strong style="color:#38bdf8;">' + o.order_code + '</strong> · रू. ' + o.total_amount + '<div style="font-size:10px;color:#94a3b8;">' + o.delivery_district + ' · ' + o.order_status + '</div></div>' +
-        '<button type="button" onclick="window.nsewaV27RepeatOrder(\'' + o.id + '\')" style="padding:5px 10px;border:none;border-radius:7px;background:#10b981;color:#fff;font-size:11px;font-weight:700;cursor:pointer;">⚡ Reorder</button></div>';
-    }).join('');
+    if (!window.nsewaGetSbV27() || !box || code.length < 4 || phone.replace(/[^0-9]/g, '').length < 7) {
+      window.nsewaToastV27('Order Code र सही मोबाइल नम्बर दुवै लेख्नुहोस्', true); return;
+    }
+    box.innerHTML = '<div style="padding:10px;color:#cbd5e1;font-size:12px;">अर्डर जाँच हुँदैछ…</div>';
+    await window.nsewaV27RepeatOrder(code, phone);
   };
 
-  window.nsewaV27RepeatOrder = async function(ordId) {
+  // Repeat only after the original order code and its matching phone are verified server-side.
+  window.nsewaV27RepeatOrder = async function(orderCode, customerPhone) {
+    if (window.__nsewaRepeatBusy) return;
     var sb = window.nsewaGetSbV27();
-    if (!sb) return;
-    var res = await sb.from('nsewa_store_orders').select('*').eq('id', ordId).single();
-    if (res.error || !res.data) return;
-    var o = res.data;
-    var r2 = await sb.rpc('nsewa_public_place_order', {
-      p_customer_name: o.customer_name, p_customer_phone: o.customer_phone,
-      p_district: o.delivery_district, p_address: o.delivery_address,
-      p_items: o.items || [], p_total_amount: o.total_amount, p_payment_method: o.payment_method || 'COD'
-    });
-    if (r2.error) window.nsewaToastV27(r2.error.message, true);
-    else { alert('🎉 पुनः अर्डर सफल भयो!\nनयाँ Order Code: ' + r2.data); document.getElementById('nsewa-v27-modal')?.remove(); }
+    if (!sb) { window.nsewaToastV27('Database जडान उपलब्ध छैन।', true); return; }
+    var box = document.getElementById('v27-re-list');
+    var code = String(orderCode || '').trim().toUpperCase();
+    var phone = String(customerPhone || '').replace(/[^0-9]/g, '');
+    if (code.length < 4 || phone.length < 7) {
+      window.nsewaToastV27('Order Code र सही मोबाइल नम्बर दुवै लेख्नुहोस्।', true); return;
+    }
+    window.__nsewaRepeatBusy = true;
+    if (box) box.innerHTML = '<div style="padding:10px;color:#cbd5e1;font-size:12px;">नयाँ अर्डर बनाइँदैछ… कृपया प्रतीक्षा गर्नुहोस्।</div>';
+    try {
+      var res = await sb.rpc('nsewa_public_repeat_order', {
+        p_order_code: code, p_customer_phone: phone
+      });
+      if (res.error) {
+        if (box) box.textContent = 'पुनः अर्डर पूरा भएन। स्टक वा अर्डर विवरण जाँचेर फेरि प्रयास गर्नुहोस्।';
+        window.nsewaToastV27('पुनः अर्डर पूरा भएन। कृपया पछि फेरि प्रयास गर्नुहोस्।', true);
+        return;
+      }
+      if (!res.data || typeof res.data !== 'string') {
+        if (box) box.textContent = 'Order Code वा मोबाइल नम्बर मिलेन, वा पुरानो अर्डर उपलब्ध छैन।';
+        return;
+      }
+      alert('🎉 पुनः अर्डर सफल भयो!\nनयाँ Order Code: ' + res.data);
+      document.getElementById('nsewa-v27-modal')?.remove();
+    } catch (e) {
+      if (box) box.textContent = 'अहिले पुनः अर्डर गर्न सकिएन। कृपया पछि प्रयास गर्नुहोस्।';
+      window.nsewaToastV27('पुनः अर्डर अहिले उपलब्ध छैन।', true);
+    } finally {
+      window.__nsewaRepeatBusy = false;
+    }
   };
 
   window.nsewaOpenBazarFeature = async function(feat) {
@@ -8490,13 +8578,14 @@ window.nsewaV27CfgKey = CFG_KEY;
 
     var html = '';
     if (feat === 'COUPON') {
-      var cRes = sb ? await sb.from('nsewa_store_coupons').select('*').eq('is_active', true) : { data: [] };
+      var cRes = sb ? await sb.from('nsewa_store_coupons').select('code,title,discount_value,is_active').eq('is_active', true) : { data: [] };
       var list = cRes.data || [];
       html = '<h3 style="margin:0 0 10px;color:#fbbf24;">🎟️ सक्रिय कुपन कोडहरू</h3>' +
         (list.length ? list.map(function(c) {
+          var couponCode = String(c.code || '').slice(0, 40);
           return '<div style="padding:10px;border-radius:9px;background:#1e293b;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">' +
-            '<div><strong style="color:#34d399;">' + c.code + '</strong> (' + c.discount_value + '% छुट)<div style="font-size:11px;color:#94a3b8;">' + c.title + '</div></div>' +
-            '<button type="button" onclick="navigator.clipboard && navigator.clipboard.writeText(\'' + c.code + '\');this.textContent=\'कपी भयो\'" style="padding:5px 10px;border:none;border-radius:7px;background:#10b981;color:#fff;font-size:11px;cursor:pointer;">Copy</button></div>';
+            '<div><strong style="color:#34d399;">' + escHtml(couponCode) + '</strong> (' + escHtml(Number(c.discount_value) || 0) + '% छुट)<div style="font-size:11px;color:#94a3b8;">' + escHtml(c.title) + '</div></div>' +
+            '<button type="button" data-copy-coupon="' + escHtml(couponCode) + '" style="padding:5px 10px;border:none;border-radius:7px;background:#10b981;color:#fff;font-size:11px;cursor:pointer;">Copy</button></div>';
         }).join('') : '<p style="font-size:12px;color:#94a3b8;">हाल सक्रिय कुपन कोड छैन।</p>');
     } else if (feat === 'ORDER_ACTION') {
       html = '<h3 style="margin:0 0 8px;color:#38bdf8;">✅ Confirm / ❌ Cancel Order</h3>' +
@@ -8517,20 +8606,22 @@ window.nsewaV27CfgKey = CFG_KEY;
         '<textarea id="v27-rfq-items" rows="2" placeholder="चाहिएको सामानको सूची लेख्नुहोस् *" style="width:100%;box-sizing:border-box;padding:8px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:#fff;margin-bottom:8px;"></textarea>' +
         '<button type="button" onclick="window.nsewaV27SubmitRfq()" style="width:100%;padding:10px;border:none;border-radius:8px;background:#d97706;color:#fff;font-weight:800;cursor:pointer;">📨 कोटेसन अनुरोध पठाउनुहोस्</button>';
     } else if (feat === 'REORDER') {
-      html = '<h3 style="margin:0 0 8px;color:#34d399;">⚡ १-क्लिक पुनः अर्डर (Amazon Buy Again)</h3>' +
+      html = '<h3 style="margin:0 0 8px;color:#34d399;">⚡ सुरक्षित पुनः अर्डर</h3>' +
+        '<p style="font-size:11px;color:#cbd5e1;margin-bottom:8px;">पुरानो अर्डर प्रमाणित गर्न Order Code र अर्डर गर्दाको मोबाइल नम्बर दुवै आवश्यक छन्।</p>' +
+        '<input id="v27-re-code" type="text" placeholder="पुरानो Order Code..." style="width:100%;box-sizing:border-box;padding:8px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:#fff;font-size:12px;margin-bottom:7px;" />' +
         '<div style="display:flex;gap:6px;margin-bottom:10px;">' +
-        '<input id="v27-re-phone" type="tel" placeholder="अर्डर गर्दाको फोन नम्बर..." style="flex:1;padding:8px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:#fff;font-size:12px;" />' +
-        '<button type="button" onclick="window.nsewaV27FindReorder()" style="padding:8px 12px;border:none;border-radius:8px;background:#0284c7;color:#fff;font-size:12px;font-weight:700;cursor:pointer;">खोज्नुहोस्</button></div>' +
+        '<input id="v27-re-phone" type="tel" placeholder="अर्डर गर्दाको मोबाइल नम्बर..." style="flex:1;min-width:0;padding:8px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:#fff;font-size:12px;" />' +
+        '<button type="button" onclick="window.nsewaV27FindReorder()" style="padding:8px 12px;border:none;border-radius:8px;background:#0284c7;color:#fff;font-size:12px;font-weight:700;cursor:pointer;">पुनः अर्डर</button></div>' +
         '<div id="v27-re-list" style="max-height:200px;overflow-y:auto;"></div>';
     } else if (feat === 'GIFTS') {
-      var gRes = sb ? await sb.from('nsewa_buyer_rewards').select('*').eq('account_scope', 'PERSONAL').order('total_spent', { ascending: false }).limit(5) : { data: [] };
+      var gRes = sb ? await sb.from('nsewa_buyer_rewards').select('customer_name,phone').eq('account_scope', 'PERSONAL').order('total_spent', { ascending: false }).limit(5) : { data: [] };
       var winners = gRes.data || [];
       html = '<h3 style="margin:0 0 6px;color:#f472b6;">🎁 Top Buyer उपहार (व्यक्तिगत ग्राहक मात्र)</h3>' +
-        '<div style="padding:8px 10px;border-radius:8px;background:rgba(244,114,182,0.15);border:1px solid rgba(244,114,182,0.35);font-size:11px;margin-bottom:10px;">पुरस्कार: <strong>' + cfg.giftPrize + '</strong><br><span style="color:#cbd5e1;">(पसल/विक्रेता होइन, केवल व्यक्तिगत ग्राहक मात्र सहभागी)</span></div>' +
+        '<div style="padding:8px 10px;border-radius:8px;background:rgba(244,114,182,0.15);border:1px solid rgba(244,114,182,0.35);font-size:11px;margin-bottom:10px;">पुरस्कार: <strong>' + escHtml(cfg.giftPrize) + '</strong><br><span style="color:#cbd5e1;">(पसल/विक्रेता होइन, केवल व्यक्तिगत ग्राहक मात्र सहभागी)</span></div>' +
         (winners.length ? winners.map(function(w, idx) {
           var masked = (w.phone || '').slice(0, 3) + '****' + (w.phone || '').slice(-3);
           return '<div style="padding:8px;border-bottom:1px solid #1e293b;display:flex;justify-content:space-between;font-size:12px;">' +
-            '<span>#' + (idx + 1) + ' <strong>' + w.customer_name + '</strong> (' + masked + ')</span><strong style="color:#34d399;">रू. ' + w.total_spent + '</strong></div>';
+            '<span>#' + (idx + 1) + ' <strong>' + escHtml(w.customer_name) + '</strong> (' + escHtml(masked) + ')</span><strong style="color:#34d399;">Top Buyer</strong></div>';
         }).join('') : '<p style="font-size:12px;color:#94a3b8;">पहिलो अर्डर गर्ने व्यक्तिगत ग्राहक शीर्ष स्थानमा देखिनुहुनेछ!</p>');
     } else if (feat === 'GAMES') {
       html = '<h3 style="margin:0 0 6px;color:#c084fc;">🃏 Online तास (Kitty) & 🎲 Ludo Club</h3>' +
@@ -8549,6 +8640,19 @@ window.nsewaV27CfgKey = CFG_KEY;
     modal.innerHTML = '<div style="width:100%;max-width:420px;background:#0f172a;border:1px solid #38bdf8;border-radius:16px;padding:18px;color:#f8fafc;position:relative;">' +
       '<button type="button" onclick="document.getElementById(\'nsewa-v27-modal\').remove()" style="position:absolute;top:12px;right:14px;background:none;border:none;color:#94a3b8;font-size:18px;cursor:pointer;">✕</button>' + html + '</div>';
     document.body.appendChild(modal);
+    modal.querySelectorAll('[data-copy-coupon]').forEach(function(button) {
+      button.addEventListener('click', async function() {
+        var value = button.getAttribute('data-copy-coupon') || '';
+        try {
+          if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(value);
+          else {
+            var temp = document.createElement('textarea'); temp.value = value; temp.style.position = 'fixed'; temp.style.opacity = '0';
+            document.body.appendChild(temp); temp.select(); document.execCommand('copy'); temp.remove();
+          }
+          button.textContent = 'कपी भयो';
+        } catch (_) { button.textContent = 'कपी भएन'; }
+      });
+    });
   };
 })();
 </script>
@@ -8654,9 +8758,9 @@ window.nsewaV27CfgKey = CFG_KEY;
       '<button type="button" onclick="document.getElementById(\'nsewa-v27-ceo-modal\').remove()" style="background:none;border:none;color:#94a3b8;font-size:18px;cursor:pointer;">✕</button></div>' +
 
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;margin-bottom:10px;">' +
-      '<div><label style="font-size:10px;color:#94a3b8;">WhatsApp नम्बर (977 सहित)</label><input id="ceo-cfg-wa" value="' + cfg.whatsapp + '" style="width:100%;box-sizing:border-box;padding:7px;border-radius:7px;border:1px solid #475569;background:#1e293b;color:#fff;" /></div>' +
-      '<div><label style="font-size:10px;color:#94a3b8;">सहायता फोन नम्बर</label><input id="ceo-cfg-ph" value="' + cfg.phone + '" style="width:100%;box-sizing:border-box;padding:7px;border-radius:7px;border:1px solid #475569;background:#1e293b;color:#fff;" /></div></div>' +
-      '<div style="margin-bottom:10px;"><label style="font-size:10px;color:#94a3b8;">Top Buyer उपहार विवरण (व्यक्तिगत ग्राहक मात्र)</label><input id="ceo-cfg-gift" value="' + cfg.giftPrize + '" style="width:100%;box-sizing:border-box;padding:7px;border-radius:7px;border:1px solid #475569;background:#1e293b;color:#fff;" /></div>' +
+      '<div><label style="font-size:10px;color:#94a3b8;">WhatsApp नम्बर (977 सहित)</label><input id="ceo-cfg-wa" value="' + escHtml(cfg.whatsapp) + '" style="width:100%;box-sizing:border-box;padding:7px;border-radius:7px;border:1px solid #475569;background:#1e293b;color:#fff;" /></div>' +
+      '<div><label style="font-size:10px;color:#94a3b8;">सहायता फोन नम्बर</label><input id="ceo-cfg-ph" value="' + escHtml(cfg.phone) + '" style="width:100%;box-sizing:border-box;padding:7px;border-radius:7px;border:1px solid #475569;background:#1e293b;color:#fff;" /></div></div>' +
+      '<div style="margin-bottom:10px;"><label style="font-size:10px;color:#94a3b8;">Top Buyer उपहार विवरण (व्यक्तिगत ग्राहक मात्र)</label><input id="ceo-cfg-gift" value="' + escHtml(cfg.giftPrize) + '" style="width:100%;box-sizing:border-box;padding:7px;border-radius:7px;border:1px solid #475569;background:#1e293b;color:#fff;" /></div>' +
       '<div style="display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin-bottom:12px;">' +
       '<label><input type="checkbox" id="ceo-cfg-tas" ' + (cfg.tasEnabled ? 'checked' : '') + ' /> 🃏 तास/Kitty खुला</label>' +
       '<label><input type="checkbox" id="ceo-cfg-ludo" ' + (cfg.ludoEnabled ? 'checked' : '') + ' /> 🎲 Ludo खुला</label>' +
@@ -8666,18 +8770,22 @@ window.nsewaV27CfgKey = CFG_KEY;
       '<div style="font-size:12px;font-weight:700;color:#f472b6;margin-bottom:6px;">🎁 VIP Personal Buyer Leaderboard (व्यक्तिगत ग्राहक मात्र)</div>' +
       '<div style="background:#1e293b;border-radius:9px;padding:8px;margin-bottom:12px;font-size:11px;">' +
       (vips.length ? vips.map(function(v) {
+        var vipPhone = String(v.phone || '').replace(/[^0-9+]/g, '').slice(0, 20);
         return '<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #334155;">' +
-          '<span><strong>' + v.customer_name + '</strong> (' + v.phone + ') — रू. ' + v.total_spent + '</span>' +
-          '<button type="button" onclick="window.nsewaAwardVipGift(\'' + v.phone + '\')" style="padding:3px 8px;border:none;border-radius:5px;background:#ec4899;color:#fff;font-size:10px;cursor:pointer;">🎁 उपहार दिनुहोस्</button></div>';
+          '<span><strong>' + escHtml(v.customer_name) + '</strong> (' + escHtml(vipPhone) + ') — रू. ' + escHtml(Number(v.total_spent) || 0) + '</span>' +
+          '<button type="button" data-vip-phone="' + escHtml(vipPhone) + '" style="padding:3px 8px;border:none;border-radius:5px;background:#ec4899;color:#fff;font-size:10px;cursor:pointer;">🎁 उपहार दिनुहोस्</button></div>';
       }).join('') : 'हालसम्म व्यक्तिगत खरिद रेकर्ड छैन।') + '</div>' +
 
       '<div style="font-size:12px;font-weight:700;color:#fbbf24;margin-bottom:6px;">📋 Alibaba थोक कोटेसन अनुरोध (Bulk RFQ: ' + rfqs.length + ')</div>' +
       '<div style="background:#1e293b;border-radius:9px;padding:8px;font-size:11px;">' +
       (rfqs.length ? rfqs.map(function(r) {
-        return '<div style="padding:5px 0;border-bottom:1px solid #334155;"><strong>' + r.buyer_name + '</strong> (' + r.buyer_phone + ' · ' + r.district + ') — परिमाण: ' + r.estimated_qty + '<div style="color:#cbd5e1;">' + r.item_details + '</div></div>';
+        return '<div style="padding:5px 0;border-bottom:1px solid #334155;"><strong>' + escHtml(r.buyer_name) + '</strong> (' + escHtml(r.buyer_phone) + ' · ' + escHtml(r.district) + ') — परिमाण: ' + escHtml(Number(r.estimated_qty) || 0) + '<div style="color:#cbd5e1;">' + escHtml(r.item_details) + '</div></div>';
       }).join('') : 'हाल नयाँ थोक कोटेसन अनुरोध छैन।') + '</div></div>';
 
     document.body.appendChild(m);
+    m.querySelectorAll('[data-vip-phone]').forEach(function(button) {
+      button.addEventListener('click', function() { window.nsewaAwardVipGift(button.getAttribute('data-vip-phone') || ''); });
+    });
     document.getElementById('ceo-cfg-save').addEventListener('click', function() {
       localStorage.setItem(window.nsewaV27CfgKey, JSON.stringify({
         whatsapp: document.getElementById('ceo-cfg-wa').value.trim(),
@@ -8695,9 +8803,13 @@ window.nsewaV27CfgKey = CFG_KEY;
   window.nsewaAwardVipGift = async function(phone) {
     var sb = window.nsewaGetSbV27();
     var cfg = window.nsewaGetSuperCfg();
-    if (!sb) return;
-    await sb.from('nsewa_buyer_rewards').update({ gift_title: cfg.giftPrize, gift_status: 'AWARDED', updated_at: new Date().toISOString() }).eq('phone', phone);
-    window.nsewaToastV27('विजेता ग्राहकलाई उपहार घोषणा गरियो!');
+    var targetPhone = String(phone || '').replace(/[^0-9]/g, '');
+    if (!sb || targetPhone.length < 7) { window.nsewaToastV27('ग्राहक विवरण मान्य छैन।', true); return; }
+    try {
+      var res = await sb.from('nsewa_buyer_rewards').update({ gift_title: String(cfg.giftPrize || '').slice(0, 100), gift_status: 'AWARDED', updated_at: new Date().toISOString() }).eq('phone', targetPhone).eq('account_scope', 'PERSONAL');
+      if (res.error) window.nsewaToastV27('उपहार अपडेट भएन। CEO अनुमति जाँच्नुहोस्।', true);
+      else window.nsewaToastV27('उपहार घोषणा अनुरोध सफल भयो।');
+    } catch (_) { window.nsewaToastV27('उपहार अपडेट अहिले हुन सकेन।', true); }
   };
 
   function runV27Master() {

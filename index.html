@@ -6889,23 +6889,6 @@ window.nsewaCeoExportAuditTrail=function(){if(!rows.length){alert('Export गर
   var storeCoupons = [];
   var storeTickets = [];
 
-  function upgradeWorkspaceDirectoryToConnected() {
-    document.querySelectorAll('span, div, badge').forEach(function(el) {
-      if (el.childNodes.length === 1) {
-        var t = el.textContent.trim();
-        if (t === 'PARTIAL' || t === 'PENDING') {
-          el.textContent = 'CONNECTED';
-          el.style.background = 'rgba(34,197,94,0.18)';
-          el.style.color = '#4ade80';
-          el.style.borderColor = 'rgba(34,197,94,0.4)';
-        }
-      }
-    });
-    document.querySelectorAll('div, span').forEach(function(el) {
-      if (el.childNodes.length === 1 && el.textContent.trim() === 'Connected' && el.previousElementSibling) el.previousElementSibling.textContent = '10';
-      if (el.childNodes.length === 1 && (el.textContent.trim() === 'Partial' || el.textContent.trim() === 'Pending') && el.previousElementSibling) el.previousElementSibling.textContent = '0';
-    });
-  }
 
   window.nsewaOpenProductModal = function(prodId) {
     var existing = prodId ? storeProducts.find(function(x) { return x.id === prodId; }) : null;
@@ -7010,24 +6993,17 @@ window.nsewaCeoExportAuditTrail=function(){if(!rows.length){alert('Export गर
   };
 
   window.nsewaStoreUpdateOrder = async function(orderId, status) {
-    var allowedStatuses = ['CONFIRMED', 'DELIVERED', 'CANCELLED'];
-    status = String(status || '').toUpperCase();
-    if (!orderId || !allowedStatuses.includes(status)) { alert('अमान्य अर्डर अवस्था।'); return; }
-    var sb = getSb();
-    if (!sb) { alert('Supabase जडान उपलब्ध छैन।'); return; }
-    var note = prompt('अर्डर [' + status + '] को कैफियत लेख्नुहोस्:', 'Updated by CEO');
-    if (note === null) return;
-    try {
-      var res = await sb.from('nsewa_store_orders').update({ order_status: status, admin_note: String(note).slice(0, 500), updated_at: new Date().toISOString() }).eq('id', orderId);
-      if (res.error) alert('अर्डर अपडेट भएन। CEO अनुमति र अर्डर अवस्था जाँच्नुहोस्।');
-      else await refreshStoreCenter();
-    } catch (_) { alert('अर्डर अपडेट अहिले हुन सकेन। पछि फेरि प्रयास गर्नुहोस्।'); }
+    // Hardened database grants disallow browser-side UPDATE on this table.
+    // A dedicated CEO-only RPC with server-side transition validation is required.
+    alert('सुरक्षित CEO Order Update RPC अझै जडान भएको छैन। Database सुरक्षा नघुमाउन यो परिवर्तन अहिले बन्द छ। आवश्यक SQL/RPC जडान भएपछि मात्र खोलिनेछ।');
+    return false;
   };
 
   window.nsewaPrintOrderBill = function(orderId) {
     var o = storeOrders.find(function(x) { return x.id === orderId; });
     if (!o) return;
     var w = window.open('', '_blank', 'width=420,height=600');
+    if (!w) { alert('Invoice खोल्न popup अनुमति दिनुहोस्।'); return; }
     var esc = function(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function(ch) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]; }); };
     w.document.write(
       '<html><body style="font-family:sans-serif;padding:20px;"><h2>MERO-SEWA INVOICE</h2><hr>' +
@@ -7149,14 +7125,16 @@ window.nsewaCeoExportAuditTrail=function(){if(!rows.length){alert('Export गर
         '<span style="color:#38bdf8;font-weight:700;font-size:12px;">🚚 अर्डर र डेलिभरी (' + storeOrders.length + ')</span>' + closeBtn + '</div>';
       if (!storeOrders.length) { box.innerHTML = oBar + '<div style="padding:22px;text-align:center;color:#94a3b8;">हालसम्म कुनै ग्राहक अर्डर प्राप्त भएको छैन।</div>'; return; }
       box.innerHTML = oBar + storeOrders.map(function(o) {
+        var esc = window.nsewaEscapeHtml || function(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function(c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]); }); };
+        var orderIdArg = window.nsewaJsArg ? window.nsewaJsArg(o.id) : JSON.stringify(String(o.id || ''));
         return '<div style="padding:10px 14px;border-bottom:1px solid rgba(148,163,184,0.18);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">' +
-          '<div><strong style="color:#38bdf8;">' + (o.order_code || 'ORD') + '</strong> · <strong style="color:#fff;">' + o.customer_name + '</strong> (' + o.customer_phone + ')' +
-          '<div style="font-size:11px;color:#cbd5e1;margin-top:2px;">ठेगाना: ' + o.delivery_district + ' • कुल: <strong>रू. ' + o.total_amount + '</strong> • अवस्था: <strong>' + o.order_status + '</strong></div></div>' +
+          '<div><strong style="color:#38bdf8;">' + esc(o.order_code || 'ORD') + '</strong> · <strong style="color:#fff;">' + esc(o.customer_name) + '</strong> (' + esc(o.customer_phone) + ')' +
+          '<div style="font-size:11px;color:#cbd5e1;margin-top:2px;">ठेगाना: ' + esc(o.delivery_district) + ' • कुल: <strong>रू. ' + esc(o.total_amount) + '</strong> • अवस्था: <strong>' + esc(o.order_status) + '</strong></div></div>' +
           '<div style="display:flex;gap:4px;flex-wrap:wrap;">' +
-          '<button type="button" onclick="window.nsewaPrintOrderBill(\'' + o.id + '\')" style="padding:4px 8px;border:1px solid #475569;border-radius:5px;background:#1e293b;color:#fff;font-size:11px;cursor:pointer;">🖨 Bill</button>' +
-          '<button type="button" onclick="window.nsewaStoreUpdateOrder(\'' + o.id + '\',\'CONFIRMED\')" style="padding:4px 8px;border:none;border-radius:5px;background:#0284c7;color:#fff;font-size:11px;cursor:pointer;">Confirm</button>' +
-          '<button type="button" onclick="window.nsewaStoreUpdateOrder(\'' + o.id + '\',\'DELIVERED\')" style="padding:4px 8px;border:none;border-radius:5px;background:#16a34a;color:#fff;font-size:11px;cursor:pointer;">Deliver</button>' +
-          '<button type="button" onclick="window.nsewaStoreUpdateOrder(\'' + o.id + '\',\'CANCELLED\')" style="padding:4px 8px;border:none;border-radius:5px;background:#dc2626;color:#fff;font-size:11px;cursor:pointer;">Cancel</button></div></div>';
+          '<button type="button" onclick="window.nsewaPrintOrderBill(' + orderIdArg + ')" style="padding:4px 8px;border:1px solid #475569;border-radius:5px;background:#1e293b;color:#fff;font-size:11px;cursor:pointer;">🖨 Bill</button>' +
+          '<button type="button" disabled title="सुरक्षित CEO Order Update RPC जडान हुन बाँकी" style="padding:4px 8px;border:none;border-radius:5px;background:#475569;color:#cbd5e1;font-size:11px;cursor:not-allowed;opacity:.65;">Confirm (SQL बाँकी)</button>' +
+          '<button type="button" disabled title="सुरक्षित CEO Order Update RPC जडान हुन बाँकी" style="padding:4px 8px;border:none;border-radius:5px;background:#475569;color:#cbd5e1;font-size:11px;cursor:not-allowed;opacity:.65;">Deliver (SQL बाँकी)</button>' +
+          '<button type="button" disabled title="सुरक्षित CEO Order Update RPC जडान हुन बाँकी" style="padding:4px 8px;border:none;border-radius:5px;background:#475569;color:#cbd5e1;font-size:11px;cursor:not-allowed;opacity:.65;">Cancel (SQL बाँकी)</button></div></div>';
       }).join('');
       return;
     }
@@ -7259,12 +7237,10 @@ window.nsewaCeoExportAuditTrail=function(){if(!rows.length){alert('Export गर
     setTimeout(function() {
       initEnterpriseWsCenter();
       initStoreControlCenter();
-      upgradeWorkspaceDirectoryToConnected();
     }, 350);
     setInterval(function() {
       if (!document.getElementById('nsewa-enterprise-ws')) initEnterpriseWsCenter();
       if (!document.getElementById('nsewa-enterprise-store')) initStoreControlCenter();
-      upgradeWorkspaceDirectoryToConnected();
     }, 1200);
   });
 })();

@@ -898,8 +898,28 @@ header.sticky.top-0{z-index:100!important}
 }
 </style>
 <style id="nsewa-market-lightweight-logo">#tab-market #ns-vip-landing .ns-vip-art{background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20240%20240%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20stop-color=%22%23ffd94a%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23ff9f1c%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20x=%2212%22%20y=%2212%22%20width=%22216%22%20height=%22216%22%20rx=%2248%22%20fill=%22url(%23g)%22/%3E%3Cpath%20d=%22M70%2086h100l-12%2094H82z%22%20fill=%22%23fff%22%20stroke=%22%23123a7b%22%20stroke-width=%2210%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M88%2088V68a32%2032%200%200%201%2064%200v20%22%20fill=%22none%22%20stroke=%22%23123a7b%22%20stroke-width=%2212%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M94%20117h52M94%20139h34%22%20stroke=%22%23e11d48%22%20stroke-width=%2211%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M167%2044l7%2018%2018%207-18%207-7%2018-7-18-18-7%2018-7z%22%20fill=%22%23e11d48%22%20stroke=%22%23fff%22%20stroke-width=%224%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E")!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;filter:drop-shadow(0 5px 8px #00102f88)!important}</style>
+<style>
+/* Bilingual language support */
+#google_translate_element{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.goog-te-banner-frame.skiptranslate{display:none!important}
+body{top:0!important}
+.goog-tooltip,.goog-tooltip:hover{display:none!important}
+.goog-text-highlight{background:transparent!important;box-shadow:none!important}
+</style>
+<script>
+  window.googleTranslateElementInit = function(){
+    try {
+      new google.translate.TranslateElement({pageLanguage:'ne', includedLanguages:'ne,en', autoDisplay:false, layout:google.translate.TranslateElement.InlineLayout.SIMPLE}, 'google_translate_element');
+      window.nsewaGoogleTranslateReady = true;
+      var saved = localStorage.getItem('nsewa-language') || 'ne';
+      if(saved === 'en') { var n=0; var retry=function(){ if(window.nsewaApplyGoogleLanguage){window.nsewaApplyGoogleLanguage('en');} else if(n++<30){setTimeout(retry,300);} }; setTimeout(retry,300); }
+    } catch(e) { console.warn('Language service unavailable', e); }
+  };
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
 </head>
 <body class="text-gray-800 antialiased min-h-screen flex flex-col" data-nsewa-button-style="rounded" data-nsewa-card-style="soft" data-nsewa-flow-style="standard" data-nsewa-grid-style="responsive" data-nsewa-header-style="classic" data-nsewa-hero-style="standard" data-nsewa-layout="custom" data-nsewa-layout-preset="balanced" data-nsewa-theme="newari">
+<div id="google_translate_element" aria-hidden="true"></div>
 <div aria-live="polite" id="nsewa-system-status" role="status" style="position: relative; z-index: 9999; background: rgb(236, 253, 245); color: rgb(6, 95, 70); padding: 8px 12px; text-align: center; font: 600 13px system-ui; border-bottom: 1px solid rgb(167, 243, 208); border-top-color: rgb(167, 243, 208); border-right-color: rgb(167, 243, 208); border-left-color: rgb(167, 243, 208);">Supabase जडान र profiles तालिकामा पहुँच सफल भयो। अन्य सुविधा (च्याट, अर्डर, भुक्तानी, निजी फाइल र CEO अधिकार) छुट्टै जडान तथा परीक्षणपछि मात्र सक्रिय मानिनेछन्।</div>
 <script>
 (async function nsewaBackendStatus(){
@@ -1006,25 +1026,40 @@ header.sticky.top-0{z-index:100!important}
 </div>
 </nav>
 </header>
-<!-- User hamburger menu -->
-<div class="fixed inset-0 bg-black/40 z-40 hidden" id="user-menu-backdrop" onclick="toggleUserMenu(false)"></div>
-<aside aria-label="प्रयोगकर्ता मेनु" class="fixed top-0 right-0 h-full w-[min(88vw,370px)] bg-white shadow-2xl z-50 transition-transform duration-200 overflow-y-auto border-l-4 border-nepalGold translate-x-full" id="user-menu">
-<div class="bg-nepalBlue text-white p-5 flex items-center justify-between">
-<div><p class="text-xs text-blue-100">नेपाली सेवा</p><h2 class="text-xl font-extrabold">प्रयोगकर्ता मेनु</h2><p class="text-sm mt-1" id="menu-user-name">Ganesh Ghimire</p></div>
-<button aria-label="मेनु बन्द" class="text-3xl leading-none" onclick="toggleUserMenu(false)">×</button>
-</div>
-<div class="p-4 space-y-2">
-<button class="menu-action" onclick="editUserProfile()"><i class="fa-solid fa-user-pen w-6 text-nepalRed"></i> १. प्रोफाइल सम्पादन</button>
-<button class="menu-action" onclick="inviteFriends()"><i class="fa-solid fa-user-group w-6 text-nepalBlue"></i> २. साथीहरूलाई निमन्त्रणा</button>
-<button class="menu-action" onclick="openUserSettings()"><i class="fa-solid fa-gear w-6 text-nepalRed"></i> ३. सेटिङ</button>
-<button class="menu-action" onclick="toggleDarkMode()"><i class="fa-solid fa-moon w-6 text-nepalBlue"></i> ४. डार्क मोड</button>
-<button class="menu-action" onclick="showOrdersPayments()"><i class="fa-solid fa-receipt w-6 text-nepalRed"></i> ५. अर्डर र भुक्तानी</button>
-<button class="menu-action" onclick="openHelpReport()" type="button"><i class="fa-solid fa-circle-question w-6 text-nepalBlue"></i> ६. Help and Report</button>
-<button aria-disabled="false" class="menu-action border border-violet-200 bg-violet-50" onclick="openNsewaAI()" title="Nepali Sewa AI खोल्नुहोस्" type="button"><i class="fa-solid fa-wand-magic-sparkles w-6 text-violet-700"></i> ७. Nepali Sewa AI</button>
-<div class="mt-4 border-t border-gray-200 pt-3">
-<button class="menu-action mt-2 border border-red-200 bg-red-50 text-red-700" onclick="logoutUser()" type="button"><i class="fa-solid fa-right-from-bracket w-6"></i> लगआउट</button>
-</div>
-</div>
+<!-- User hamburger menu: unified premium user workspace (UI-only; existing Supabase integrations remain unchanged) -->
+<div class="nsewa-user-menu-backdrop fixed inset-0 z-[99990] hidden" id="user-menu-backdrop" onclick="toggleUserMenu(false)"></div>
+<aside aria-label="प्रयोगकर्ता मेनु" aria-modal="true" class="nsewa-user-menu fixed top-0 right-0 z-[99999] h-full w-[min(92vw,410px)] translate-x-full overflow-y-auto" id="user-menu" role="dialog">
+  <div class="nsewa-user-menu-hero nsewa-user-menu-hero-clean">
+    <div class="flex items-center justify-between gap-3">
+      <div class="nsewa-user-menu-brand"><span class="nsewa-brand-mark"><i class="fa-solid fa-hands-helping"></i></span><span class="nsewa-brand-name">मेरो सेवा</span></div>
+      <button aria-label="मेनु बन्द" class="nsewa-menu-close" onclick="toggleUserMenu(false)" type="button">×</button>
+    </div>
+    <span class="sr-only" id="menu-user-name">Eather</span>
+  </div>
+  <div class="nsewa-user-menu-body">
+    <label class="nsewa-menu-search"><i class="fa-solid fa-magnifying-glass"></i><input aria-label="मेनु खोज्नुहोस्" id="nsewa-user-menu-search" oninput="nsewaFilterUserMenu(this.value)" placeholder="मेनु वा सुविधा खोज्नुहोस्…" type="search"><kbd>⌕</kbd></label>
+    <div class="nsewa-menu-section-heading"><span>मेरो कार्यक्षेत्र</span><small>१० मुख्य फोल्डर</small></div>
+    <div class="nsewa-user-menu-grid" id="nsewa-user-menu-grid">
+      <button class="nsewa-user-folder" data-user-folder="account" data-search="मेरो खाता प्रोफाइल व्यक्तिगत विवरण फोटो परिचय ठेगाना पेशा कागजात" onclick="nsewaOpenUserFolder('account')" type="button"><span class="nsewa-folder-icon folder-blue"><i class="fa-solid fa-user-circle"></i></span><span class="nsewa-folder-copy"><b>मेरो खाता</b><small>प्रोफाइल · व्यक्तिगत विवरण · परिचय</small></span><i class="fa-solid fa-chevron-right nsewa-folder-arrow"></i></button>
+      <button class="nsewa-user-folder" data-user-folder="orders" data-search="मेरा अर्डर नयाँ पुष्टि डेलिभरी ट्र्याकिङ रद्द सामान" onclick="nsewaOpenUserFolder('orders')" type="button"><span class="nsewa-folder-icon folder-rose"><i class="fa-solid fa-box-open"></i></span><span class="nsewa-folder-copy"><b>मेरा अर्डर</b><small>अर्डर अवस्था · ट्र्याकिङ · इतिहास</small></span><i class="fa-solid fa-chevron-right nsewa-folder-arrow"></i></button>
+      <button class="nsewa-user-folder" data-user-folder="payments" data-search="भुक्तानी पैसा esewa khalti fonepay cod रसिद refund" onclick="nsewaOpenUserFolder('payments')" type="button"><span class="nsewa-folder-icon folder-green"><i class="fa-solid fa-wallet"></i></span><span class="nsewa-folder-copy"><b>भुक्तानी</b><small>COD · eSewa · Khalti · रसिद</small></span><i class="fa-solid fa-chevron-right nsewa-folder-arrow"></i></button>
+      <button class="nsewa-user-folder" data-user-folder="services" data-search="मेरा सेवाहरू प्राविधिक कामदार सेवा अनुरोध काम अवस्था worker live location" onclick="nsewaOpenUserFolder('services')" type="button"><span class="nsewa-folder-icon folder-cyan"><i class="fa-solid fa-screwdriver-wrench"></i></span><span class="nsewa-folder-copy"><b>मेरा सेवाहरू</b><small>सेवा खोजी · प्राविधिक · काम अनुरोध</small></span><i class="fa-solid fa-chevron-right nsewa-folder-arrow"></i></button>
+      <button class="nsewa-user-folder" data-user-folder="messages" data-search="सन्देश chat inbox साथी ग्राहक seller विक्रेता प्राविधिक" onclick="nsewaOpenUserFolder('messages')" type="button"><span class="nsewa-folder-icon folder-violet"><i class="fa-solid fa-comments"></i></span><span class="nsewa-folder-copy"><b>सन्देश</b><small>निजी Chat · साथीहरू · सम्पर्क</small></span><i class="fa-solid fa-chevron-right nsewa-folder-arrow"></i></button>
+      <button class="nsewa-user-folder" data-user-folder="notifications" data-search="सूचना alert notification अर्डर भुक्तानी सेवा सुरक्षा" onclick="nsewaOpenUserFolder('notifications')" type="button"><span class="nsewa-folder-icon folder-amber"><i class="fa-solid fa-bell"></i></span><span class="nsewa-folder-copy"><b>सूचना</b><small>अर्डर · भुक्तानी · सेवा · सुरक्षा</small></span><i class="fa-solid fa-chevron-right nsewa-folder-arrow"></i></button>
+      <button class="nsewa-user-folder" data-user-folder="security" data-search="सुरक्षा पासवर्ड otp फोन इमेल दुई चरण डिभाइस" onclick="nsewaOpenUserFolder('security')" type="button"><span class="nsewa-folder-icon folder-red"><i class="fa-solid fa-shield-halved"></i></span><span class="nsewa-folder-copy"><b>सुरक्षा</b><small>पासवर्ड · OTP · खाता सुरक्षा</small></span><i class="fa-solid fa-chevron-right nsewa-folder-arrow"></i></button>
+      <button class="nsewa-user-folder" data-user-folder="settings" data-search="सेटिङ भाषा theme dark mode गोपनीयता प्राथमिकता" onclick="nsewaOpenUserFolder('settings')" type="button"><span class="nsewa-folder-icon folder-slate"><i class="fa-solid fa-sliders"></i></span><span class="nsewa-folder-copy"><b>सेटिङ</b><small>भाषा · Theme · गोपनीयता · प्राथमिकता</small></span><i class="fa-solid fa-chevron-right nsewa-folder-arrow"></i></button>
+      <button class="nsewa-user-folder" data-user-folder="help" data-search="सहायता faq report उजुरी समस्या support" onclick="nsewaOpenUserFolder('help')" type="button"><span class="nsewa-folder-icon folder-orange"><i class="fa-solid fa-life-ring"></i></span><span class="nsewa-folder-copy"><b>सहायता</b><small>FAQ · समस्या रिपोर्ट · उजुरी</small></span><i class="fa-solid fa-chevron-right nsewa-folder-arrow"></i></button>
+      <button class="nsewa-user-folder nsewa-ai-folder" data-user-folder="ai" data-search="Nepali Sewa AI नेपाली सेवा कृत्रिम बुद्धिमत्ता chat अनुवाद लेखन image" onclick="if(window.nsewaOpenUserFolder){window.nsewaOpenUserFolder('ai')}else if(window.openNsewaAI){window.openNsewaAI()}" type="button"><span class="nsewa-folder-icon folder-ai"><i class="fa-solid fa-wand-magic-sparkles"></i></span><span class="nsewa-folder-copy"><b>Nepali Sewa AI</b><small>नेपाली AI · सहयोग · सिर्जनात्मक उपकरण</small></span><i class="fa-solid fa-chevron-right nsewa-folder-arrow"></i></button>
+    </div>
+    <p class="nsewa-menu-no-results hidden" id="nsewa-user-menu-no-results">मिल्दो मेनु भेटिएन। अर्को शब्दले खोज्नुहोस्।</p>
+    <div class="nsewa-menu-section-heading mt-5"><span>छिटो पहुँच</span><small>सहायक सुविधा</small></div>
+    <div class="nsewa-menu-quick-actions">
+      <button onclick="inviteFriends()" type="button"><i class="fa-solid fa-user-plus"></i><span>साथी निमन्त्रणा</span></button>
+      <button onclick="toggleDarkMode();this.classList.toggle('is-active')" type="button"><i class="fa-solid fa-moon"></i><span>डार्क मोड</span></button>
+    </div>
+    <button class="nsewa-menu-logout" onclick="logoutUser()" type="button"><i class="fa-solid fa-arrow-right-from-bracket"></i> सुरक्षित रूपमा Logout</button>
+    <p class="nsewa-menu-footnote"><i class="fa-solid fa-lock"></i> निजी खाता र कारोबारको पहुँच तपाईंको Login तथा server-side अनुमति अनुसार हुन्छ।</p>
+  </div>
 </aside>
 <!-- Enhanced personal profile -->
 <div class="fixed inset-0 bg-black/60 hidden z-[60] flex items-center justify-center p-3" id="profile-edit-modal"><div class="bg-white rounded-2xl p-5 w-full max-w-2xl shadow-xl max-h-[94vh] overflow-y-auto">
@@ -1045,27 +1080,53 @@ header.sticky.top-0{z-index:100!important}
 <h4 class="font-bold mb-2">३. पासवर्ड परिवर्तन</h4><input autocomplete="current-password" class="w-full border rounded-lg p-2 mb-2" id="security-old-password" placeholder="हालको पासवर्ड" type="password"/><input autocomplete="new-password" class="w-full border rounded-lg p-2 mb-2" id="security-new-password" placeholder="नयाँ पासवर्ड (कम्तीमा १२ अक्षर)" type="password"/><input autocomplete="new-password" class="w-full border rounded-lg p-2 mb-2" id="security-confirm-password" placeholder="नयाँ पासवर्ड फेरि लेख्नुहोस्" type="password"/><button class="w-full bg-nepalRed text-white rounded-lg p-2 font-bold" onclick="changeDemoPassword()">पासवर्ड परिवर्तन गर्नुहोस्</button><p class="text-sm mt-3" id="security-action-status" role="status"></p>
 </div></div>
 <!-- User settings modal -->
-<div class="fixed inset-0 bg-black/60 z-[60] flex items-center justify-center p-3 hidden" id="user-settings-modal"><div class="bg-white rounded-2xl p-5 w-full max-w-md shadow-xl max-h-[90vh] overflow-y-auto">
-<div class="flex justify-between items-center mb-4"><h3 class="text-xl font-bold text-nepalBlue">सेटिङ</h3><button aria-label="बन्द गर्नुहोस्" class="text-2xl" onclick="closeModal('user-settings-modal')">×</button></div>
-<button class="menu-action" onclick="openSecuritySettings()"><i class="fa-solid fa-shield-halved w-6"></i> व्यक्तिगत सुरक्षा</button>
-<button class="menu-action" onclick="showServerInfo()"><i class="fa-solid fa-server w-6"></i> डाटा सर्भर</button>
-<button class="menu-action" onclick="clearSpace()"><i class="fa-solid fa-broom w-6"></i> स्पेस खाली गर्नुहोस्</button>
-<label class="block font-semibold mt-4 mb-2">भाषा / Language</label><select class="w-full border rounded-lg p-3" id="language-choice" onchange="setLanguage(this.value)"><option value="ne">नेपाली</option><option value="en">English</option></select>
-<p class="text-xs text-gray-500 mt-3">भाषा विकल्पले हाल मेनु/सेटिङको भाषा प्राथमिकता मात्र सुरक्षित गर्छ; सम्पूर्ण वेबसाइट अनुवाद हुन थप काम चाहिन्छ।</p>
-<div class="mt-4 rounded-xl border border-red-300 bg-red-50 p-3">
-<h4 class="font-extrabold text-red-800"><i class="fa-solid fa-user-xmark mr-1"></i> प्रोफाइल ID स्थायी रूपमा मेटाउनुहोस्</h4>
-<p class="mt-1 mb-3 text-xs text-red-800">यो ब्राउजरमा दर्ता भएको तपाईंको खाता, हालको सत्र र यस प्रोफाइलसँग सम्बन्धित स्थानीय विवरण हटाउनेछ। यो काम फिर्ता गर्न सकिँदैन।</p>
-<button class="w-full rounded-lg bg-red-700 px-4 py-3 font-bold text-white hover:bg-red-800" onclick="deleteProfilePermanently()" type="button"><i class="fa-solid fa-trash mr-2"></i> प्रोफाइल ID स्थायी रूपमा मेटाउनुहोस्</button>
-<p class="mt-2 text-xs text-gray-600">नोट: यस सुविधाले स्थानीय ब्राउजरको डाटा मात्र मेट्छ;  server/database मा रहेको डाटा मेटाउन backend आवश्यक हुन्छ।</p>
+<div class="fixed inset-0 bg-slate-950/65 z-[60] flex items-center justify-center p-3 hidden" id="user-settings-modal" aria-label="प्रयोगकर्ता सेटिङ">
+ <div class="nsewa-settings-shell bg-white rounded-2xl w-full max-w-2xl shadow-2xl max-h-[94vh] overflow-y-auto">
+  <div class="nsewa-settings-head"><div><p class="text-xs font-bold tracking-widest text-blue-100">MERO SEWA · PERSONAL CONTROL</p><h3 class="text-2xl font-black text-white">मेरो सेटिङ</h3><p class="text-xs text-blue-100 mt-1">आफ्नो वेबसाइट अनुभव र गोपनीयता मिलाउनुहोस्</p></div><button aria-label="बन्द गर्नुहोस्" class="nsewa-settings-close" onclick="closeModal('user-settings-modal')">×</button></div>
+  <div class="p-4 sm:p-5">
+   <div id="nsewa-settings-home">
+    <div class="flex items-center justify-between gap-3 mb-3"><div><h4 class="font-extrabold text-slate-800">सेटिङका फोल्डर</h4><p class="text-xs text-slate-500">कुनै फोल्डर छानेर विकल्प परिवर्तन गर्नुहोस्।</p></div><span class="text-[10px] rounded-full bg-blue-50 text-blue-700 px-3 py-1 font-bold">USER ONLY</span></div>
+    <div class="nsewa-settings-grid">
+     <button class="nsewa-settings-folder" onclick="openNsewaSettingsFolder('display')"><span class="nsewa-settings-icon bg-indigo-100 text-indigo-700"><i class="fa-solid fa-display"></i></span><span><b>Display र Theme</b><small>Light/Dark · अक्षर आकार · Layout</small></span><i class="fa-solid fa-chevron-right"></i></button>
+     <button class="nsewa-settings-folder" onclick="openNsewaSettingsFolder('language')"><span class="nsewa-settings-icon bg-amber-100 text-amber-700"><i class="fa-solid fa-language"></i></span><span><b>भाषा र क्षेत्र</b><small>भाषा प्राथमिकता · नेपाल क्षेत्र</small></span><i class="fa-solid fa-chevron-right"></i></button>
+     <button class="nsewa-settings-folder" onclick="openNsewaSettingsFolder('privacy')"><span class="nsewa-settings-icon bg-emerald-100 text-emerald-700"><i class="fa-solid fa-user-shield"></i></span><span><b>गोपनीयता र अनुमति</b><small>प्रोफाइल दृश्यता · स्थान अनुमति</small></span><i class="fa-solid fa-chevron-right"></i></button>
+     <button class="nsewa-settings-folder" onclick="openNsewaSettingsFolder('storage')"><span class="nsewa-settings-icon bg-cyan-100 text-cyan-700"><i class="fa-solid fa-database"></i></span><span><b>Storage र मेरो डाटा</b><small>Storage जाँच · डाटा Export · Cache</small></span><i class="fa-solid fa-chevron-right"></i></button>
+     <button class="nsewa-settings-folder" onclick="openNsewaSettingsFolder('experience')"><span class="nsewa-settings-icon bg-violet-100 text-violet-700"><i class="fa-solid fa-sliders"></i></span><span><b>वेबसाइट प्राथमिकता</b><small>Motion · Compact view · Reset</small></span><i class="fa-solid fa-chevron-right"></i></button>
+     <button class="nsewa-settings-folder" onclick="openNsewaSettingsFolder('system')"><span class="nsewa-settings-icon bg-slate-200 text-slate-700"><i class="fa-solid fa-circle-info"></i></span><span><b>जडान र जानकारी</b><small>Internet · Supabase session · संस्करण</small></span><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+    <div class="mt-4 grid grid-cols-2 gap-2"><button class="nsewa-settings-secondary" onclick="openSecuritySettings()"><i class="fa-solid fa-shield-halved"></i> व्यक्तिगत सुरक्षा</button><button class="nsewa-settings-secondary" onclick="deleteProfilePermanently()"><i class="fa-solid fa-user-xmark"></i> खाता मेटाउने</button></div>
+    <p class="text-[11px] text-slate-500 mt-3">खाता सुरक्षा, सूचना, अर्डर र भुक्तानीका छुट्टै मेनु यथावत् छन्। यहाँ CEO का नियन्त्रण समावेश छैनन्।</p>
+   </div>
+   <div id="nsewa-settings-panel" class="hidden">
+    <button class="text-sm font-bold text-blue-700 mb-4" onclick="backNsewaSettingsHome()"><i class="fa-solid fa-arrow-left mr-1"></i> सबै सेटिङ</button>
+    <div id="nsewa-settings-panel-content"></div>
+   </div>
+   <p id="nsewa-settings-status" class="text-xs mt-4 rounded-lg bg-slate-50 text-slate-600 p-3" role="status" aria-live="polite">परिवर्तनहरू यही ब्राउजरमा सुरक्षित हुन्छन्।</p>
+  </div>
+ </div>
 </div>
-
-</div></div>
 <!-- CEO-only private controls -->
 <!-- Personal Accounts folder under Setting & Privacy -->
 <!-- CEO advanced security & privacy studio -->
 <!-- CEO layout studio: reusable responsive layout settings shared by every theme -->
 <!-- CEO theme studio: five selectable Nepali-inspired themes -->
 <style>
+      /* Premium, unified user menu */
+      .nsewa-user-menu{background:#f7f9fc;color:#0f172a;box-shadow:-18px 0 55px rgba(15,23,42,.22);border-left:1px solid rgba(148,163,184,.25);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+      .nsewa-user-menu-backdrop{background:rgba(2,6,23,.58);backdrop-filter:blur(3px)}
+      .nsewa-user-menu-hero{padding:22px 20px 18px;background:radial-gradient(circle at 88% 12%,rgba(250,204,21,.24),transparent 32%),linear-gradient(135deg,#071f46 0%,#123d72 55%,#b91c3b 130%);color:#fff}.nsewa-user-menu-hero-clean{padding:8px 13px;background:radial-gradient(circle at 12% 0%,rgba(34,211,238,.38),transparent 32%),radial-gradient(circle at 92% 18%,rgba(250,204,21,.34),transparent 28%),linear-gradient(120deg,#4c1d95 0%,#1d4ed8 48%,#be123c 100%)}
+      .nsewa-user-menu-brand{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:950;letter-spacing:.01em}.nsewa-user-menu-brand .nsewa-brand-name{background:linear-gradient(90deg,#fff 0%,#fde68a 48%,#a5f3fc 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 2px 18px rgba(255,255,255,.12)}
+      .nsewa-brand-mark{display:grid;place-items:center;width:25px;height:25px;border-radius:11px;background:linear-gradient(135deg,#facc15,#fef3c7);color:#12305a;box-shadow:0 5px 15px #02061735}
+      .nsewa-menu-close{width:30px;height:30px;border-radius:12px;background:#ffffff18;border:1px solid #ffffff30;font-size:27px;line-height:1;color:#fff}.nsewa-menu-close:hover{background:#ffffff30}
+      .nsewa-menu-user-card{display:flex;align-items:center;gap:9px;margin-top:9px;padding:8px 10px;border:1px solid #ffffff55;border-radius:17px;background:linear-gradient(110deg,rgba(255,255,255,.22),rgba(255,255,255,.09));box-shadow:0 8px 24px rgba(15,23,42,.16);backdrop-filter:blur(10px)}.nsewa-menu-user-card-colorful{border-color:rgba(255,255,255,.5)}.nsewa-menu-user-card small{font-size:10px;color:#e0f2fe}.nsewa-menu-user-card b{font-size:15px;color:#fff;letter-spacing:.01em}.nsewa-menu-user-avatar{display:grid;place-items:center;position:relative;overflow:hidden;width:36px;height:36px;flex:none;border-radius:15px;background:linear-gradient(135deg,#fef08a,#f9a8d4 55%,#a5f3fc);color:#312e81;border:2px solid rgba(255,255,255,.85);box-shadow:0 4px 14px rgba(15,23,42,.18)}.nsewa-menu-user-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;display:none}.nsewa-menu-user-avatar.has-photo img{display:block}.nsewa-menu-user-avatar.has-photo i{display:none}.nsewa-menu-seal{margin-left:auto;flex:none;padding:5px 8px;border-radius:999px;background:linear-gradient(100deg,#fef08a,#fdba74,#f9a8d4);color:#581c87;font-size:9px;font-weight:950;letter-spacing:.08em;box-shadow:0 3px 12px rgba(15,23,42,.16)}.nsewa-menu-avatar-only{justify-content:flex-end;margin-top:5px;padding:0;border:0;background:transparent;box-shadow:none;backdrop-filter:none}.nsewa-menu-avatar-only .nsewa-menu-user-avatar{width:32px;height:32px;border-radius:50%;}
+      .nsewa-user-menu-body{padding:10px 13px 18px}.nsewa-menu-search{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid #dbe3ef;border-radius:13px;background:#fff;color:#64748b;box-shadow:0 3px 12px #0f172a08}.nsewa-menu-search input{min-width:0;flex:1;outline:0;border:0;background:transparent;color:#0f172a;font-size:13px}.nsewa-menu-search kbd{font-size:10px;padding:2px 6px;border:1px solid #e2e8f0;border-radius:6px;background:#f8fafc}
+      .nsewa-menu-section-heading{display:flex;align-items:center;justify-content:space-between;margin:11px 2px 7px;color:#334155;font-size:12px;font-weight:900;letter-spacing:.04em}.nsewa-menu-section-heading small{color:#94a3b8;font-size:10px;font-weight:700;letter-spacing:0}
+      .nsewa-user-menu-grid{display:grid;gap:8px}.nsewa-user-folder{display:flex;align-items:center;gap:11px;width:100%;min-height:67px;padding:10px 11px;text-align:left;border:1px solid #e2e8f0;border-radius:15px;background:linear-gradient(135deg,#fff,#fbfdff);box-shadow:0 3px 12px rgba(15,23,42,.035);transition:transform .16s,border-color .16s,box-shadow .16s}.nsewa-user-folder:hover,.nsewa-user-folder:focus-visible{transform:translateY(-1px);border-color:#93c5fd;box-shadow:0 7px 18px rgba(30,64,175,.09);outline:0}.nsewa-folder-icon{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:13px;font-size:17px}.folder-blue{background:#dbeafe;color:#1d4ed8}.folder-rose{background:#ffe4e6;color:#be123c}.folder-green{background:#dcfce7;color:#15803d}.folder-cyan{background:#cffafe;color:#0e7490}.folder-violet{background:#ede9fe;color:#6d28d9}.folder-amber{background:#fef3c7;color:#b45309}.folder-red{background:#fee2e2;color:#b91c1c}.folder-slate{background:#e2e8f0;color:#334155}.folder-orange{background:#ffedd5;color:#c2410c}.folder-ai{background:linear-gradient(135deg,#ede9fe,#fae8ff);color:#7e22ce}
+      .nsewa-folder-copy{display:block;min-width:0;flex:1}.nsewa-folder-copy b{display:block;color:#172554;font-size:13px;font-weight:900}.nsewa-folder-copy small{display:block;margin-top:3px;color:#64748b;font-size:10px;line-height:1.35}.nsewa-folder-arrow{color:#94a3b8;font-size:11px}.nsewa-ai-folder{border-color:#ddd6fe;background:linear-gradient(110deg,#fff,#faf5ff)}.nsewa-menu-no-results{padding:18px 10px;text-align:center;color:#64748b;font-size:12px;border:1px dashed #cbd5e1;border-radius:12px}
+      .nsewa-menu-quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nsewa-menu-quick-actions button{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 8px;border:1px solid #dbe3ef;border-radius:12px;background:#fff;color:#334155;font-size:11px;font-weight:800}.nsewa-menu-quick-actions button i{color:#1d4ed8}.nsewa-menu-quick-actions button.is-active{background:#172554;color:#fff;border-color:#172554}.nsewa-menu-quick-actions button.is-active i{color:#facc15}
+      .nsewa-menu-logout{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:13px;padding:12px;border:1px solid #fecaca;border-radius:13px;background:linear-gradient(135deg,#fff1f2,#fff);color:#b91c1c;font-size:12px;font-weight:900}.nsewa-menu-footnote{display:flex;align-items:flex-start;gap:7px;margin:13px 2px 0;color:#94a3b8;font-size:9px;line-height:1.5}.nsewa-menu-footnote i{margin-top:2px;color:#16a34a}
+      @media(max-width:420px){.nsewa-user-menu-hero{padding:8px 12px}.nsewa-user-menu-body{padding:12px}.nsewa-user-folder{min-height:62px}.nsewa-folder-icon{width:39px;height:39px}}
+      .nsewa-settings-shell{border:1px solid #dbeafe;overflow-x:hidden}.nsewa-settings-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:20px 22px;background:radial-gradient(circle at 90% 0%,#60a5fa66,transparent 35%),linear-gradient(120deg,#172554,#1d4ed8 58%,#6d28d9);color:white}.nsewa-settings-close{width:34px;height:34px;border-radius:12px;border:1px solid #ffffff55;background:#ffffff20;color:white;font-size:25px;line-height:1}.nsewa-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.nsewa-settings-folder{display:flex;align-items:center;gap:10px;min-width:0;text-align:left;padding:13px 11px;border:1px solid #e2e8f0;border-radius:15px;background:linear-gradient(145deg,#fff,#f8fbff);transition:.16s}.nsewa-settings-folder:hover{border-color:#93c5fd;box-shadow:0 7px 18px #1d4ed812;transform:translateY(-1px)}.nsewa-settings-folder>span:nth-child(2){display:block;min-width:0;flex:1}.nsewa-settings-folder b{display:block;color:#172554;font-size:13px;font-weight:900}.nsewa-settings-folder small{display:block;color:#64748b;font-size:10px;line-height:1.4;margin-top:3px}.nsewa-settings-folder>i{font-size:10px;color:#94a3b8}.nsewa-settings-icon{display:grid;place-items:center;width:39px;height:39px;flex:none;border-radius:13px;font-size:16px}.nsewa-settings-secondary{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 8px;border:1px solid #dbeafe;border-radius:12px;background:#eff6ff;color:#1e40af;font-size:12px;font-weight:800}.nsewa-setting-card{padding:14px;margin-bottom:11px;border:1px solid #e2e8f0;border-radius:14px;background:#fff}.nsewa-setting-card h5{font-size:14px;font-weight:900;color:#172554;margin-bottom:5px}.nsewa-setting-card p{font-size:11px;color:#64748b;line-height:1.55}.nsewa-setting-control{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #f1f5f9}.nsewa-setting-control:last-child{border-bottom:0}.nsewa-setting-control label{font-size:12px;font-weight:750;color:#334155}.nsewa-setting-control small{display:block;color:#64748b;font-size:10px;font-weight:400;margin-top:2px}.nsewa-setting-control input[type=checkbox]{width:19px;height:19px;accent-color:#2563eb;flex:none}.nsewa-setting-control select,.nsewa-setting-control input[type=range]{max-width:52%;accent-color:#2563eb}.nsewa-setting-action{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 13px;border-radius:10px;background:#1d4ed8;color:#fff;font-size:12px;font-weight:800}.nsewa-setting-action.secondary{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe}.nsewa-setting-action.danger{background:#fff1f2;color:#be123c;border:1px solid #fecdd3}body.nsewa-reduced-motion *,body.nsewa-reduced-motion *::before,body.nsewa-reduced-motion *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}@media(max-width:560px){.nsewa-settings-grid{grid-template-columns:1fr}.nsewa-settings-head{padding:17px}.nsewa-settings-folder{min-height:65px}}
       .menu-action{display:flex;align-items:center;gap:.55rem;width:100%;text-align:left;padding:.8rem .75rem;border-radius:.7rem;border:1px solid #e5e7eb;background:#fff;font-size:.92rem;font-weight:600;color:#1f2937}
       .menu-action:hover{background:#fef2f2;border-color:#fecaca}
       body.dark-mode{background:#111827!important;color:#e5e7eb!important}
@@ -2770,6 +2831,15 @@ header.sticky.top-0{z-index:100!important}
             const backdrop = document.getElementById('user-menu-backdrop');
             if (!panel || !backdrop) return;
             const opening = typeof force === 'boolean' ? force : panel.classList.contains('translate-x-full');
+            if (opening) {
+                // Close other navigation dropdowns before showing the user drawer.
+                try { if (typeof window.nsVipCloseMenu === 'function') window.nsVipCloseMenu(); } catch (_) {}
+                document.getElementById('ns-vip-menu-pop')?.classList.remove('is-open','open','active');
+                document.getElementById('nsewa-v27-dd')?.classList.remove('is-open','open','active');
+                document.body.classList.add('nsewa-user-menu-open');
+            } else {
+                document.body.classList.remove('nsewa-user-menu-open');
+            }
             panel.classList.toggle('translate-x-full', !opening);
             backdrop.classList.toggle('hidden', !opening);
             document.getElementById('hamburger-button')?.setAttribute('aria-expanded', String(opening));
@@ -2779,6 +2849,29 @@ header.sticky.top-0{z-index:100!important}
             const ceoMenu = document.getElementById('ceo-private-menu');
             if (ceoMenu) ceoMenu.classList.toggle('hidden', currentUserRole !== 'CEO' || !window.hasVerifiedCeoLayoutSession?.());
         }
+        window.nsewaFilterUserMenu = function(query){
+            const q=String(query||'').trim().toLocaleLowerCase();let shown=0;
+            document.querySelectorAll('#nsewa-user-menu-grid [data-user-folder]').forEach(card=>{const hit=!q||(card.dataset.search||card.textContent).toLocaleLowerCase().includes(q);card.classList.toggle('hidden',!hit);if(hit)shown++;});
+            document.getElementById('nsewa-user-menu-no-results')?.classList.toggle('hidden',shown>0);
+        };
+        window.nsewaOpenUserFolder = function(section){
+            toggleUserMenu(false);
+            const routes={
+                account:()=>editUserProfile(),
+                orders:()=>showOrdersPayments(),
+                payments:()=>showOrdersPayments(),
+                services:()=>{switchTab('workers');setTimeout(()=>document.getElementById('nsewa-worker-advanced-search')?.scrollIntoView({behavior:'smooth',block:'start'}),120);},
+                messages:()=>{if(typeof window.openCommunicationHub==='function')window.openCommunicationHub();else alert('सन्देश सेवा लोड हुँदैछ। केही क्षणपछि पुनः प्रयास गर्नुहोस्।');},
+                notifications:()=>{if(typeof window.toggleNsewaNotifications==='function'){window.toggleNsewaNotifications();const p=document.getElementById('nsewa-notification-panel');if(p?.classList.contains('hidden'))p.classList.remove('hidden');}},
+                security:()=>openSecuritySettings(),
+                settings:()=>openUserSettings(),
+                help:()=>window.openHelpReport?.(),
+                ai:()=>window.openNsewaAI?.()
+            };
+            if(routes[section])routes[section]();
+        };
+        document.addEventListener('keydown',function(e){if(e.key==='Escape'){const q=document.getElementById('nsewa-user-menu-search');if(q&&document.activeElement===q)q.blur();}});
+
         function editUserProfile() {
             toggleUserMenu(false);
             const name=localStorage.getItem('nsewa-profile-name') || document.getElementById('current-user-name').textContent;
@@ -2831,8 +2924,41 @@ header.sticky.top-0{z-index:100!important}
             else if (navigator.clipboard) navigator.clipboard.writeText(invite).then(()=>alert('निमन्त्रणाको सन्देश कपी भयो।')).catch(()=>alert(invite));
             else alert(invite);
         }
-        function openUserSettings() { toggleUserMenu(false); openModal('user-settings-modal'); }
-        function toggleDarkMode() { document.body.classList.toggle('dark-mode'); localStorage.setItem('nsewa-dark-mode', document.body.classList.contains('dark-mode') ? 'on' : 'off'); }
+        function openUserSettings() { toggleUserMenu(false); openModal('user-settings-modal'); backNsewaSettingsHome(); initNsewaSettings(); }
+        function nsewaSettingStatus(message){const el=document.getElementById('nsewa-settings-status');if(el)el.textContent=message;}
+        function nsewaSettingGet(key,fallback=''){try{return localStorage.getItem('nsewa-settings-'+key)??fallback}catch(_){return fallback}}
+        function nsewaSettingSet(key,value){try{localStorage.setItem('nsewa-settings-'+key,String(value));nsewaSettingStatus('सेटिङ सुरक्षित भयो।')}catch(e){nsewaSettingStatus('ब्राउजर Storage भरिएको वा बन्द छ। परिवर्तन सुरक्षित भएन।')}}
+        function initNsewaSettings(){const lang=localStorage.getItem('nsewa-language')||'ne';const choice=document.getElementById('language-choice');if(choice)choice.value=lang;applyNsewaUserPreferences();}
+        function applyNsewaUserPreferences(){
+          const dark=nsewaSettingGet('dark',localStorage.getItem('nsewa-dark-mode')==='on'?'on':'off')==='on';document.body.classList.toggle('dark-mode',dark);localStorage.setItem('nsewa-dark-mode',dark?'on':'off');
+          const size=Math.min(20,Math.max(14,Number(nsewaSettingGet('font-size','16'))||16));document.documentElement.style.fontSize=size+'px';
+          document.body.classList.toggle('nsewa-reduced-motion',nsewaSettingGet('reduced-motion','off')==='on');
+          const density=nsewaSettingGet('density','balanced');if(['compact','balanced','spacious'].includes(density))document.body.setAttribute('data-nsewa-layout-preset',density);
+        }
+        function toggleDarkMode(){const next=document.body.classList.contains('dark-mode')?'off':'on';nsewaSettingSet('dark',next);applyNsewaUserPreferences();}
+        function openNsewaSettingsFolder(folder){
+          const home=document.getElementById('nsewa-settings-home'),panel=document.getElementById('nsewa-settings-panel'),content=document.getElementById('nsewa-settings-panel-content');if(!home||!panel||!content)return;
+          const templates={
+            display:`<h4 class="text-lg font-black text-slate-800 mb-3">Display र Theme</h4><div class="nsewa-setting-card"><h5>रङ शैली</h5><div class="nsewa-setting-control"><div><label for="nsewa-setting-dark">Dark Mode</label><small>वेबसाइटको गाढा/उज्यालो रूप परिवर्तन गर्नुहोस्।</small></div><input id="nsewa-setting-dark" type="checkbox" ${nsewaSettingGet('dark',localStorage.getItem('nsewa-dark-mode')==='on'?'on':'off')==='on'?'checked':''} onchange="nsewaSettingSet('dark',this.checked?'on':'off');applyNsewaUserPreferences()"></div></div><div class="nsewa-setting-card"><h5>अक्षरको आकार</h5><div class="flex items-center gap-3"><span class="text-xs">A</span><input id="nsewa-setting-font" class="flex-1" type="range" min="14" max="20" step="1" value="${Number(nsewaSettingGet('font-size','16'))||16}" oninput="nsewaSettingSet('font-size',this.value);applyNsewaUserPreferences();document.getElementById('nsewa-setting-font-value').textContent=this.value+'px'"><span class="text-lg font-bold">A</span><b id="nsewa-setting-font-value" class="text-xs">${Number(nsewaSettingGet('font-size','16'))||16}px</b></div><p class="mt-2">अक्षर आकार १४ देखि २० पिक्सेलसम्म मिलाउन सकिन्छ।</p></div><div class="nsewa-setting-card"><h5>पेजको घनत्व</h5><select class="w-full border rounded-lg p-3 text-sm" onchange="nsewaSettingSet('density',this.value);applyNsewaUserPreferences()"><option value="compact" ${nsewaSettingGet('density','balanced')==='compact'?'selected':''}>Compact — कम खाली ठाउँ</option><option value="balanced" ${nsewaSettingGet('density','balanced')==='balanced'?'selected':''}>Balanced — सन्तुलित</option><option value="spacious" ${nsewaSettingGet('density','balanced')==='spacious'?'selected':''}>Spacious — बढी खाली ठाउँ</option></select></div>`,
+            language:`<h4 class="text-lg font-black text-slate-800 mb-3">भाषा र क्षेत्र</h4><div class="nsewa-setting-card"><h5>भाषा / Language</h5><select id="language-choice" class="w-full border rounded-lg p-3 mt-2" onchange="setLanguage(this.value)"><option value="ne">नेपाली</option><option value="en">English</option></select><p class="mt-2">भाषा छान्दा वेबसाइटका देखिने सामग्री English वा नेपालीमा स्वतः अनुवाद हुन्छन्। अनुवाद स्वचालित भएकाले केही प्राविधिक शब्दको अर्थ फरक पर्न सक्छ।</p></div><div class="nsewa-setting-card"><h5>क्षेत्रीय सेटिङ</h5><p>देश: नेपाल · समय क्षेत्र: Asia/Kathmandu · मुद्रा: NPR (रु.)</p><p class="mt-1">यी विवरण हाल वेबसाइटको पूर्वनिर्धारित क्षेत्रीय जानकारी हुन्।</p></div>`,
+            privacy:`<h4 class="text-lg font-black text-slate-800 mb-3">गोपनीयता र अनुमति</h4><div class="nsewa-setting-card"><h5>प्रोफाइल दृश्यता प्राथमिकता</h5><div class="nsewa-setting-control"><div><label for="nsewa-setting-profile-visibility">मेरो प्रोफाइल सार्वजनिक देखाउने</label><small>यो प्राथमिकता यही ब्राउजरमा सुरक्षित हुन्छ; वास्तविक पहुँच नियन्त्रणका लागि server-side RLS आवश्यक हुन्छ।</small></div><input id="nsewa-setting-profile-visibility" type="checkbox" ${nsewaSettingGet('profile-visible','on')==='on'?'checked':''} onchange="nsewaSettingSet('profile-visible',this.checked?'on':'off')"></div></div><div class="nsewa-setting-card"><h5>स्थान अनुमति</h5><div class="nsewa-setting-control"><div><label>स्थान प्रयोग गर्ने अनुमति</label><small>अनुमति माग्दा ब्राउजरको आफ्नै अनुमति संवाद खुल्छ। GPS निर्देशांक यहाँ सेभ गरिँदैन।</small></div><input id="nsewa-setting-location" type="checkbox" ${nsewaSettingGet('location-consent','off')==='on'?'checked':''} onchange="nsewaToggleLocationConsent(this.checked)"></div><button class="nsewa-setting-action secondary mt-3" onclick="nsewaCheckLocationPermission()"><i class="fa-solid fa-location-crosshairs"></i> अनुमति स्थिति जाँच्नुहोस्</button><p id="nsewa-location-status" class="mt-2"></p></div><div class="nsewa-setting-card"><p>महत्त्वपूर्ण: यहाँको प्रोफाइल दृश्यता विकल्प केवल प्रयोगकर्ताको प्राथमिकता हो। यसले Supabase RLS वा वास्तविक सार्वजनिक पहुँच आफैँ परिवर्तन गर्दैन।</p></div>`,
+            storage:`<h4 class="text-lg font-black text-slate-800 mb-3">Storage र मेरो डाटा</h4><div class="nsewa-setting-card"><h5>ब्राउजर Storage</h5><p id="nsewa-storage-info">Storage विवरण जाँचिँदैछ…</p><button class="nsewa-setting-action secondary mt-3" onclick="nsewaRefreshStorage()"><i class="fa-solid fa-rotate"></i> पुनः जाँच</button></div><div class="nsewa-setting-card"><h5>मेरो डाटा Export</h5><p>प्रोफाइलका उपलब्ध स्थानीय विवरण र तपाईंका Settings मात्र JSON फाइलमा निकालिन्छन्। Login token, पासवर्ड वा server-side अर्डर समावेश हुँदैनन्।</p><button class="nsewa-setting-action mt-3" onclick="nsewaExportMyData()"><i class="fa-solid fa-download"></i> मेरो डाटा डाउनलोड</button></div><div class="nsewa-setting-card"><h5>Cache खाली गर्नुहोस्</h5><p>यस वेबसाइटका Cache Storage entries मात्र हटाइन्छन्। Login, प्रोफाइल, अर्डर वा database डाटा मेटिँदैन।</p><button class="nsewa-setting-action danger mt-3" onclick="clearSpace()"><i class="fa-solid fa-broom"></i> Cache खाली गर्नुहोस्</button></div>`,
+            experience:`<h4 class="text-lg font-black text-slate-800 mb-3">वेबसाइट प्राथमिकता</h4><div class="nsewa-setting-card"><div class="nsewa-setting-control"><div><label for="nsewa-setting-motion">Animation घटाउने</label><small>अनावश्यक transition र motion कम गर्छ।</small></div><input id="nsewa-setting-motion" type="checkbox" ${nsewaSettingGet('reduced-motion','off')==='on'?'checked':''} onchange="nsewaSettingSet('reduced-motion',this.checked?'on':'off');applyNsewaUserPreferences()"></div><div class="nsewa-setting-control"><div><label for="nsewa-setting-confirm">महत्त्वपूर्ण कामअघि पुष्टि माग्ने</label><small>Reset र स्थानीय cache सफाइअघि पुष्टि माग्ने विकल्प।</small></div><input id="nsewa-setting-confirm" type="checkbox" ${nsewaSettingGet('confirm-actions','on')==='on'?'checked':''} onchange="nsewaSettingSet('confirm-actions',this.checked?'on':'off')"></div></div><div class="nsewa-setting-card"><h5>प्राथमिकता Reset</h5><p>यो वेबसाइटको Theme, अक्षर आकार, भाषा, दृश्यता र प्रदर्शन प्राथमिकता पूर्वनिर्धारित अवस्थामा फर्काउँछ। खाता वा अर्डर डाटा छुँदैन।</p><button class="nsewa-setting-action danger mt-3" onclick="nsewaResetUserSettings()"><i class="fa-solid fa-rotate-left"></i> Settings Reset</button></div>`,
+            system:`<h4 class="text-lg font-black text-slate-800 mb-3">वेबसाइट जानकारी तथा जडान जाँच</h4><div class="nsewa-setting-card"><div class="flex items-center justify-between gap-3"><h5 class="!mb-0">जडान स्थिति</h5><span id="nsewa-connection-badge" class="text-xs font-bold rounded-full px-3 py-1 bg-slate-100 text-slate-600">जाँच हुँदैछ</span></div><p id="nsewa-connection-info" class="mt-3">जडान जाँच हुँदैछ…</p><button class="nsewa-setting-action secondary mt-3" id="nsewa-connection-check-btn" onclick="nsewaCheckConnection()"><i class="fa-solid fa-rotate"></i> फेरि जाँच गर्नुहोस्</button><p class="mt-2">यसले वेबसाइट पहुँच र उपलब्ध भएमा Login session जाँच्छ।</p></div><div class="nsewa-setting-card"><h5>वेबसाइट जानकारी</h5><div class="flex items-center gap-3 mt-2"><span class="grid place-items-center rounded-xl bg-blue-50 text-blue-700 w-11 h-11"><i class="fa-solid fa-house-laptop text-lg"></i></span><div><b class="block text-sm text-slate-800">मेरो सेवा</b><small class="text-xs text-slate-500">Public Website</small></div></div><p class="mt-3">नेपालमा सेवा तथा सामान खोज्न र उपलब्ध सुविधाहरू प्रयोग गर्न बनाइएको वेबसाइट।</p><p class="mt-2">वेबसाइट: <a class="text-blue-700 font-semibold" href="https://nmmerosewa5690-star.github.io/Mero-Sewa/" target="_blank" rel="noopener">Mero-Sewa</a></p></div>`
+          };
+          content.innerHTML=templates[folder]||'<p>यो सेटिङ उपलब्ध छैन।</p>';home.classList.add('hidden');panel.classList.remove('hidden');
+          if(folder==='language'){const el=document.getElementById('language-choice');if(el)el.value=localStorage.getItem('nsewa-language')||'ne'}
+          if(folder==='storage')nsewaRefreshStorage();if(folder==='system')nsewaCheckConnection();
+          if(folder==='privacy')nsewaCheckLocationPermission();
+        }
+        function backNsewaSettingsHome(){document.getElementById('nsewa-settings-panel')?.classList.add('hidden');document.getElementById('nsewa-settings-home')?.classList.remove('hidden');}
+        function nsewaToggleLocationConsent(allowed){nsewaSettingSet('location-consent',allowed?'on':'off');const el=document.getElementById('nsewa-location-status');if(!allowed){if(el)el.textContent='वेबसाइटको स्थान प्राथमिकता बन्द गरियो।';return;}if(!navigator.geolocation){if(el)el.textContent='यो ब्राउजरले स्थान सुविधा समर्थन गर्दैन।';return;}navigator.geolocation.getCurrentPosition(()=>{if(el)el.textContent='ब्राउजरले स्थान अनुमति दिएको छ। निर्देशांक सुरक्षित गरिएको छैन।'},e=>{if(el)el.textContent=e.code===1?'स्थान अनुमति अस्वीकार भयो। ब्राउजर Settings मा अनुमति दिनुहोस्।':'स्थान पत्ता लगाउन सकिएन। HTTPS र device location जाँच्नुहोस्।';nsewaSettingSet('location-consent','off');const c=document.getElementById('nsewa-setting-location');if(c)c.checked=false;},{enableHighAccuracy:false,timeout:10000,maximumAge:60000});}
+        async function nsewaCheckLocationPermission(){const el=document.getElementById('nsewa-location-status');if(!el)return;if(!navigator.permissions?.query){el.textContent='अनुमति स्थिति जाँच्न उपलब्ध छैन; स्थान बटन थिचेर ब्राउजर अनुमति जाँच्नुहोस्।';return;}try{const p=await navigator.permissions.query({name:'geolocation'});el.textContent='ब्राउजर स्थान अनुमति: '+({granted:'स्वीकृत',denied:'अस्वीकृत',prompt:'अनुमति माग्न बाँकी'}[p.state]||p.state); }catch(_){el.textContent='स्थान अनुमति स्थिति उपलब्ध छैन।';}}
+        async function nsewaRefreshStorage(){const el=document.getElementById('nsewa-storage-info');if(!el)return;try{if(navigator.storage?.estimate){const e=await navigator.storage.estimate(),used=(e.usage||0)/1048576,total=(e.quota||0)/1048576;el.textContent=`प्रयोग भएको: ${used.toFixed(2)} MB · उपलब्ध कोटा: ${total.toFixed(1)} MB (ब्राउजरले दिएको अनुमान)`;}else el.textContent='यो ब्राउजरले Storage अनुमान सुविधा उपलब्ध गराएको छैन।';}catch(_){el.textContent='Storage विवरण पढ्न सकिएन।';}}
+        function nsewaExportMyData(){const keys=['nsewa-profile-name','nsewa-profile-intro','nsewa-profile-phone','nsewa-email','nsewa-address','nsewa-profession','nsewa-birth-date','nsewa-language','nsewa-dark-mode'];const data={exported_at:new Date().toISOString(),note:'यो फाइलमा उपलब्ध स्थानीय प्रोफाइल विवरण र प्राथमिकता मात्र छन्। Authentication secrets, server-side records र orders समावेश छैनन्.',profile:{},settings:{}};keys.forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)data.profile[k]=v}catch(_){}});['dark','font-size','density','language','profile-visible','location-consent','reduced-motion','confirm-actions'].forEach(k=>{const v=nsewaSettingGet(k,null);if(v!==null)data.settings[k]=v});const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mero-sewa-my-data.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);nsewaSettingStatus('उपलब्ध स्थानीय डाटा JSON फाइलमा डाउनलोड गरियो।');}
+        async function nsewaCheckConnection(){const el=document.getElementById('nsewa-connection-info'),badge=document.getElementById('nsewa-connection-badge'),btn=document.getElementById('nsewa-connection-check-btn');if(!el)return;if(btn){btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> जाँच हुँदैछ…'}if(badge){badge.textContent='जाँच हुँदैछ';badge.className='text-xs font-bold rounded-full px-3 py-1 bg-slate-100 text-slate-600'}el.textContent='वेबसाइट र Login स्थिति जाँच हुँदैछ…';let siteOk=false,authText='Login सेवा उपलब्ध छैन';try{if(!navigator.onLine)throw new Error('अफलाइन');const r=await fetch(location.origin+'/?nsewa_connection_check='+Date.now(),{method:'HEAD',cache:'no-store',credentials:'same-origin'});siteOk=r.ok;if(!siteOk)throw new Error('वेबसाइट प्रतिक्रिया प्राप्त भएन');}catch(_){siteOk=false;}if(siteOk&&window.nsewaSupabaseReady&&window.nsewaSupabase?.auth){try{const s=await window.nsewaSupabase.auth.getSession();if(s.error)authText='Login स्थिति जाँच्न सकिएन';else if(!s.data?.session)authText='अहिले Login गरिएको छैन';else{const u=await window.nsewaSupabase.auth.getUser();authText=u.error?'Login session पुनः जाँच गर्न सकिएन':(u.data?.user?'Login session सक्रिय':'Login गर्नुभएको छैन');}}catch(_){authText='Login स्थिति जाँच्न सकिएन';}}else if(siteOk)authText='Login सेवा तयार छैन';const ok=siteOk;el.textContent=(siteOk?'वेबसाइट जडित':'वेबसाइटमा पहुँच हुन सकेन')+' · '+authText+'.';if(badge){badge.textContent=ok?'जडित':'जडान समस्या';badge.className='text-xs font-bold rounded-full px-3 py-1 '+(ok?'bg-emerald-50 text-emerald-700':'bg-rose-50 text-rose-700')}if(btn){btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-rotate"></i> फेरि जाँच गर्नुहोस्'}}
+        async function nsewaResetUserSettings(){if(nsewaSettingGet('confirm-actions','on')==='on'&&!confirm('तपाईंका वेबसाइट प्राथमिकता पूर्वनिर्धारित अवस्थामा फर्काउने?'))return;['dark','font-size','density','language','profile-visible','location-consent','reduced-motion','confirm-actions'].forEach(k=>localStorage.removeItem('nsewa-settings-'+k));localStorage.removeItem('nsewa-language');localStorage.removeItem('nsewa-dark-mode');document.documentElement.style.fontSize='';document.body.classList.remove('nsewa-reduced-motion','dark-mode');document.body.setAttribute('data-nsewa-layout-preset','balanced');initNsewaSettings();nsewaSettingStatus('प्राथमिकता पूर्वनिर्धारित अवस्थामा फर्काइयो। खाता वा अर्डर डाटा परिवर्तन गरिएको छैन।');backNsewaSettingsHome();}
+        function toggleDarkMode(){const next=document.body.classList.contains('dark-mode')?'off':'on';nsewaSettingSet('dark',next);applyNsewaUserPreferences();}
         function showOrdersPayments() { toggleUserMenu(false); const m=document.getElementById('orders-payments-modal'); if(m){m.classList.remove('hidden'); if(window.nsewaLoadMyOrders)window.nsewaLoadMyOrders();} }
         function addAccount() { toggleUserMenu(false); openModal('auth-modal'); }
         async function logoutUser() {
@@ -2857,16 +2983,36 @@ header.sticky.top-0{z-index:100!important}
         }
         function showSecurityInfo() { alert('व्यक्तिगत सुरक्षा: बलियो पासवर्ड प्रयोग गर्नुहोस् र OTP कसैलाई नदिनुहोस्। खाता सुरक्षा server-side authentication र authorization मा निर्भर हुन्छ।'); }
         function showServerInfo() { alert('डाटा सर्भर: जडित backend र database को अवस्था API जाँचबाट मात्र पुष्टि हुन्छ। वास्तविक प्रयोगका लागि सुरक्षित server-side authentication, database access policies र monitoring आवश्यक छन्।'); }
-        function clearSpace() {
-            if (!confirm('यस वेबसाइटको स्थानीय प्रोफाइल/थिम प्राथमिकता हटाउने? अर्डर वा खाताको सर्भर डाटा यसले मेटाउँदैन।')) return;
-            ['nsewa-profile-name','nsewa-profile-phone','nsewa-dark-mode','nsewa-language'].forEach(k=>localStorage.removeItem(k));
-            document.body.classList.remove('dark-mode');
-            alert('स्थानीय प्राथमिकता हटाइयो।');
+        async function clearSpace() {
+            if(nsewaSettingGet('confirm-actions','on')==='on'&&!confirm('यस वेबसाइटका Cache Storage entries मात्र खाली गर्ने? Login, profile, order वा server data मेटिँदैन।'))return;
+            let removed=0;try{if('caches' in window){const names=await caches.keys();for(const name of names){if(name.toLowerCase().includes('mero')||name.toLowerCase().includes('nsewa')||name.toLowerCase().includes('workbox')){if(await caches.delete(name))removed++;}}}}catch(e){nsewaSettingStatus('Cache हटाउन ब्राउजरले अनुमति दिएन: '+(e.message||''));return;}
+            nsewaSettingStatus(removed+' वटा सम्बन्धित Cache खाली गरियो। Login, प्रोफाइल, अर्डर र database डाटा सुरक्षित छन्।');alert(removed+' वटा सम्बन्धित Cache खाली गरियो। व्यक्तिगत/अर्डर डाटा मेटाइएको छैन।');nsewaRefreshStorage();
         }
-        function setLanguage(lang) { localStorage.setItem('nsewa-language', lang); alert(lang === 'en' ? 'English preference saved. Full website translation is not yet implemented.' : 'नेपाली भाषा प्राथमिकता सुरक्षित भयो।'); }
+        window.nsewaApplyGoogleLanguage = function(lang){
+          if(!['ne','en'].includes(lang)) return false;
+          var combo=document.querySelector('select.goog-te-combo');
+          if(!combo) return false;
+          combo.value=lang;
+          combo.dispatchEvent(new Event('change',{bubbles:true}));
+          return true;
+        };
+        function setLanguage(lang) {
+          if(!['ne','en'].includes(lang))return;
+          localStorage.setItem('nsewa-language',lang);
+          nsewaSettingSet('language',lang);
+          document.documentElement.setAttribute('lang',lang);
+          var tries=0;
+          var apply=function(){
+            if(window.nsewaApplyGoogleLanguage(lang)){nsewaSettingStatus(lang==='en'?'Language changed to English.':'भाषा नेपालीमा परिवर्तन गरियो।');return;}
+            if(tries++<20){setTimeout(apply,300);return;}
+            nsewaSettingStatus(lang==='en'?'English चयन सुरक्षित भयो। अनुवाद सेवा लोड नभएकाले पेज रिफ्रेस गरी फेरि प्रयास गर्नुहोस्।':'नेपाली चयन सुरक्षित भयो।');
+          };
+          apply();
+        }
         async function deleteProfilePermanently() {
             const client = window.nsewaSupabaseReady && window.nsewaSupabase ? window.nsewaSupabase : null;
             if (!client) { alert('सुरक्षित Supabase जडान उपलब्ध छैन। कुनै डाटा मेटाइएको छैन।'); return; }
+
             let user;
             try {
                 const result = await client.auth.getUser();
@@ -2875,31 +3021,75 @@ header.sticky.top-0{z-index:100!important}
             } catch (error) { alert(error.message || 'Authentication जाँच असफल भयो।'); return; }
 
             const profileId = String(user.id || '');
+            const accountEmail = String(user.email || '').trim().toLowerCase();
             if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(profileId)) {
                 alert('Supabase Profile UUID अमान्य छ। कुनै डाटा मेटाइएको छैन।'); return;
             }
-            const typedId = prompt('स्थायी रूपमा खाता मेटाउन आफ्नो Supabase Profile UUID जस्ताको तस्तै लेख्नुहोस्:\n' + profileId);
-            if (typedId === null) return;
-            if (typedId.trim().toLowerCase() !== profileId.toLowerCase()) {
-                alert('Profile UUID मिलेन। कुनै डाटा मेटाइएको छैन।'); return;
+            if (!accountEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(accountEmail)) {
+                alert('तपाईंको Supabase खातामा मान्य इमेल ठेगाना छैन। पहिले खाताको इमेल अद्यावधिक/प्रमाणित गर्नुहोस्।'); return;
             }
-            const confirmText = prompt('अन्तिम सुरक्षा पुष्टि: DELETE लेख्नुहोस्। यो कार्य फिर्ता गर्न सकिँदैन।');
-            if (confirmText !== 'DELETE') { alert('पुष्टि मिलेन। कुनै डाटा मेटाइएको छैन।'); return; }
+
+            const enteredEmail = prompt('खाता मेटाउन इमेल OTP आवश्यक छ। आफ्नो यो खातामा जोडिएको इमेल ठेगाना लेख्नुहोस्:', accountEmail);
+            if (enteredEmail === null) return;
+            if (enteredEmail.trim().toLowerCase() !== accountEmail) {
+                alert('तपाईंले लेख्नुभएको इमेल यो Login खाताको इमेलसँग मिलेन। कुनै OTP पठाइएको छैन र खाता मेटिएको छैन।'); return;
+            }
+
             try {
+                const { error: otpError } = await client.auth.signInWithOtp({
+                    email: accountEmail,
+                    options: { shouldCreateUser: false }
+                });
+                if (otpError) throw otpError;
+            } catch (error) {
+                console.error('Account deletion OTP request failed:', error);
+                alert('इमेल OTP पठाउन सकिएन। Supabase Auth को Email OTP template मा {{ .Token }} र SMTP सेटिङ जाँच्नुहोस्।\nविवरण: ' + (error.message || 'Unknown error'));
+                return;
+            }
+
+            alert('तपाईंको खातामा जोडिएको इमेलमा OTP पठाइएको अनुरोध सफल भयो। Inbox र Spam/Junk जाँच्नुहोस्।');
+            const token = prompt('इमेलमा आएको OTP लेख्नुहोस् (६–८ अङ्क):');
+            if (token === null) return;
+            const cleanToken = token.replace(/\s+/g, '');
+            if (!/^\d{6,8}$/.test(cleanToken)) {
+                alert('OTP ६–८ अङ्कको हुनुपर्छ। खाता मेटिएको छैन।'); return;
+            }
+
+            try {
+                const { data: verified, error: verifyError } = await client.auth.verifyOtp({
+                    email: accountEmail,
+                    token: cleanToken,
+                    type: 'email'
+                });
+                if (verifyError) throw verifyError;
+                if (!verified?.user || !verified?.session) throw new Error('OTP प्रमाणित भए पनि Login session प्राप्त भएन।');
+                if (String(verified.user.id) !== profileId ||
+                    String(verified.user.email || '').trim().toLowerCase() !== accountEmail) {
+                    try { await client.auth.signOut({ scope: 'local' }); } catch (_) {}
+                    throw new Error('OTP प्रमाणित भएको खाता हाल Login भएको खातासँग मिलेन। सुरक्षाका लागि खाता मेटाइएको छैन; फेरि Login गर्नुहोस्।');
+                }
+
+                const confirmText = prompt('इमेल OTP सफलतापूर्वक प्रमाणित भयो। खाता र यससँग सम्बन्धित डाटा स्थायी रूपमा मेटाउन अन्तिम पुष्टि स्वरूप DELETE लेख्नुहोस्। यो कार्य फिर्ता गर्न सकिँदैन।');
+                if (confirmText !== 'DELETE') {
+                    alert('अन्तिम पुष्टि भएन। तपाईंको खाता मेटाइएको छैन।');
+                    return;
+                }
+
                 const { data, error } = await client.functions.invoke('delete-account', {
                     body: { profile_uuid: profileId }
                 });
                 if (error) throw error;
                 if (!data?.success) throw new Error(data?.error || 'सर्भरले खाता मेटाएको पुष्टि गरेन।');
+
                 try { await client.auth.signOut({ scope: 'local' }); } catch (_) {}
                 localStorage.removeItem('nsewa-auth-session');
                 currentPersonalId = null;
                 currentUserRole = 'Client';
-                alert('तपाईंको खाता मेटाउने अनुरोध सर्भरबाट सफल भएको पुष्टि भयो।');
+                alert('इमेल OTP प्रमाणित भयो र सर्भरले तपाईंको खाता मेटिएको पुष्टि गर्‍यो।');
                 location.reload();
             } catch (error) {
                 console.error('Secure account deletion failed:', error);
-                alert('खाता मेटाउन सकिएन। delete-account Edge Function deploy भएको, Audit table तयार भएको र पुनः Authentication गरिएको छ कि जाँच्नुहोस्। कुनै स्थानीय नक्कली deletion गरिएको छैन।\nविवरण: ' + (error.message || 'Unknown error'));
+                alert('खाता मेटाउन सकिएन। कुनै स्थानीय नक्कली deletion गरिएको छैन। OTP म्याद सकिएको भए नयाँ OTP माग्नुहोस्। delete-account Edge Function ले हालको प्रमाणित Login प्रयोगकर्ताको खाता मात्र मेटाउने गरी deploy भएको हुनुपर्छ।\nविवरण: ' + (error.message || 'Unknown error'));
             }
         }
         const NSEWA_SECURITY_GROUPS = [
@@ -3153,7 +3343,8 @@ header.sticky.top-0{z-index:100!important}
             const savedName = localStorage.getItem('nsewa-profile-name');
             if (savedName) document.getElementById('current-user-name').textContent = savedName;
             const savedLang = localStorage.getItem('nsewa-language');
-            if (savedLang) document.getElementById('language-choice').value = savedLang;
+            if (savedLang && document.getElementById('language-choice')) document.getElementById('language-choice').value = savedLang;
+            try{applyNsewaUserPreferences();}catch(e){console.warn('User preferences could not be applied:',e);}
         });
 
         /* ----------------------------------------------------
@@ -3391,7 +3582,7 @@ button[aria-label="बन्द"]:hover,button[aria-label="बन्द गर�
  const save=x=>{try{localStorage.setItem(KEY,JSON.stringify(x.slice(0,100)))}catch(_){}};
  window.renderNsewaNotifications=function(){const items=read(),bar=document.getElementById('nsewa-notification-bar'),panel=document.getElementById('nsewa-notification-panel'),list=document.getElementById('nsewa-notification-list'),count=document.getElementById('nsewa-notification-count'),summary=document.getElementById('nsewa-notification-summary');if(bar)bar.classList.add('hidden');if(panel)panel.classList.add('hidden');if(count)count.textContent=String(items.filter(x=>!x.read).length);if(summary)summary.textContent=items.length?items[0].title||'नयाँ सूचना':'';if(list){list.replaceChildren();if(!items.length){const p=document.createElement('p');p.className='p-4 text-center text-sm text-slate-500';p.textContent='अहिलेसम्म नयाँ सूचना छैन।';list.appendChild(p)}items.forEach(x=>{const c=document.createElement('article');c.className='rounded-xl border p-3 '+(x.read?'border-slate-100 bg-white':'border-red-200 bg-red-50');const h=document.createElement('p');h.className='font-bold text-sm';h.textContent=x.title||'सूचना';const b=document.createElement('p');b.className='mt-1 text-sm text-slate-600';b.textContent=x.body||'';const t=document.createElement('p');t.className='mt-2 text-[10px] text-slate-400';t.textContent=x.at?new Date(x.at).toLocaleString('ne-NP'):'';c.append(h,b,t);list.appendChild(c)})}};
  window.addNsewaNotification=function(title,body,type){const items=read();items.unshift({id:(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now()),title:String(title||'सूचना').slice(0,160),body:String(body||'').slice(0,1200),type:String(type||'info'),at:Date.now(),read:false});save(items);window.renderNsewaNotifications?.()};
- window.toggleNsewaNotifications=function(){const p=document.getElementById('nsewa-notification-panel');if(!p)return;const items=read();if(!items.length){p.classList.add('hidden');return}const open=p.classList.contains('hidden');p.classList.toggle('hidden',!open);const b=document.querySelector('[aria-controls="nsewa-notification-panel"]');if(b)b.setAttribute('aria-expanded',String(open))};
+ window.toggleNsewaNotifications=function(){const p=document.getElementById('nsewa-notification-panel');if(!p)return;window.renderNsewaNotifications?.();const open=p.classList.contains('hidden');p.classList.toggle('hidden',!open);const b=document.querySelector('[aria-controls="nsewa-notification-panel"]');if(b)b.setAttribute('aria-expanded',String(open))};
  window.markNsewaNotificationsRead=function(){save(read().map(x=>({...x,read:true})));window.renderNsewaNotifications?.()};
  window.clearNsewaNotifications=function(){save([]);window.renderNsewaNotifications?.()};
  window.requestNsewaNotificationPermission=async function(){alert('यो वेबसाइट संस्करणमा Browser notification permission सक्रिय गरिएको छैन।')};
@@ -3410,10 +3601,15 @@ button[aria-label="बन्द"]:hover,button[aria-label="बन्द गर�
     const profileName=localStorage.getItem('nsewa-profile-name') ||
       document.getElementById('current-user-name')?.textContent || 'प्रयोगकर्ता';
     if(img) img.src=avatar || DEFAULT_AVATAR;
+    const menuAvatar=document.getElementById('menu-user-avatar-image');
+    const menuAvatarWrap=menuAvatar?.closest('.nsewa-menu-user-avatar');
+    const menuAvatarFallback=document.getElementById('menu-user-avatar-fallback');
+    if(menuAvatar){menuAvatar.src=avatar||'';menuAvatarWrap?.classList.toggle('has-photo',!!avatar);}
     if(name) name.textContent=profileName;
     if(name) name.title=profileName;
   }
   window.syncNsewaBlueProfile=syncBlueProfile;
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',syncBlueProfile,{once:true});else syncBlueProfile();
   window.nsewaStepBack=function(){
     // Close the most recently opened visible overlay first.
     const overlays=[...document.querySelectorAll('[id$="-modal"], #user-menu')];
@@ -3514,7 +3710,7 @@ button[aria-label="बन्द"]:hover,button[aria-label="बन्द गर�
  const oldOpen=window.openPersonalAccountsFolder;window.openPersonalAccountsFolder=async function(){if(!(await window.nsewaEnsureCeoFolderSession?.())){alert('CEO login सत्र प्रमाणित हुन सकेन। कृपया CEO Email OTP बाट पुनः login गर्नुहोस्।');return;}if(typeof oldOpen==='function')await oldOpen();const m=$('personal-accounts-folder-modal');if(m){m.classList.remove('hidden');m.classList.add('flex')}await window.renderCeoManagedAccounts(true)};
 })();
 </script>
-<!-- Nepali Sewa AI prototype: UI only; live AI requires a secure backend/API -->
+<!-- Nepali Sewa AI: modal UI and secure Supabase Edge Function integration -->
 <div aria-labelledby="nsewa-ai-title" aria-modal="true" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/70 p-3 sm:p-6" id="nsewa-ai-modal" role="dialog">
 <div class="w-full max-w-5xl max-h-[94vh] overflow-y-auto rounded-2xl bg-white text-slate-800 shadow-2xl">
 <div class="flex items-center justify-between gap-3 rounded-t-2xl bg-gradient-to-r from-violet-800 to-indigo-700 p-4 text-white">
@@ -3523,20 +3719,29 @@ button[aria-label="बन्द"]:hover,button[aria-label="बन्द गर�
 </div>
 <div class="grid gap-4 p-4 md:grid-cols-[220px_1fr]">
 <aside class="space-y-2">
-<div class="rounded-xl bg-amber-50 p-3 text-xs leading-5 text-amber-900"><b>जानकारी:</b> AI को मुख्य नियन्त्रण CEO Dashboard → AI Control &amp; Settings बाट मात्र खोलिन्छ। वास्तविक AI जवाफ/तस्बिरका लागि सुरक्षित server/API जडान आवश्यक छ।</div>
+<div class="rounded-xl border border-violet-100 bg-violet-50 p-3">
+  <p class="mb-2 text-xs font-bold uppercase tracking-wide text-violet-800">सहायक उपकरण</p>
+  <button type="button" onclick="nsewaAIView('chat')" class="mb-2 w-full rounded-lg bg-violet-700 px-3 py-2 text-left text-sm font-bold text-white">💬 AI कुराकानी</button>
+  <button type="button" onclick="nsewaAIView('image')" class="w-full rounded-lg border border-violet-200 bg-white px-3 py-2 text-left text-sm font-semibold text-violet-900">🎨 AI तस्बिर सिर्जना</button>
+</div>
+<div class="rounded-xl border p-3 text-xs leading-5 text-slate-600"><b>सुरक्षित प्रयोग:</b> AI अनुरोध सुरक्षित Supabase Edge Function मार्फत पठाइन्छ। API Key वेबसाइटमा राखिँदैन।</div>
+<div id="nsewa-ai-connection-status" aria-live="polite" class="rounded-lg bg-slate-50 p-3 text-xs text-slate-600">AI सेवा जडान जाँच्न तयार।</div>
 </aside>
 <section class="space-y-3" id="nsewa-ai-chat-view">
-<div class="rounded-xl bg-violet-50 p-4"><b>नमस्कार! म Nepali Sewa AI को नमुना इन्टरफेस हुँ।</b><p class="mt-1 text-sm">वेबसाइटमा सेवा खोज्ने, व्यवसायको विवरण लेख्ने, नेपाली/अंग्रेजी अनुवाद र ग्राहक सहायता जस्ता कामका लागि डिजाइन गरिएको।</p></div>
-<div aria-live="polite" class="min-h-48 max-h-72 space-y-3 overflow-y-auto rounded-xl border p-3" id="nsewa-ai-chat-log"><p class="text-sm text-slate-500">तपाईंको प्रश्न यहाँ देखिनेछ। वास्तविक AI उत्तरका लागि API जडान बाँकी छ।</p></div>
-<form class="flex flex-col gap-2 sm:flex-row" onsubmit="sendNsewaAIChat(event)"><textarea class="min-w-0 flex-1 rounded-xl border p-3" id="nsewa-ai-prompt" placeholder="नेपालीमा प्रश्न लेख्नुहोस्…" required="" rows="2"></textarea><button class="rounded-xl bg-violet-700 px-5 py-3 font-bold text-white" type="submit">पठाउनुहोस्</button></form>
+<div class="rounded-xl bg-violet-50 p-4"><b>नमस्कार! म Nepali Sewa AI हुँ।</b><p class="mt-1 text-sm">नेपाली सेवाका सुविधा बुझ्न, सेवा/प्राविधिक सहायता पाउन, लेखन सुधार्न, नेपाली–अंग्रेजी अनुवाद गर्न र सिर्जनात्मक आइडिया बनाउन प्रश्न सोध्नुहोस्।</p><p class="mt-2 text-xs text-violet-800">AI उत्तर उपयोगी सहायक जानकारी हो; अर्डर, भुक्तानी वा खाता परिवर्तन जस्ता काम आफैँ सम्पन्न गर्दैन।</p></div>
+<div class="flex flex-wrap gap-2"><button type="button" class="rounded-full border px-3 py-1.5 text-xs" onclick="nsewaAIFill('Mero Sewa मा प्राविधिक सेवा कसरी खोज्ने?')">सेवा कसरी खोज्ने?</button><button type="button" class="rounded-full border px-3 py-1.5 text-xs" onclick="nsewaAIFill('यो नेपाली वाक्यलाई राम्रो र स्पष्ट बनाइदिनुहोस्: ')" >लेखन सुधार</button><button type="button" class="rounded-full border px-3 py-1.5 text-xs" onclick="nsewaAIFill('यो वाक्य नेपालीबाट अंग्रेजीमा अनुवाद गर्नुहोस्: ')" >अनुवाद</button></div>
+<div aria-live="polite" aria-relevant="additions" class="min-h-48 max-h-[48vh] space-y-3 overflow-y-auto rounded-xl border bg-slate-50 p-3" id="nsewa-ai-chat-log"><p class="text-sm text-slate-500">कुराकानी सुरु गर्न आफ्नो प्रश्न लेख्नुहोस्।</p></div>
+<form class="flex flex-col gap-2 sm:flex-row" onsubmit="sendNsewaAIChat(event)"><textarea maxlength="4000" class="min-w-0 flex-1 rounded-xl border p-3" id="nsewa-ai-prompt" placeholder="नेपाली वा अंग्रेजीमा प्रश्न लेख्नुहोस्…" required="" rows="2"></textarea><button data-nsewa-ai-requires="chat" class="rounded-xl bg-violet-700 px-5 py-3 font-bold text-white" id="nsewa-ai-send" type="submit">पठाउनुहोस्</button></form>
+<p class="text-xs text-slate-500">कुराकानी यस ब्राउजरमा स्थायी रूपमा सुरक्षित हुँदैन। संवेदनशील व्यक्तिगत विवरण नलेख्नुहोस्।</p>
 </section>
 <section class="hidden space-y-3" id="nsewa-ai-image-view">
-<h3 class="text-lg font-extrabold">Image AI — तस्बिर बनाउने अनुरोध</h3><p class="text-sm text-slate-600">सेवा/सामानको प्रचार तस्बिरका लागि विवरण लेख्नुहोस्। यो बटनले अहिले prompt तयार गर्छ; वास्तविक तस्बिर बनाउन image-generation API/backend जडान गर्नुपर्छ।</p>
-<textarea class="w-full rounded-xl border p-3" id="nsewa-ai-image-prompt" placeholder="जस्तै: नेपाली प्राविधिक सेवाको आधुनिक विज्ञापन, सफा डिजाइन, निलो र रातो रङ" rows="4"></textarea>
-<button class="rounded-xl bg-indigo-700 px-5 py-3 font-bold text-white" onclick="prepareNsewaAIImagePrompt()">तस्बिरको Prompt तयार गर्नुहोस्</button>
-<textarea class="w-full rounded-xl border bg-slate-50 p-3" id="nsewa-ai-image-output" placeholder="तयार prompt यहाँ आउँछ" readonly="" rows="4"></textarea>
-<div class="mt-3 flex flex-wrap gap-2"><button class="rounded-xl bg-violet-700 px-4 py-2 font-bold text-white" onclick="prepareNsewaAIImagePrompt(); const status=document.getElementById('nsewa-ai-image-status'); if(status) status.textContent='वास्तविक तस्बिर बनाउन सुरक्षित Image API/backend जडान बाँकी छ। तयार भएको Prompt Copy गर्न सक्नुहुन्छ।';" type="button">AI तस्बिर सेवा जाँच्नुहोस्</button><span aria-live="polite" class="self-center text-sm" id="nsewa-ai-image-status"></span></div>
-<button class="rounded-xl border px-4 py-2 font-semibold" onclick="copyNsewaAIImagePrompt()">Prompt Copy</button>
+<h3 class="text-lg font-extrabold">AI तस्बिर सिर्जना</h3>
+<p class="text-sm text-slate-600">तपाईंले चाहेको तस्बिरको विषय, शैली, रङ र प्रयोग लेख्नुहोस्। AI ले वास्तविक तस्बिर सिर्जना गर्नेछ।</p>
+<label for="nsewa-ai-image-prompt" class="text-sm font-semibold">तस्बिरको विवरण</label>
+<textarea class="w-full rounded-xl border p-3" id="nsewa-ai-image-prompt" placeholder="जस्तै: नेपाली प्राविधिक सेवाको आधुनिक प्रचार तस्बिर, पहाडको परिवेश, रातो र निलो रङ, सफा र व्यावसायिक डिजाइन" rows="4" maxlength="2000"></textarea>
+<button data-nsewa-ai-requires="image" class="rounded-xl bg-indigo-700 px-5 py-3 font-bold text-white" id="nsewa-ai-image-generate" onclick="generateNsewaAIImage()" type="button">तस्बिर बनाउनुहोस्</button>
+<p aria-live="polite" class="text-sm text-slate-600" id="nsewa-ai-image-status">तस्बिर बनाउन विवरण लेखेर बटन थिच्नुहोस्।</p>
+<div id="nsewa-ai-image-result-wrap" class="hidden rounded-xl border bg-slate-50 p-2"><img id="nsewa-ai-image-result" alt="Nepali Sewa AI बाट सिर्जना गरिएको तस्बिर" class="mx-auto max-h-[60vh] rounded-lg object-contain"/><a id="nsewa-ai-image-download" class="mt-2 inline-block rounded-lg bg-violet-700 px-4 py-2 text-sm font-bold text-white" download="nepali-sewa-ai.png">तस्बिर डाउनलोड गर्नुहोस्</a></div>
 </section>
 </div>
 </div>
@@ -3565,20 +3770,74 @@ button[aria-label="बन्द"]:hover,button[aria-label="बन्द गर�
         applyPresentation(s);
       }
       function getFromFormOrRead(){const s=read();fieldIds.forEach(k=>{const e=$('nsewa-ai-'+k);if(e)s[k]=boolIds.has(k)?!!e.checked:e.value;});const en=$('nsewa-ai-enabled');if(en)s.enabled=en.checked;const im=$('nsewa-ai-images-enabled');if(im)s['images-enabled']=im.checked;return s;}
-      async function api(path,options={}){const r=await fetch(path,{credentials:'same-origin',...options,headers:{'Content-Type':'application/json','Accept':'application/json',...(options.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||('HTTP '+r.status));return d;}
-      function load(){const s=read();fieldIds.forEach(k=>{const e=$('nsewa-ai-'+k);if(e&&Object.prototype.hasOwnProperty.call(s,k)){if(boolIds.has(k))e.checked=s[k]===true;else if(s[k]!=null)e.value=String(s[k]);}});sync();const st=$('nsewa-ai-settings-status');if(st&&s.savedAt)st.textContent='अन्तिम सुरक्षित: '+new Date(s.savedAt).toLocaleString()+' · ब्राउजर प्रति';}
-      window.openNsewaAI=function(){if(read().enabled===false){alert('AI अहिले OFF छ। CEO Dashboard → AI Control & Settings बाट ON गर्नुहोस्।');return;}const m=$('nsewa-ai-modal');if(m){m.classList.remove('hidden');m.classList.add('flex');window.nsewaAIView('chat');}};
-      window.closeNsewaAI=function(){
-        const m=$('nsewa-ai-modal');
-        if(m){m.classList.add('hidden');m.classList.remove('flex');}
-        
+      let nsewaAIHistory=[];
+      // Public entry points used by the user-menu button and modal controls.
+      window.openNsewaAI=function(){
+        const modal=$('nsewa-ai-modal');
+        if(!modal){alert('Nepali Sewa AI विन्डो भेटिएन। पेज Refresh गरेर पुनः प्रयास गर्नुहोस्।');return;}
+        try{if(typeof window.toggleUserMenu==='function')window.toggleUserMenu(false);}catch(_){}
+        modal.classList.remove('hidden');modal.classList.add('flex');modal.style.display='flex';modal.setAttribute('aria-hidden','false');
+        document.body.classList.add('overflow-hidden');
+        window.nsewaAIView('chat');
+        const status=$('nsewa-ai-connection-status');
+        if(status)status.textContent=(window.nsewaSupabaseReady&&window.nsewaSupabase)?'Supabase जडान उपलब्ध। AI प्रयोग गर्न Login आवश्यक छ।':'Supabase जडान पर्खँदैछ।';
+        setTimeout(()=>$('nsewa-ai-prompt')?.focus(),80);
       };
-      window.nsewaAIView=function(v){if(v==='image'&&read()['images-enabled']===false){alert('Image AI OFF छ।');return;}['chat','image'].forEach(k=>$('nsewa-ai-'+k+'-view')?.classList.toggle('hidden',k!==v));};
-      window.previewNsewaAIToggles=sync;
-      window.sendNsewaAIChat=async function(e){e.preventDefault();const s=read();if(s.enabled===false||s['chat-enabled']===false){alert('AI Chat OFF छ। CEO Dashboard सेटिङ जाँच्नुहोस्।');return;}const box=$('nsewa-ai-chat-log'),p=$('nsewa-ai-prompt'),q=p?.value.trim();if(!q||!box)return;const u=document.createElement('p');u.className='rounded-lg bg-slate-100 p-3 text-sm';u.textContent='तपाईं: '+q;box.appendChild(u);p.value='';const a=document.createElement('p');a.className='rounded-lg bg-amber-50 p-3 text-sm';a.textContent='AI बाट उत्तर ल्याउँदै…';box.appendChild(a);box.scrollTop=box.scrollHeight;try{const d=await api('/api/ai/chat',{method:'POST',body:JSON.stringify({message:q,language:s.language,style:s.style,answerLength:s.length,purpose:s.purpose,assistantName:s.name,model:s.model,features:{search:s.search===true,translation:s.translate===true,writing:s.writing===true,images:s['images-enabled']!==false},responsePolicy:'Be accurate, clearly distinguish verified facts from uncertainty, answer in the selected language and style, ask clarifying questions when needed, protect personal data, refuse harmful requests, and never claim a tool/action succeeded unless the server confirms it.'})});a.textContent=String(d.answer||d.message||'सर्भरले खाली उत्तर दियो।');a.className='rounded-lg bg-emerald-50 p-3 text-sm';}catch(err){a.textContent='वास्तविक AI सेवा उपलब्ध भएन। /api/ai/chat backend जडान र CEO/प्रयोगकर्ता अनुमति जाँच्नुहोस्। ('+err.message+')';a.className='rounded-lg bg-amber-50 p-3 text-sm';}box.scrollTop=box.scrollHeight;};
-      window.prepareNsewaAIImagePrompt=function(){const s=read();if(s.enabled===false||s['images-enabled']===false){alert('Image AI OFF छ। CEO Dashboard सेटिङ जाँच्नुहोस्।');return;}const p=$('nsewa-ai-image-prompt')?.value.trim(),o=$('nsewa-ai-image-output');if(o)o.value=p?('Create a polished Nepali Sewa marketplace promotional image. Context: '+p+'. Use a clear composition, culturally appropriate Nepal context, professional lighting, and avoid fake logos or illegible text.') : '';};
-      window.copyNsewaAIImagePrompt=function(){const t=$('nsewa-ai-image-output')?.value;if(t&&navigator.clipboard)navigator.clipboard.writeText(t).then(()=>alert('Prompt copy भयो।')).catch(()=>alert('Prompt चयन गरेर copy गर्नुहोस्।'));else alert('पहिले prompt तयार गर्नुहोस्।');};
-      document.addEventListener('DOMContentLoaded',()=>{load();});
+      window.closeNsewaAI=function(){
+        const modal=$('nsewa-ai-modal');if(!modal)return;
+        modal.classList.add('hidden');modal.classList.remove('flex');modal.style.display='none';modal.setAttribute('aria-hidden','true');
+        document.body.classList.remove('overflow-hidden');
+      };
+      window.nsewaAIView=function(view){
+        const showImage=view==='image';
+        $('nsewa-ai-chat-view')?.classList.toggle('hidden',showImage);
+        $('nsewa-ai-image-view')?.classList.toggle('hidden',!showImage);
+        const buttons=document.querySelectorAll('#nsewa-ai-modal aside button');
+        buttons.forEach((button,index)=>{
+          const active=(index===0&&!showImage)||(index===1&&showImage);
+          button.classList.toggle('bg-violet-700',active);button.classList.toggle('text-white',active);
+          button.classList.toggle('bg-white',!active);button.classList.toggle('border',!active);
+        });
+        if(showImage)setTimeout(()=>$('nsewa-ai-image-prompt')?.focus(),50);
+        else setTimeout(()=>$('nsewa-ai-prompt')?.focus(),50);
+      };
+      async function callNsewaAI(payload){
+        const client=window.nsewaSupabaseReady&&window.nsewaSupabase?window.nsewaSupabase:null;
+        if(!client)throw new Error('Supabase जडान उपलब्ध छैन।');
+        const {data:{session},error:sessionError}=await client.auth.getSession();
+        if(sessionError||!session?.access_token)throw new Error('AI प्रयोग गर्न पहिले आफ्नो खातामा Login गर्नुहोस्।');
+        const {data,error}=await client.functions.invoke('nsewa-ai',{body:payload});
+        if(error)throw new Error(error.message||'AI Edge Function अनुरोध असफल भयो।');
+        if(!data||data.success===false)throw new Error(data?.error||'AI सेवाबाट मान्य उत्तर आएन।');
+        return data;
+      }
+      function appendNsewaAIMessage(text,kind){
+        const box=$('nsewa-ai-chat-log');if(!box)return null;
+        const p=document.createElement('p');p.className='whitespace-pre-wrap break-words rounded-xl p-3 text-sm '+(kind==='user'?'ml-5 bg-violet-100 text-violet-950':'mr-5 bg-white border text-slate-800');
+        p.textContent=(kind==='user'?'तपाईं: ':'Nepali Sewa AI: ')+String(text||'');box.appendChild(p);box.scrollTop=box.scrollHeight;return p;
+      }
+      window.nsewaAIFill=function(value){const p=$('nsewa-ai-prompt');if(p){p.value=value;p.focus();}};
+      window.sendNsewaAIChat=async function(e){
+        e.preventDefault();const s=read();if(s.enabled===false||s['chat-enabled']===false){alert('AI Chat अहिले बन्द छ।');return;}
+        const p=$('nsewa-ai-prompt'),q=p?.value.trim();if(!q)return;if(q.length>4000){alert('प्रश्न ४,००० अक्षरभन्दा छोटो राख्नुहोस्।');return;}
+        const box=$('nsewa-ai-chat-log'),button=$('nsewa-ai-send');appendNsewaAIMessage(q,'user');p.value='';if(button)button.disabled=true;
+        const pending=appendNsewaAIMessage('जवाफ तयार हुँदैछ…','assistant');
+        try{const d=await callNsewaAI({action:'chat',message:q,history:nsewaAIHistory.slice(-10),language:(localStorage.getItem('nsewa-language')==='en'?'English':'Nepali'),style:s.style||'friendly',answerLength:s.length||'medium',purpose:s.purpose||'general',assistantName:s.name||'Nepali Sewa AI'});pending.textContent='Nepali Sewa AI: '+String(d.answer||'');if(!d.answer)throw new Error('AI ले खाली उत्तर पठायो।');nsewaAIHistory.push({role:'user',content:q},{role:'assistant',content:String(d.answer)});nsewaAIHistory=nsewaAIHistory.slice(-12);
+        }catch(err){pending.textContent='सेवा उपलब्ध भएन: '+(err.message||'अज्ञात त्रुटि')+'। Supabase मा nsewa-ai Edge Function Deploy र OPENAI_API_KEY सेट गरिएको छ कि जाँच्नुहोस्।';pending.className='whitespace-pre-wrap break-words rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900';}
+        finally{if(button)button.disabled=false;box.scrollTop=box.scrollHeight;}
+      };
+      window.prepareNsewaAIImagePrompt=function(){const p=$('nsewa-ai-image-prompt')?.value.trim();if(!p){alert('पहिले तस्बिरको विवरण लेख्नुहोस्।');return;}return p;};
+      window.generateNsewaAIImage=async function(){
+        const s=read();if(s.enabled===false||s['images-enabled']===false){alert('Image AI अहिले बन्द छ।');return;}
+        const prompt=window.prepareNsewaAIImagePrompt();if(!prompt)return;if(prompt.length>2000){alert('तस्बिरको विवरण २,००० अक्षरभन्दा छोटो राख्नुहोस्।');return;}
+        const btn=$('nsewa-ai-image-generate'),status=$('nsewa-ai-image-status'),wrap=$('nsewa-ai-image-result-wrap');if(btn)btn.disabled=true;if(status)status.textContent='तस्बिर सिर्जना हुँदैछ। केही समय लाग्न सक्छ…';if(wrap)wrap.classList.add('hidden');
+        try{const d=await callNsewaAI({action:'image',prompt});if(!d.image)throw new Error('सर्भरले तस्बिर फर्काएन।');const img=$('nsewa-ai-image-result'),link=$('nsewa-ai-image-download');img.src=d.image;link.href=d.image;if(wrap)wrap.classList.remove('hidden');if(status)status.textContent='तस्बिर तयार भयो। डाउनलोड गर्न सक्नुहुन्छ।';}
+        catch(err){if(status)status.textContent='तस्बिर बनाउन सकिएन: '+(err.message||'अज्ञात त्रुटि')+'। Supabase मा nsewa-ai Edge Function र OPENAI_IMAGE_MODEL सेटिङ जाँच्नुहोस्।';}
+        finally{if(btn)btn.disabled=false;}
+      };
+      window.copyNsewaAIImagePrompt=function(){const t=$('nsewa-ai-image-prompt')?.value||'';if(!t)return; navigator.clipboard?.writeText(t).then(()=>alert('विवरण Copy भयो।')).catch(()=>alert('Copy गर्न सकिएन।'));};
+      document.addEventListener('DOMContentLoaded',()=>{sync();const st=$('nsewa-ai-connection-status');if(st)st.textContent=(window.nsewaSupabaseReady&&window.nsewaSupabase?'Supabase जडान उपलब्ध। AI प्रयोग गर्न Login आवश्यक छ।':'Supabase जडान पर्खँदैछ।');});
+      window.addEventListener('nsewa:supabase-ready',()=>{const st=$('nsewa-ai-connection-status');if(st)st.textContent='Supabase जडान उपलब्ध। AI प्रयोग गर्न Login आवश्यक छ।';});
       document.addEventListener('input',e=>{if(e.target&&e.target.id&&e.target.id.startsWith('nsewa-ai-')&&e.target.closest('#nsewa-ai-settings-view'))sync();});
       document.addEventListener('change',e=>{if(e.target&&e.target.id&&e.target.id.startsWith('nsewa-ai-')&&e.target.closest('#nsewa-ai-settings-view'))sync();});
       window.addEventListener('storage',e=>{if(e.key===KEY){sync();}});
@@ -6893,5 +7152,64 @@ body.nsewa-market-tab-active > nav.ms-market-bottom-nav:not([hidden]) {
   #nsewa-live-public-shop .ms-public-products-heading{align-items:flex-start!important;flex-direction:column!important;gap:12px!important}
 }
 </style>
+
+<style id="nsewa-user-menu-layering-fix">
+/* User drawer is the top navigation layer; other menus are dimmed and cannot overlap it. */
+#user-menu-backdrop{z-index:99990!important;position:fixed!important;inset:0!important}
+#user-menu{z-index:99999!important;position:fixed!important;top:0!important;right:0!important;bottom:0!important}
+body.nsewa-user-menu-open{overflow:hidden!important}
+body.nsewa-user-menu-open #tab-market .ms-market-menu-pop,
+body.nsewa-user-menu-open #nsewa-live-public-shop .nsewa-v27-menu-dd{visibility:hidden!important;pointer-events:none!important}
+</style>
 </body>
 </html>
+
+<style id="nsewa-single-vertical-scroll-fix">
+/* प्रयोगकर्ता मेनु: एउटा मात्र ठाडो स्क्रोल क्षेत्र drawer आफैँ हो। */
+#user-menu{
+  height:100dvh!important;
+  max-height:100dvh!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior-y:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+  scrollbar-gutter:stable;
+}
+#user-menu > .nsewa-user-menu-hero,
+#user-menu > .nsewa-user-menu-body{
+  overflow:visible!important;
+  max-height:none!important;
+}
+#user-menu .nsewa-user-menu-body{
+  min-height:0!important;
+}
+body.nsewa-user-menu-open{
+  overflow:hidden!important;
+  overscroll-behavior:none!important;
+}
+/* प्रयोगकर्ता मेनुभित्रका फोल्डर/सूचीले छुट्टै vertical scrollbar नबनाऊन्। */
+#user-menu .nsewa-user-menu-grid,
+#user-menu .nsewa-menu-section-heading,
+#user-menu .nsewa-menu-search{
+  overflow:visible!important;
+  max-height:none!important;
+}
+/* मेरो बजार: पेजको मुख्य scrollbar प्रयोग गर्ने; अनावश्यक nested vertical scroll हटाउने। */
+#tab-market,
+#tab-market .ms-market-shell,
+#tab-market #ns-vip-landing,
+#tab-market #nsewa-live-public-shop{
+  overflow-y:visible!important;
+  max-height:none!important;
+  overscroll-behavior-y:auto!important;
+}
+/* बजारका horizontal category rails र dropdown हरूको आफ्नै काम यथावत् */
+#tab-market .ms-market-categories,
+#tab-market .ms-market-menu-pop,
+#tab-market .nsewa-v27-menu-dd{
+  overscroll-behavior:contain;
+}
+@media(max-width:700px){
+  #user-menu{width:min(92vw,410px)!important;height:100dvh!important;max-height:100dvh!important;}
+}
+</style>

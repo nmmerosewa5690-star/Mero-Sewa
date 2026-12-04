@@ -1202,7 +1202,7 @@ body{top:0!important}
 <!-- V5.4: Homepage-only content wrapper. Hero and discovery must never leak into other tabs. -->
 <div aria-hidden="false" class="tab-content space-y-6" id="tab-home">
 <!-- Banner / Hero Section -->
-<section class="bg-gradient-to-r from-red-700 via-nepalRed to-blue-900 rounded-2xl p-6 mb-6 text-white shadow-xl relative overflow-hidden border-2 border-nepalGold">
+<section id="nsewa-legacy-home-hero" class="bg-gradient-to-r from-red-700 via-nepalRed to-blue-900 rounded-2xl p-6 mb-6 text-white shadow-xl relative overflow-hidden border-2 border-nepalGold">
 <div class="relative z-10 max-w-2xl">
 <span class="bg-nepalGold text-nepalBlue px-3 py-1 rounded-full font-bold text-xs shadow uppercase tracking-wider mb-2 inline-block">सुरक्षा र प्रमाणिकरणलाई प्राथमिकता</span>
 <h2 class="text-2xl sm:text-4xl font-extrabold mb-2">हाम्रा लागि सबै सेवा, सामान र रोजगारीका अवसर — एउटै प्लेटफर्ममा!</h2>
@@ -1223,6 +1223,7 @@ body{top:0!important}
 <i class="fa-solid fa-network-wired"></i>
 </div>
 </section>
+<div id="nsewa-cms-sections" aria-label="CEO published homepage sections"></div>
 <!-- V5 All-in-One Nepal marketplace discovery: additive section; existing tabs and workflows remain unchanged. -->
 <section class="mb-6 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-sm" id="nsewa-v5-discovery">
 <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
@@ -1777,15 +1778,15 @@ body{top:0!important}
 <footer class="bg-gray-900 text-white border-t-4 border-nepalRed mt-12 text-xs">
 <div class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-3 gap-6">
 <div>
-<h3 class="text-lg font-bold text-nepalGold mb-2">नेपाली सेवा - मुख्य कार्यालय</h3>
-<p class="text-gray-300">स्थापना: न्यूरोड, काठमाडौँ, नेपाल</p>
+<h3 id="nsewa-cms-footer-office" class="text-lg font-bold text-nepalGold mb-2">नेपाली सेवा - मुख्य कार्यालय</h3>
+<p id="nsewa-cms-footer-address" class="text-gray-300">स्थापना: न्यूरोड, काठमाडौँ, नेपाल</p>
 <p class="text-gray-300">संचालक / CEO: गणेश घिमिरे</p>
-<p class="text-gray-300">ईमेल: nmmerosewa5690@gmail.com</p>
-<p class="text-gray-300">फोन / WhatsApp: +977 9769259661</p>
+<p id="nsewa-cms-footer-email" class="text-gray-300">ईमेल: nmmerosewa5690@gmail.com</p>
+<p id="nsewa-cms-footer-phone" class="text-gray-300">फोन / WhatsApp: +977 9769259661</p>
 </div>
 <div>
 <h3 class="text-lg font-bold text-nepalGold mb-2">हाम्रो विशेषताहरू</h3>
-<ul class="space-y-1 text-gray-300">
+<ul id="nsewa-cms-footer-features" class="space-y-1 text-gray-300">
 <li>• ७७ वटै जिल्लामा प्राविधिक र बिक्रेताको पहुँच</li>
 <li>• नागरिकता र CV जाँच गरी OTP द्वारा स्वीकृति</li>
 <li>• ओरिजिनल सामानको बिक्रीमा ५% र वर्कर कमाइमा १०% कोष</li>
@@ -1794,7 +1795,7 @@ body{top:0!important}
 </div>
 <div>
 <h3 class="text-lg font-bold text-nepalGold mb-2">हाम्रो प्रतिबद्धता</h3>
-<p class="text-gray-400">विश्वास, पारदर्शिता र गुणस्तरीय सेवामार्फत सबै नेपालीलाई एउटै डिजिटल सेवामञ्चमा जोड्ने हाम्रो लक्ष्य हो।</p>
+<p id="nsewa-cms-footer-commitment" class="text-gray-400">विश्वास, पारदर्शिता र गुणस्तरीय सेवामार्फत सबै नेपालीलाई एउटै डिजिटल सेवामञ्चमा जोड्ने हाम्रो लक्ष्य हो।</p>
 <div aria-hidden="true" class="mt-3 flex space-x-3 text-xl text-nepalGold">
 <i class="fa-solid fa-handshake"></i>
 <i class="fa-solid fa-users"></i>
@@ -7161,9 +7162,6 @@ body.nsewa-user-menu-open{overflow:hidden!important}
 body.nsewa-user-menu-open #tab-market .ms-market-menu-pop,
 body.nsewa-user-menu-open #nsewa-live-public-shop .nsewa-v27-menu-dd{visibility:hidden!important;pointer-events:none!important}
 </style>
-</body>
-</html>
-
 <style id="nsewa-single-vertical-scroll-fix">
 /* प्रयोगकर्ता मेनु: एउटा मात्र ठाडो स्क्रोल क्षेत्र drawer आफैँ हो। */
 #user-menu{
@@ -7213,3 +7211,179 @@ body.nsewa-user-menu-open{
   #user-menu{width:min(92vw,410px)!important;height:100dvh!important;max-height:100dvh!important;}
 }
 </style>
+
+<style id="nsewa-public-cms-styles">
+:root{font-size:calc(16px * var(--nsewa-font-scale,1))}
+#nsewa-cms-sections{display:flex;flex-direction:column;gap:var(--nsewa-layout-gap,16px);width:100%}
+.nsewa-cms-public-section{border-radius:var(--nsewa-card-radius,16px);overflow:hidden}
+.nsewa-cms-public-section img{max-width:100%;height:auto;object-fit:cover}
+#nsewa-cms-sections .nsewa-cms-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--nsewa-layout-gap,16px)}
+#nsewa-cms-sections .nsewa-cms-card{border:1px solid #e2e8f0;border-radius:var(--nsewa-card-radius,16px);overflow:hidden;background:#fff}
+#nsewa-cms-sections .nsewa-cms-card img{width:100%;height:170px;object-fit:cover}
+#nsewa-cms-sections .nsewa-cms-card-body{padding:1rem}
+#nsewa-cms-sections .nsewa-cms-action{display:inline-flex;align-items:center;justify-content:center;border-radius:.75rem;background:#dc143c;color:#fff;padding:.7rem 1.1rem;font-weight:800;text-decoration:none}
+#nsewa-cms-sections .nsewa-cms-hero{background:linear-gradient(115deg,#991b1b,#003893);color:#fff;padding:clamp(1.25rem,4vw,2.5rem)}
+#nsewa-cms-sections .nsewa-cms-hero img{max-height:360px;width:100%;border-radius:1rem;margin-top:1rem}
+#nsewa-cms-sections .nsewa-cms-text{background:#fff;border:1px solid #e2e8f0;padding:clamp(1rem,3vw,1.5rem)}
+#nsewa-cms-sections .nsewa-cms-image{background:#fff;padding:1rem;border:1px solid #e2e8f0}
+#nsewa-cms-sections .nsewa-cms-image img{display:block;width:100%;max-height:480px;object-fit:contain;border-radius:var(--nsewa-card-radius,16px)}
+#nsewa-cms-sections .nsewa-cms-cta{background:#0f172a;color:#fff;padding:1.5rem}
+#nsewa-cms-extra-nav{display:contents}
+#nsewa-cms-extra-nav a{white-space:nowrap}
+@media(max-width:640px){#nsewa-cms-sections .nsewa-cms-hero img{max-height:230px}}
+</style>
+
+<script id="nsewa-public-website-cms">
+(function(){
+  'use strict';
+  const themes=['dhaka','himalayan','newari','terai','himalayan-sky'];
+  const tabKeys=['home','workers','market'];
+  const $=id=>document.getElementById(id);
+  const clean=(v,max=2000)=>String(v??'').replace(/\u0000/g,'').slice(0,max);
+  function safeHttps(value){
+    const raw=String(value||'').trim();if(!raw)return '';
+    try{const u=new URL(raw);return u.protocol==='https:'&&!u.username&&!u.password?u.href:'';}catch(_){return '';}
+  }
+  function el(tag,cls,text){
+    const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=clean(text);return n;
+  }
+  function addAction(parent,label,target){
+    if(!label)return;
+    const b=el('button','nsewa-cms-action',label);b.type='button';
+    b.addEventListener('click',()=>{
+      if(tabKeys.includes(target)&&typeof window.switchTab==='function')window.switchTab(target);
+    });
+    parent.appendChild(b);
+  }
+  function addImage(parent,url,alt,cls){
+    const src=safeHttps(url);if(!src)return null;
+    const img=el('img',cls||'');img.src=src;img.alt=clean(alt,160);img.loading='lazy';img.referrerPolicy='no-referrer';
+    img.addEventListener('error',()=>img.remove(),{once:true});parent.appendChild(img);return img;
+  }
+  function renderSection(section){
+    if(!section||section.visible===false)return null;
+    const type=['hero','text','image','cards','cta'].includes(section.type)?section.type:'text';
+    const node=el('section','nsewa-cms-public-section nsewa-cms-'+type);
+    if(type==='hero'){
+      if(section.title)node.appendChild(el('h2','text-2xl sm:text-4xl font-extrabold mb-3',section.title));
+      if(section.body)node.appendChild(el('p','text-sm sm:text-base leading-7',section.body));
+      if(section.ctaLabel)addAction(node,section.ctaLabel,tabKeys.includes(section.ctaTarget)?section.ctaTarget:'home');
+      addImage(node,section.imageUrl,section.title||'Website banner');
+    }else if(type==='text'){
+      if(section.title)node.appendChild(el('h2','text-xl sm:text-2xl font-extrabold text-slate-900 mb-2',section.title));
+      if(section.body)node.appendChild(el('p','whitespace-pre-line leading-7 text-slate-700',section.body));
+      if(section.ctaLabel)addAction(node,section.ctaLabel,tabKeys.includes(section.ctaTarget)?section.ctaTarget:'home');
+    }else if(type==='image'){
+      const figure=el('figure','nsewa-cms-image');
+      addImage(figure,section.imageUrl,section.title||'नेपाली सेवा');
+      if(section.title||section.body){const cap=el('figcaption','mt-3 text-sm text-slate-600');if(section.title)cap.appendChild(el('b','block text-base text-slate-900 mb-1',section.title));if(section.body)cap.appendChild(el('span','whitespace-pre-line',section.body));figure.appendChild(cap);}
+      node.appendChild(figure);
+    }else if(type==='cards'){
+      if(section.title)node.appendChild(el('h2','text-xl sm:text-2xl font-extrabold text-slate-900 mb-3',section.title));
+      if(section.body)node.appendChild(el('p','mb-3 text-sm text-slate-600',section.body));
+      const grid=el('div','nsewa-cms-cards');
+      (Array.isArray(section.cards)?section.cards:[]).slice(0,12).forEach(card=>{
+        const item=el('article','nsewa-cms-card');
+        addImage(item,card.imageUrl,card.title||section.title);
+        const body=el('div','nsewa-cms-card-body');
+        if(card.title)body.appendChild(el('h3','font-extrabold text-slate-900',card.title));
+        if(card.body)body.appendChild(el('p','mt-2 text-sm leading-6 text-slate-600',card.body));
+        if(card.ctaLabel)addAction(body,card.ctaLabel,tabKeys.includes(card.ctaTarget)?card.ctaTarget:'home');
+        item.appendChild(body);grid.appendChild(item);
+      });
+      node.appendChild(grid);
+    }else if(type==='cta'){
+      if(section.title)node.appendChild(el('h2','text-xl sm:text-2xl font-extrabold mb-2',section.title));
+      if(section.body)node.appendChild(el('p','mb-4 text-sm leading-7 text-slate-200',section.body));
+      if(section.ctaLabel)addAction(node,section.ctaLabel,tabKeys.includes(section.ctaTarget)?section.ctaTarget:'home');
+    }
+    return node;
+  }
+  function applyNavigation(items,extras){
+    const nav=document.querySelector('nav.bg-nepalBlue > div:first-child');
+    if(!nav)return;
+    const map={home:{id:'btn-home',icon:'fa-house'},workers:{id:'btn-workers',icon:'fa-user-gear'},market:{id:'btn-market',icon:'fa-cart-shopping'}};
+    const list=Array.isArray(items)?items:[];
+    list.forEach(item=>{
+      if(!map[item.key])return;
+      const btn=$(map[item.key].id);if(!btn)return;
+      btn.hidden=item.visible===false;btn.style.display=item.visible===false?'none':'';
+      btn.replaceChildren();
+      const icon=el('i','fa-solid '+map[item.key].icon+' mr-1');btn.appendChild(icon);
+      btn.appendChild(document.createTextNode(clean(item.label,70)||item.key));
+      btn.onclick=()=>{if(typeof window.switchTab==='function')window.switchTab(item.key);};
+      btn.setAttribute('aria-label',clean(item.label,70));
+      nav.appendChild(btn);
+    });
+    let holder=$('nsewa-cms-extra-nav');
+    if(!holder){holder=el('div','');holder.id='nsewa-cms-extra-nav';nav.appendChild(holder);}
+    holder.replaceChildren();
+    (Array.isArray(extras)?extras:[]).slice(0,8).forEach(item=>{
+      const url=safeHttps(item.url);if(!url||!item.label)return;
+      const a=el('a','nav-btn font-medium px-3 py-1 rounded-md hover:bg-nepalRed transition text-white',item.label);
+      a.href=url;a.target='_blank';a.rel='noopener noreferrer';holder.appendChild(a);
+    });
+  }
+  function applyContent(content){
+    if(!content||typeof content!=='object')return;
+    const site=content.site||{},layout=content.layout||{},visibility=content.visibility||{};
+    const name=clean(site.name||'नेपाली सेवा',80),tagline=clean(site.tagline||'',180);
+    document.title=name+' | '+(tagline||'नेपाली सेवा');
+    const desc=document.querySelector('meta[name="description"]');if(desc&&tagline)desc.setAttribute('content',tagline);
+    const logo=safeHttps(site.logoUrl);
+    const logoImg=document.querySelector('.nsewa-header-brand img');
+    if(logoImg){if(logo)logoImg.src=logo;logoImg.alt=name+' आधिकारिक लोगो';}
+    const office=$('nsewa-cms-footer-office');if(office)office.textContent=name+' - मुख्य कार्यालय';
+    const address=$('nsewa-cms-footer-address');if(address&&Object.prototype.hasOwnProperty.call(site,'address'))address.textContent=site.address?'स्थापना: '+clean(site.address,180):'';
+    const email=$('nsewa-cms-footer-email');if(email&&Object.prototype.hasOwnProperty.call(site,'email'))email.textContent=site.email?'ईमेल: '+clean(site.email,120):'';
+    const phone=$('nsewa-cms-footer-phone');if(phone&&Object.prototype.hasOwnProperty.call(site,'phone'))phone.textContent=site.phone?'फोन / WhatsApp: '+clean(site.phone,40):'';
+    const footerList=$('nsewa-cms-footer-features');
+    if(footerList&&Array.isArray(site.footerFeatures)){
+      footerList.replaceChildren();
+      site.footerFeatures.slice(0,8).forEach(item=>footerList.appendChild(el('li','', '• '+clean(item,180))));
+    }
+    const commitment=$('nsewa-cms-footer-commitment');if(commitment&&Object.prototype.hasOwnProperty.call(site,'commitment'))commitment.textContent=clean(site.commitment,500);
+    const hero=$('nsewa-legacy-home-hero');
+    if(hero)hero.style.display=visibility.legacyHero===false?'none':'';
+    const discovery=$('nsewa-v5-discovery');if(discovery)discovery.style.display=visibility.discovery===false?'none':'';
+    const map=$('home-map-moved-notice');if(map)map.style.display=visibility.mapNotice===false?'none':'';
+    const root=$('nsewa-cms-sections');
+    if(root){
+      root.replaceChildren();
+      (Array.isArray(content.sections)?content.sections:[]).slice(0,30).forEach(section=>{
+        const node=renderSection(section);if(node)root.appendChild(node);
+      });
+    }
+    applyNavigation(content.navigation,content.extraNavigation);
+    if(themes.includes(layout.theme))document.body.dataset.nsewaTheme=layout.theme;
+    const font=Math.max(.85,Math.min(1.2,(Number(layout.fontScale)||100)/100));
+    const width=Math.max(960,Math.min(1600,Number(layout.contentWidth)||1280));
+    const gap=Math.max(8,Math.min(40,Number(layout.sectionGap)||16));
+    const radius=Math.max(0,Math.min(32,Number(layout.cardRadius)||16));
+    document.documentElement.style.setProperty('--nsewa-font-scale',String(font));
+    document.documentElement.style.setProperty('--nsewa-content-width',width+'px');
+    document.documentElement.style.setProperty('--nsewa-layout-gap',gap+'px');
+    document.documentElement.style.setProperty('--nsewa-card-radius',radius+'px');
+    document.querySelectorAll('main.max-w-7xl').forEach(main=>main.style.setProperty('max-width','min(100% - 1rem, '+width+'px)','important'));
+    document.body.dataset.nsewaCmsVersion=String(content.version||'published');
+  }
+  let started=false;
+  async function loadPublished(){
+    if(started)return;started=true;
+    try{
+      const client=window.nsewaSupabase;
+      if(!client){started=false;return;}
+      const {data,error}=await client.from('nsewa_website_published').select('content,version,published_at').eq('site_key','main').maybeSingle();
+      if(error)throw error;
+      if(data?.content)applyContent(data.content);
+    }catch(error){
+      console.warn('[Website CMS] Published content load failed; existing static page remains active.',error?.message||error);
+    }
+  }
+  window.addEventListener('nsewa:supabase-ready',loadPublished);
+  if(window.nsewaSupabaseReady&&window.nsewaSupabase)loadPublished();
+})();
+</script>
+
+</body>
+</html>

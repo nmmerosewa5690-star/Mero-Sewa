@@ -978,10 +978,10 @@ body{top:0!important}
 </div>
 <div>
 <h1 class="nsewa-header-title font-extrabold text-nepalRed tracking-tight flex items-center">
-                        नेपाली सेवा
+                        <span id="nsewa-header-site-name">नेपाली सेवा</span>
                         <span class="nsewa-header-tag text-white rounded-full font-semibold">All-in-One Nepal</span>
 </h1>
-<p class="text-xs text-gray-600 font-semibold">नेपालको सेवा बजार, एउटै डिजिटल प्लेटफर्ममा!</p>
+<p id="nsewa-header-tagline" class="text-xs text-gray-600 font-semibold">नेपालको सेवा बजार, एउटै डिजिटल प्लेटफर्ममा!</p>
 </div>
 </div>
 <!-- Date, Time and Live Nepali BS Calendar Info -->
@@ -1204,9 +1204,10 @@ body{top:0!important}
 <!-- Banner / Hero Section -->
 <section id="nsewa-legacy-home-hero" class="bg-gradient-to-r from-red-700 via-nepalRed to-blue-900 rounded-2xl p-6 mb-6 text-white shadow-xl relative overflow-hidden border-2 border-nepalGold">
 <div class="relative z-10 max-w-2xl">
-<span class="bg-nepalGold text-nepalBlue px-3 py-1 rounded-full font-bold text-xs shadow uppercase tracking-wider mb-2 inline-block">सुरक्षा र प्रमाणिकरणलाई प्राथमिकता</span>
-<h2 class="text-2xl sm:text-4xl font-extrabold mb-2">हाम्रा लागि सबै सेवा, सामान र रोजगारीका अवसर — एउटै प्लेटफर्ममा!</h2>
-<p class="text-sm sm:text-base text-gray-100 mb-4">घरायसी सेवा, निर्माण, प्रविधि, कृषि, शिक्षा, स्वास्थ्य, यातायात, सामान किनबेच, रोजगारी र कामदार खोज्ने सुविधा — नेपालभर एउटै डिजिटल मञ्चमा खोज्नुहोस् र जोडिनुहोस्।</p>
+<span id="nsewa-cms-hero-badge" class="bg-nepalGold text-nepalBlue px-3 py-1 rounded-full font-bold text-xs shadow uppercase tracking-wider mb-2 inline-block">सुरक्षा र प्रमाणिकरणलाई प्राथमिकता</span>
+<h2 id="nsewa-cms-hero-title" class="text-2xl sm:text-4xl font-extrabold mb-2">हाम्रा लागि सबै सेवा, सामान र रोजगारीका अवसर — एउटै प्लेटफर्ममा!</h2>
+<p id="nsewa-cms-hero-body" class="text-sm sm:text-base text-gray-100 mb-4">घरायसी सेवा, निर्माण, प्रविधि, कृषि, शिक्षा, स्वास्थ्य, यातायात, सामान किनबेच, रोजगारी र कामदार खोज्ने सुविधा — नेपालभर एउटै डिजिटल मञ्चमा खोज्नुहोस् र जोडिनुहोस्।</p>
+<div id="nsewa-cms-hero-image-wrap" class="hidden my-4"><img id="nsewa-cms-hero-image" class="max-h-80 w-full rounded-xl object-cover shadow-lg" alt="मुख्य Banner फोटो" loading="lazy" /></div>
 <div class="flex flex-wrap gap-3">
 <button class="bg-nepalGold text-nepalBlue font-bold py-2 px-5 rounded-lg shadow-md hover:bg-yellow-400 transition text-sm" onclick="switchTab('workers')">
 <i class="fa-solid fa-screwdriver-wrench mr-2"></i> सेवा प्रदायक खोज्नुहोस्
@@ -7228,6 +7229,7 @@ body.nsewa-user-menu-open{
 #nsewa-cms-sections .nsewa-cms-image{background:#fff;padding:1rem;border:1px solid #e2e8f0}
 #nsewa-cms-sections .nsewa-cms-image img{display:block;width:100%;max-height:480px;object-fit:contain;border-radius:var(--nsewa-card-radius,16px)}
 #nsewa-cms-sections .nsewa-cms-cta{background:#0f172a;color:#fff;padding:1.5rem}
+#nsewa-cms-hero-image-wrap img{display:block;max-height:340px;width:100%;object-fit:cover;border-radius:1rem}
 #nsewa-cms-extra-nav{display:contents}
 #nsewa-cms-extra-nav a{white-space:nowrap}
 @media(max-width:640px){#nsewa-cms-sections .nsewa-cms-hero img{max-height:230px}}
@@ -7329,7 +7331,15 @@ body.nsewa-user-menu-open{
     const site=content.site||{},layout=content.layout||{},visibility=content.visibility||{};
     const name=clean(site.name||'नेपाली सेवा',80),tagline=clean(site.tagline||'',180);
     document.title=name+' | '+(tagline||'नेपाली सेवा');
+    const headerName=$('nsewa-header-site-name');if(headerName)headerName.textContent=name;
+    const headerTagline=$('nsewa-header-tagline');if(headerTagline&&Object.prototype.hasOwnProperty.call(site,'tagline'))headerTagline.textContent=tagline;
     const desc=document.querySelector('meta[name="description"]');if(desc&&tagline)desc.setAttribute('content',tagline);
+    const hero=content.hero||{};
+    const heroBadge=$('nsewa-cms-hero-badge');if(heroBadge&&Object.prototype.hasOwnProperty.call(hero,'badge'))heroBadge.textContent=clean(hero.badge,100);
+    const heroTitle=$('nsewa-cms-hero-title');if(heroTitle&&Object.prototype.hasOwnProperty.call(hero,'title'))heroTitle.textContent=clean(hero.title,220);
+    const heroBody=$('nsewa-cms-hero-body');if(heroBody&&Object.prototype.hasOwnProperty.call(hero,'body'))heroBody.textContent=clean(hero.body,700);
+    const heroWrap=$('nsewa-cms-hero-image-wrap'),heroImage=$('nsewa-cms-hero-image'),heroUrl=safeHttps(hero.imageUrl);
+    if(heroWrap&&heroImage){if(heroUrl){heroImage.src=heroUrl;heroWrap.classList.remove('hidden');}else{heroImage.removeAttribute('src');heroWrap.classList.add('hidden');}heroImage.onerror=()=>heroWrap.classList.add('hidden');}
     const logo=safeHttps(site.logoUrl);
     const logoImg=document.querySelector('.nsewa-header-brand img');
     if(logoImg){if(logo)logoImg.src=logo;logoImg.alt=name+' आधिकारिक लोगो';}
@@ -7343,8 +7353,8 @@ body.nsewa-user-menu-open{
       site.footerFeatures.slice(0,8).forEach(item=>footerList.appendChild(el('li','', '• '+clean(item,180))));
     }
     const commitment=$('nsewa-cms-footer-commitment');if(commitment&&Object.prototype.hasOwnProperty.call(site,'commitment'))commitment.textContent=clean(site.commitment,500);
-    const hero=$('nsewa-legacy-home-hero');
-    if(hero)hero.style.display=visibility.legacyHero===false?'none':'';
+    const legacyHero=$('nsewa-legacy-home-hero');
+    if(legacyHero)legacyHero.style.display=visibility.legacyHero===false?'none':'';
     const discovery=$('nsewa-v5-discovery');if(discovery)discovery.style.display=visibility.discovery===false?'none':'';
     const map=$('home-map-moved-notice');if(map)map.style.display=visibility.mapNotice===false?'none':'';
     const root=$('nsewa-cms-sections');

@@ -941,7 +941,7 @@ body.nsewa-ceo-standalone #ceo-layout-access-modal{z-index:220!important}
 -->
 <!-- CEO-only build: public UI and orphaned public scripts removed; Supabase project/key unchanged. -->
 </head>
-<body class="nsewa-ceo-standalone" data-ceo-shell="minimal" data-nsewa-button-style="rounded" data-nsewa-card-style="soft" data-nsewa-flow-style="standard" data-nsewa-grid-style="responsive" data-nsewa-header-style="classic" data-nsewa-hero-style="standard" data-nsewa-layout="custom" data-nsewa-layout-preset="balanced" data-nsewa-theme="newari"><a aria-label="सार्वजनिक वेबसाइट खोल्नुहोस्" href="./" id="ceo-public-site-link">← सार्वजनिक वेबसाइट</a><div aria-live="polite" id="nsewa-supabase-status" role="status" style="position: relative; z-index: 9999; margin: 10px auto; padding: 10px 14px; max-width: 1100px; border: 1px solid rgb(167, 243, 208); border-radius: 10px; background: rgb(236, 253, 245); color: rgb(6, 95, 70); font: 14px / 1.5 system-ui, sans-serif;">Supabase Client सुरु हुँदैछ। OTP, RPC, सक्रिय CEO membership र RLS छुट्टाछुट्टै प्रमाणित गर्नुपर्छ।</div>
+<body class="nsewa-ceo-standalone" data-ceo-shell="minimal" data-nsewa-button-style="rounded" data-nsewa-card-style="soft" data-nsewa-flow-style="standard" data-nsewa-grid-style="responsive" data-nsewa-header-style="classic" data-nsewa-hero-style="standard" data-nsewa-layout="custom" data-nsewa-layout-preset="balanced"><a aria-label="सार्वजनिक वेबसाइट खोल्नुहोस्" href="./" id="ceo-public-site-link">← सार्वजनिक वेबसाइट</a><div aria-live="polite" id="nsewa-supabase-status" role="status" style="position: relative; z-index: 9999; margin: 10px auto; padding: 10px 14px; max-width: 1100px; border: 1px solid rgb(167, 243, 208); border-radius: 10px; background: rgb(236, 253, 245); color: rgb(6, 95, 70); font: 14px / 1.5 system-ui, sans-serif;">Supabase Client सुरु हुँदैछ। OTP, RPC, सक्रिय CEO membership र RLS छुट्टाछुट्टै प्रमाणित गर्नुपर्छ।</div>
 
 
 <!-- Functional local notification bar -->
@@ -964,7 +964,6 @@ body.nsewa-ceo-standalone #ceo-layout-access-modal{z-index:220!important}
 <div class="fixed inset-0 bg-black/70 hidden z-[70] flex items-center justify-center p-3" id="ceo-settings-modal"><div class="bg-white rounded-2xl p-5 w-full max-w-lg shadow-2xl max-h-[90vh] overflow-y-auto border-2 border-nepalGold">
 <div class="flex justify-between items-center mb-3"><h3 class="text-xl font-extrabold text-nepalRed"><i class="fa-solid fa-user-shield mr-2"></i>CEO Quick Access — Shortcut मात्र</h3><button aria-label="बन्द गर्नुहोस्" class="text-2xl" onclick="closeModal('ceo-settings-modal')">×</button></div>
 <p class="text-sm text-gray-600 mb-4">यी बटनले मुख्य Dashboard का विद्यमान Folder/Studio नै खोल्छन्; यहाँ छुट्टै दोस्रो प्रणाली छैन।</p>
-<button class="menu-action" onclick="openThemeStudio()"><i class="fa-solid fa-palette w-6"></i> Theme Studio / ५ नेपाली रङ्गीन थिम</button>
 <button class="menu-action" onclick="openSecurityStudio()"><i class="fa-solid fa-shield-halved w-6"></i> ३. Security Checklist / Privacy &amp; Security</button>
 <button class="menu-action" onclick="openPersonalAccountsFolder()"><i class="fa-solid fa-folder-open w-6 text-nepalBlue"></i> ४. Personal Accounts</button>
 <p class="mt-4 text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg p-3">सुरक्षा सूचना: मेनु लुकाउनु मात्र वास्तविक अधिकार नियन्त्रण होइन। वास्तविक CEO पहुँच नियन्त्रणका लागि server-side login, role permission र audit log अनिवार्य छन्।</p>
@@ -1074,22 +1073,7 @@ body.nsewa-ceo-standalone #ceo-layout-access-modal{z-index:220!important}
 <div class="flex flex-wrap gap-2 mt-4"><button class="bg-nepalRed text-white rounded-lg px-4 py-3 font-bold" onclick="saveNsewaLayout()"><i class="fa-solid fa-check mr-1"></i> लेआउट सुरक्षित गर्नुहोस्</button><button class="border border-gray-300 rounded-lg px-4 py-3 font-bold" onclick="resetNsewaLayout()">मूल लेआउट</button><button aria-label="बन्द गर्नुहोस्" class="border border-gray-300 rounded-lg px-4 py-3" onclick="closeModal('ceo-layout-studio')">बन्द गर्नुहोस्</button></div>
 </div>
 </div>
-<!-- CEO theme studio: five selectable Nepali-inspired themes -->
-<div class="fixed inset-0 bg-black/70 z-[80] flex items-center justify-center p-3 hidden" id="ceo-theme-studio" style="z-index: 1200;">
-<div class="bg-white rounded-2xl p-5 w-full max-w-3xl shadow-2xl max-h-[94vh] overflow-y-auto border-2 border-nepalGold">
-<div class="flex justify-between items-center gap-3 mb-2"><div><h3 class="text-xl sm:text-2xl font-extrabold text-nepalRed"><i class="fa-solid fa-palette mr-2"></i>नेपाली सेवा — थिम स्टुडियो</h3><p class="text-sm text-gray-600">यो CEO Dashboard को थिम हो। Public website को थिम Website Builder बाट परिवर्तन गरी Publish गर्नुहोस्।</p></div><button aria-label="Close" class="text-2xl px-2" onclick="closeModal('ceo-theme-studio')">×</button></div>
-<div class="bg-amber-50 border border-amber-200 text-amber-900 p-3 rounded-xl text-xs mb-4">यो प्राथमिकता CEO Dashboard को UI मा लागू हुन्छ। सार्वजनिक वेबसाइटको थिम छुट्टै Website Builder मा Save Draft र Publish गर्नुहोस्।</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-<button class="theme-choice" data-theme-choice="dhaka" onclick="previewNsewaTheme('dhaka')" type="button"><div class="theme-swatch"><span style="background:#dc143c"></span><span style="background:#003893"></span><span style="background:#ffd700"></span></div><b>१. दौरा-सुरुवाल / ढाका</b><small>रातो · नीलो · सुनौलो</small><p>परम्परागत नेपाली राष्ट्रिय रङ्ग</p></button>
-<button class="theme-choice" data-theme-choice="himalayan" onclick="previewNsewaTheme('himalayan')" type="button"><div class="theme-swatch"><span style="background:#176b45"></span><span style="background:#e3b341"></span><span style="background:#fff8e8"></span></div><b>२. हिमालयन हरियाली</b><small>हरियो · सुनौलो · क्रीम</small><p>शान्त, विश्वासिलो र व्यावसायिक</p></button>
-<button class="theme-choice is-selected" data-theme-choice="newari" onclick="previewNsewaTheme('newari')" type="button"><div class="theme-swatch"><span style="background:#7f1d35"></span><span style="background:#b96b35"></span><span style="background:#f7ead7"></span></div><b>३. नेवारी सम्पदा</b><small>म्यारुन · ताम्र · आइभोरी</small><p>सम्पदा र हस्तकलाबाट प्रेरित</p></button>
-<button class="theme-choice" data-theme-choice="terai" onclick="previewNsewaTheme('terai')" type="button"><div class="theme-swatch"><span style="background:#c2410c"></span><span style="background:#7e22ce"></span><span style="background:#ffedc2"></span></div><b>४. तराई उत्सव</b><small>सुन्तला · बैजनी · हल्का पहेँलो</small><p>ऊर्जावान, चम्किलो र आधुनिक</p></button>
-<button class="theme-choice" data-theme-choice="himalayan-sky" onclick="previewNsewaTheme('himalayan-sky')" type="button"><div class="theme-swatch"><span style="background:#075985"></span><span style="background:#0f766e"></span><span style="background:#e0f2fe"></span></div><b>५. हिमालयन आकाश</b><small>आकाशे नीलो · टिल · हिउँ</small><p>सफा, प्रविधिमैत्री र ताजा</p></button>
-</div>
-<div class="mt-4 p-4 rounded-xl border border-gray-200 bg-gray-50"><b class="block mb-2">थिम पूर्वावलोकन</b><div class="rounded-xl p-4 text-white shadow" id="theme-preview-banner" style="background: linear-gradient(120deg, rgb(127, 29, 53), rgb(91, 38, 52)); border-bottom: 5px solid rgb(185, 107, 53);"><span class="text-xs font-bold opacity-90">नेपाली सेवा • Electrical &amp; Networking</span><h4 class="text-xl font-extrabold mt-1">विश्वासिलो सेवा, आफ्नै नेपाली शैलीमा</h4><p class="text-sm mt-1">मोबाइल, ट्याबलेट र कम्प्युटरमैत्री डिजाइन</p></div><p class="text-xs text-gray-600 mt-2" id="theme-status">छानिएको थिम: नेवारी सम्पदा — “यो थिम लागू गर्नुहोस्” थिचेपछि लागू हुन्छ।</p></div>
-<div class="flex flex-wrap gap-2 mt-4"><button class="bg-nepalRed hover:opacity-90 text-white rounded-lg px-4 py-3 font-bold" onclick="applyNsewaTheme()"><i class="fa-solid fa-check mr-1"></i> यो थिम लागू गर्नुहोस्</button><button class="border border-gray-300 rounded-lg px-4 py-3 font-bold" onclick="resetNsewaTheme()">मूल नेपाली थिममा फर्काउनुहोस्</button><button aria-label="बन्द गर्नुहोस्" class="border border-gray-300 rounded-lg px-4 py-3" onclick="closeModal('ceo-theme-studio')">बन्द गर्नुहोस्</button></div>
-</div>
-</div>
+
 <style>
       .menu-action{display:flex;align-items:center;gap:.55rem;width:100%;text-align:left;padding:.8rem .75rem;border-radius:.7rem;border:1px solid #e5e7eb;background:#fff;font-size:.92rem;font-weight:600;color:#1f2937}
       .menu-action:hover{background:#fef2f2;border-color:#fecaca}
@@ -1142,23 +1126,6 @@ body.nsewa-ceo-standalone #ceo-layout-access-modal{z-index:220!important}
       body[data-nsewa-layout-preset="artisan"] main h1{letter-spacing:.01em}
       body[data-nsewa-layout-preset="split"] main section:first-of-type{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem}
       @media(max-width:640px){body[data-nsewa-header-style="sticky"] header{position:relative}body[data-nsewa-grid-style="list"] main .grid{grid-template-columns:1fr!important}}
-      .theme-choice{display:block;text-align:left;padding:13px;border:2px solid #e5e7eb;border-radius:14px;background:#fff;color:#1f2937;transition:transform .15s,border-color .15s;min-height:150px}
-      .theme-choice:hover{transform:translateY(-2px);border-color:#d1a900}
-      .theme-choice.is-selected{border-color:#dc143c;box-shadow:0 0 0 2px #dc143c22}
-      .theme-choice b,.theme-choice small,.theme-choice p{display:block}.theme-choice small{font-size:12px;color:#6b7280;margin-top:4px}.theme-choice p{font-size:12px;color:#4b5563;margin-top:7px}
-      .theme-swatch{display:flex;gap:5px;margin-bottom:10px}.theme-swatch span{height:24px;flex:1;border-radius:6px}
-      body[data-nsewa-theme="himalayan"]{background-color:#fff8e8!important;background-image:radial-gradient(#176b45 0.5px,transparent 0.5px),radial-gradient(#e3b341 0.5px,#fff8e8 0.5px)!important}
-      body[data-nsewa-theme="newari"]{background-color:#f7ead7!important;background-image:radial-gradient(#7f1d35 0.5px,transparent 0.5px),radial-gradient(#b96b35 0.5px,#f7ead7 0.5px)!important}
-      body[data-nsewa-theme="terai"]{background-color:#ffedc2!important;background-image:radial-gradient(#c2410c 0.5px,transparent 0.5px),radial-gradient(#7e22ce 0.5px,#ffedc2 0.5px)!important}
-      body[data-nsewa-theme="himalayan-sky"]{background-color:#e0f2fe!important;background-image:radial-gradient(#075985 0.5px,transparent 0.5px),radial-gradient(#0f766e 0.5px,#e0f2fe 0.5px)!important}
-      body[data-nsewa-theme="himalayan"] .bg-nepalRed,body[data-nsewa-theme="himalayan"] .hover\:bg-red-700:hover{background-color:#176b45!important} body[data-nsewa-theme="himalayan"] .text-nepalRed{color:#176b45!important} body[data-nsewa-theme="himalayan"] .border-nepalRed{border-color:#176b45!important} body[data-nsewa-theme="himalayan"] .bg-nepalBlue{background-color:#244b3a!important} body[data-nsewa-theme="himalayan"] .text-nepalBlue{color:#244b3a!important} body[data-nsewa-theme="himalayan"] .border-nepalGold{border-color:#e3b341!important}
-      body[data-nsewa-theme="newari"] .bg-nepalRed{background-color:#7f1d35!important} body[data-nsewa-theme="newari"] .text-nepalRed{color:#7f1d35!important} body[data-nsewa-theme="newari"] .border-nepalRed{border-color:#7f1d35!important} body[data-nsewa-theme="newari"] .bg-nepalBlue{background-color:#5b2634!important} body[data-nsewa-theme="newari"] .text-nepalBlue{color:#5b2634!important} body[data-nsewa-theme="newari"] .bg-nepalGold{background-color:#b96b35!important} body[data-nsewa-theme="newari"] .text-nepalGold{color:#f0c58a!important} body[data-nsewa-theme="newari"] .border-nepalGold{border-color:#b96b35!important}
-      body[data-nsewa-theme="terai"] .bg-nepalRed{background-color:#c2410c!important} body[data-nsewa-theme="terai"] .text-nepalRed{color:#9a3412!important} body[data-nsewa-theme="terai"] .border-nepalRed{border-color:#c2410c!important} body[data-nsewa-theme="terai"] .bg-nepalBlue{background-color:#7e22ce!important} body[data-nsewa-theme="terai"] .text-nepalBlue{color:#6b21a8!important} body[data-nsewa-theme="terai"] .bg-nepalGold{background-color:#fde68a!important} body[data-nsewa-theme="terai"] .text-nepalGold{color:#7c2d12!important} body[data-nsewa-theme="terai"] .border-nepalGold{border-color:#f59e0b!important}
-      body[data-nsewa-theme="himalayan-sky"] .bg-nepalRed{background-color:#075985!important} body[data-nsewa-theme="himalayan-sky"] .text-nepalRed{color:#075985!important} body[data-nsewa-theme="himalayan-sky"] .border-nepalRed{border-color:#075985!important} body[data-nsewa-theme="himalayan-sky"] .bg-nepalBlue{background-color:#0f766e!important} body[data-nsewa-theme="himalayan-sky"] .text-nepalBlue{color:#0f766e!important} body[data-nsewa-theme="himalayan-sky"] .bg-nepalGold{background-color:#bae6fd!important} body[data-nsewa-theme="himalayan-sky"] .text-nepalGold{color:#075985!important} body[data-nsewa-theme="himalayan-sky"] .border-nepalGold{border-color:#0f766e!important}
-      body[data-nsewa-theme="himalayan"] .dhaka-pattern{background:repeating-linear-gradient(45deg,#176b45,#176b45 10px,#244b3a 10px,#244b3a 20px,#e3b341 20px,#e3b341 25px)!important}
-      body[data-nsewa-theme="newari"] .dhaka-pattern{background:repeating-linear-gradient(45deg,#7f1d35,#7f1d35 10px,#5b2634 10px,#5b2634 20px,#b96b35 20px,#b96b35 25px)!important}
-      body[data-nsewa-theme="terai"] .dhaka-pattern{background:repeating-linear-gradient(45deg,#c2410c,#c2410c 10px,#7e22ce 10px,#7e22ce 20px,#fde68a 20px,#fde68a 25px)!important}
-      body[data-nsewa-theme="himalayan-sky"] .dhaka-pattern{background:repeating-linear-gradient(45deg,#075985,#075985 10px,#0f766e 10px,#0f766e 20px,#bae6fd 20px,#bae6fd 25px)!important}
     </style>
 <!-- Main Content Area -->
 
@@ -2432,8 +2399,7 @@ body.nsewa-ceo-standalone #ceo-layout-access-modal{z-index:220!important}
           body.dataset.nsewaLayoutPreset=preset;
           ['header','hero','card','grid','button','flow'].forEach(k=>body.dataset['nsewa'+k.charAt(0).toUpperCase()+k.slice(1)+'Style']=v[k]||({header:'classic',hero:'standard',card:'soft',grid:'responsive',button:'rounded',flow:'standard'}[k]));
           document.querySelectorAll('[data-layout-preset]').forEach(el=>el.classList.toggle('is-active',el.dataset.layoutPreset===preset));
-          const t=(typeof NSEWA_THEMES!=='undefined' && NSEWA_THEMES[body.dataset.nsewaTheme||'dhaka']) || {primary:'#dc143c'};
-          root.style.setProperty('--nsewa-demo-primary',t.primary);
+          root.style.setProperty('--nsewa-demo-primary','#dc143c');
           if(persist) { try { localStorage.setItem('nsewa-layout',JSON.stringify(v)); } catch(e) {} }
           const outputs=[['layout-font-value',v.font+'%'],['layout-radius-value',v.radius+' px'],['layout-gap-value',v.gap+' px'],['layout-width-value',v.width+' px']];
           outputs.forEach(([id,val])=>{const el=document.getElementById(id);if(el)el.textContent=val;});
@@ -2457,53 +2423,6 @@ body.nsewa-ceo-standalone #ceo-layout-access-modal{z-index:220!important}
           nsewaPendingLayoutPreset='balanced';document.getElementById('layout-font-scale').value=v.font;document.getElementById('layout-card-radius').value=v.radius;document.getElementById('layout-gap').value=v.gap;document.getElementById('layout-width').value=v.width; ['header','hero','card','grid','button','flow'].forEach(k=>{const el=document.getElementById('layout-'+k+'-style');if(el)el.value=v[k]||({header:'classic',hero:'standard',card:'soft',grid:'responsive',button:'rounded',flow:'standard'}[k]);});applyNsewaLayout(v,true);alert('मूल सन्तुलित लेआउट Supabase मा सुरक्षित गरी लागू भयो।');
         }
 
-        const NSEWA_THEMES = {
-          dhaka: {name:'दौरा-सुरुवाल / ढाका', primary:'#dc143c', secondary:'#003893', accent:'#ffd700', background:'#fdfbf7'},
-          himalayan: {name:'हिमालयन हरियाली', primary:'#176b45', secondary:'#244b3a', accent:'#e3b341', background:'#fff8e8'},
-          newari: {name:'नेवारी सम्पदा', primary:'#7f1d35', secondary:'#5b2634', accent:'#b96b35', background:'#f7ead7'},
-          terai: {name:'तराई उत्सव', primary:'#c2410c', secondary:'#7e22ce', accent:'#fde68a', background:'#ffedc2'},
-          'himalayan-sky': {name:'हिमालयन आकाश', primary:'#075985', secondary:'#0f766e', accent:'#bae6fd', background:'#e0f2fe'}
-        };
-        let nsewaPendingTheme = localStorage.getItem('nsewa-theme') || 'dhaka';
-        async function openThemeStudio() {
-          if (!(await window.nsewaEnsureCeoFolderSession?.())) { alert('CEO login सत्र प्रमाणित हुन सकेन। कृपया CEO Email OTP बाट पुनः login गर्नुहोस्।'); return; }
-          closeModal('ceo-settings-modal');
-          try{const saved=await window.nsewaCeoBackend.getState('theme_preferences');nsewaPendingTheme=NSEWA_THEMES[saved?.theme]?saved.theme:(localStorage.getItem('nsewa-theme')||'dhaka');}catch(e){nsewaPendingTheme=localStorage.getItem('nsewa-theme')||'dhaka';const st=document.getElementById('theme-status');if(st)st.textContent='Database theme load भएन: '+e.message;}
-          updateThemeStudioPreview(nsewaPendingTheme);
-          openModal('ceo-theme-studio');
-        }
-        function previewNsewaTheme(key) {
-          if (currentUserRole !== 'CEO' || !window.hasVerifiedCeoLayoutSession?.() || !NSEWA_THEMES[key]) { alert('थिम परिवर्तन गर्ने अनुमति छैन।'); return; }
-          nsewaPendingTheme = key;
-          updateThemeStudioPreview(key);
-        }
-        function updateThemeStudioPreview(key) {
-          const t = NSEWA_THEMES[key]; if (!t) return;
-          document.querySelectorAll('[data-theme-choice]').forEach(el => el.classList.toggle('is-selected', el.dataset.themeChoice === key));
-          const banner = document.getElementById('theme-preview-banner');
-          const status = document.getElementById('theme-status');
-          document.documentElement.style.setProperty('--nsewa-demo-primary', t.primary);
-          if (banner) {
-            banner.style.background = `linear-gradient(120deg, ${t.primary}, ${t.secondary})`;
-            banner.style.borderBottom = `5px solid ${t.accent}`;
-          }
-          if (status) status.textContent = `छानिएको थिम: ${t.name} — “यो थिम लागू गर्नुहोस्” थिचेपछि लागू हुन्छ।`;
-        }
-        async function applyNsewaTheme() {
-          if (currentUserRole !== 'CEO' || !window.hasVerifiedCeoLayoutSession?.()) { alert('अनुमति छैन।'); return; }
-          if (!NSEWA_THEMES[nsewaPendingTheme]) return;
-          try{await window.nsewaCeoBackend.saveState('theme_preferences',{theme:nsewaPendingTheme},'CEO theme preference update');}catch(e){alert('थिम Database मा सुरक्षित भएन: '+e.message);return;}
-          document.body.dataset.nsewaTheme = nsewaPendingTheme;
-          try { localStorage.setItem('nsewa-theme', nsewaPendingTheme); } catch (e) {}
-          closeModal('ceo-theme-studio');
-          alert(`${NSEWA_THEMES[nsewaPendingTheme].name} थिम Supabase मा सुरक्षित भयो। Live site publish भएको होइन।`);
-        }
-        async function resetNsewaTheme() {
-          if (currentUserRole !== 'CEO' || !window.hasVerifiedCeoLayoutSession?.()) { alert('अनुमति छैन।'); return; }
-          try{await window.nsewaCeoBackend.saveState('theme_preferences',{theme:'dhaka'},'CEO reset theme preference');}catch(e){alert('Default theme Database मा सुरक्षित भएन: '+e.message);return;}
-          nsewaPendingTheme = 'dhaka';document.body.dataset.nsewaTheme = 'dhaka';localStorage.setItem('nsewa-theme', 'dhaka');updateThemeStudioPreview('dhaka');alert('मूल नेपाली ढाका शैली Supabase मा सुरक्षित भयो।');
-        }
-
         function ceoAction(action) {
             if (currentUserRole !== 'CEO' || !window.hasVerifiedCeoLayoutSession?.()) { alert('अनुमति छैन।'); return; }
             alert(action + ': यो कामका लागि सुरक्षित backend/admin authentication र deployment workflow आवश्यक छ।');
@@ -2516,8 +2435,6 @@ body.nsewa-ceo-standalone #ceo-layout-access-modal{z-index:220!important}
             renderNsewaNotifications();
             if (localStorage.getItem('nsewa-dark-mode') === 'on') document.body.classList.add('dark-mode');
             const savedLayout = getNsewaLayout(); applyNsewaLayout(savedLayout,false);
-          const savedTheme = localStorage.getItem('nsewa-theme') || 'dhaka';
-            if (NSEWA_THEMES[savedTheme]) document.body.dataset.nsewaTheme = savedTheme;
             applyNsewaLayout(getNsewaLayout(), false);
             const savedName = localStorage.getItem('nsewa-profile-name');
             if (savedName) document.getElementById('current-user-name').textContent = savedName;
@@ -2622,7 +2539,7 @@ body.nsewa-ceo-standalone #ceo-layout-access-modal{z-index:220!important}
 </section>
 <section class="mb-7 rounded-2xl border border-white/10 bg-slate-950/40 p-3 sm:p-4" aria-label="WEBSITE & GROWTH">
       <div class="mb-3 border-b border-white/10 pb-3"><h3 class="text-base font-extrabold tracking-wide text-white sm:text-lg">WEBSITE & GROWTH</h3><p class="mt-1 text-xs text-slate-400 sm:text-sm">सार्वजनिक वेबसाइट, ब्रान्ड, सामग्री र वेबसाइटको तथ्याङ्क</p></div>
-      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"><div class="rounded-2xl border border-emerald-400/40 bg-gradient-to-br from-emerald-950 to-slate-900 p-4 text-white"><i class="fa-solid fa-globe mb-3 text-3xl text-emerald-300"></i><h3 class="font-extrabold">Website Builder</h3><p class="mt-1 text-sm text-slate-200">मुख्य वेबसाइटको banner, सामग्री, मेनु, sections, फोटो, theme र layout CEO Dashboard बाट सम्पादन तथा publish गर्नुहोस्।</p><button class="mt-4 w-full rounded-xl bg-emerald-700 px-3 py-2 font-bold text-white" onclick="window.nsewaOpenWebsiteBuilder?.()" type="button">Website व्यवस्थापन खोल्नुहोस्</button></div><div class="rounded-2xl border border-white/10 bg-slate-900 p-4 text-white"><i class="fa-solid fa-palette mb-3 text-2xl text-pink-300"></i><h3 class="font-bold">Theme Studio</h3><p class="mt-1 text-sm text-slate-300">रङ्ग, ब्रान्ड शैली र थिम परिवर्तन।</p><button class="mt-4 w-full rounded-xl bg-pink-600 px-3 py-2 font-bold text-white" onclick="ceoHubOpenTool('theme')">Theme खोल्नुहोस्</button></div><button class="rounded-2xl border border-cyan-400/40 bg-gradient-to-br from-cyan-950 to-slate-900 p-4 text-left text-white transition hover:-translate-y-0.5 hover:border-cyan-300 hover:shadow-xl" onclick="nsewaOpenAnalyticsFolder()" type="button"><i class="fa-solid fa-chart-line mb-3 text-3xl text-cyan-300"></i><h3 class="font-extrabold">WEBSITE ANALYTICS</h3><p class="mt-1 text-sm text-slate-200">प्रयोगकर्ता, Page Views र लोकप्रिय खोजीको Website Analytics; Marketplace वित्तीय रिपोर्ट अलग विकासाधीन छन्।</p><span class="mt-4 inline-flex rounded-lg bg-cyan-700 px-3 py-2 text-sm font-bold">Analytics Folder खोल्नुहोस् <i class="fa-solid fa-arrow-right ml-2"></i></span></button></div>
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"><div class="rounded-2xl border border-emerald-400/40 bg-gradient-to-br from-emerald-950 to-slate-900 p-4 text-white"><i class="fa-solid fa-globe mb-3 text-3xl text-emerald-300"></i><h3 class="font-extrabold">Website Builder</h3><p class="mt-1 text-sm text-slate-200">मुख्य वेबसाइटको banner, सामग्री, मेनु, sections, फोटो, theme र layout CEO Dashboard बाट सम्पादन तथा publish गर्नुहोस्।</p><button class="mt-4 w-full rounded-xl bg-emerald-700 px-3 py-2 font-bold text-white" onclick="window.nsewaOpenWebsiteBuilder?.()" type="button">Website व्यवस्थापन खोल्नुहोस्</button></div><button class="rounded-2xl border border-cyan-400/40 bg-gradient-to-br from-cyan-950 to-slate-900 p-4 text-left text-white transition hover:-translate-y-0.5 hover:border-cyan-300 hover:shadow-xl" onclick="nsewaOpenAnalyticsFolder()" type="button"><i class="fa-solid fa-chart-line mb-3 text-3xl text-cyan-300"></i><h3 class="font-extrabold">WEBSITE ANALYTICS</h3><p class="mt-1 text-sm text-slate-200">Visitor, traffic, search, popular pages, product interactions र traffic source को Website Analytics; Marketplace financial reports अलग छन्।</p><span class="mt-4 inline-flex rounded-lg bg-cyan-700 px-3 py-2 text-sm font-bold">Analytics Folder खोल्नुहोस् <i class="fa-solid fa-arrow-right ml-2"></i></span></button></div>
     </section>
 <section class="mb-7 rounded-2xl border border-white/10 bg-slate-950/40 p-3 sm:p-4" aria-label="MARKETPLACE OPERATIONS">
       <div class="mb-3 border-b border-white/10 pb-3"><h3 class="text-base font-extrabold tracking-wide text-white sm:text-lg">MARKETPLACE OPERATIONS</h3><p class="mt-1 text-xs text-slate-400 sm:text-sm">सामान, विक्रेता/Worker, अर्डर र वित्तीय कारोबार</p></div>
@@ -2643,11 +2560,14 @@ body.nsewa-ceo-standalone #ceo-layout-access-modal{z-index:220!important}
 </section>
 <section class="hidden mb-5 rounded-2xl border border-cyan-400/30 bg-slate-900 p-4 text-white" id="ceo-analytics-folder">
 <div class="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-cyan-400/20 bg-cyan-950/40 px-3 py-2"><span class="text-xs font-bold uppercase tracking-wider text-cyan-200"><i class="fa-solid fa-chart-line mr-2"></i>CEO Dashboard / WEBSITE ANALYTICS</span><button class="rounded-lg border border-white/20 px-3 py-1.5 text-xs font-bold hover:bg-white/10" onclick="nsewaCloseCeoFolders()" type="button">Folder सूचीमा फर्कनुहोस्</button></div>
-<div class="flex flex-wrap items-start justify-between gap-3"><div><p class="text-xs font-bold uppercase tracking-widest text-cyan-300">GROWTH INTELLIGENCE CENTER</p><h3 class="mt-1 text-2xl font-extrabold">Website Analytics &amp; Insights</h3><p class="mt-1 max-w-3xl text-sm text-slate-300">दिन, हप्ता, महिना र वर्षअनुसार वेबसाइटको वास्तविक गतिविधि, प्रयोगकर्ता वृद्धि र खोजी प्रवृत्ति।</p></div><button class="rounded-xl border border-white/20 px-4 py-2 text-sm font-bold hover:bg-white/10" onclick="nsewaLoadAnalytics()" type="button"><i class="fa-solid fa-rotate mr-2"></i>Refresh Data</button></div>
+<div class="flex flex-wrap items-start justify-between gap-3"><div><p class="text-xs font-bold uppercase tracking-widest text-cyan-300">GROWTH INTELLIGENCE CENTER</p><h3 class="mt-1 text-2xl font-extrabold">Website Analytics &amp; Insights</h3><p class="mt-1 max-w-3xl text-sm text-slate-300">Visitor, traffic, search, page र product interaction को अवधि-आधारित विश्लेषण।</p></div><div class="flex flex-wrap gap-2"><button class="rounded-xl border border-white/20 px-4 py-2 text-sm font-bold hover:bg-white/10" onclick="nsewaLoadAnalytics()" type="button"><i class="fa-solid fa-rotate mr-2"></i>Refresh Data</button><button class="rounded-xl bg-cyan-700 px-4 py-2 text-sm font-bold hover:bg-cyan-600" onclick="nsewaExportAnalyticsCsv()" type="button"><i class="fa-solid fa-file-csv mr-2"></i>Export CSV</button></div></div>
 <div aria-label="Analytics अवधि" class="mt-4 flex flex-wrap gap-2" role="group"><button class="rounded-lg bg-cyan-600 px-4 py-2 text-sm font-bold" data-analytics-period="day" onclick="nsewaSetAnalyticsPeriod('day')" type="button">Day</button><button class="rounded-lg border border-white/20 px-4 py-2 text-sm font-bold" data-analytics-period="week" onclick="nsewaSetAnalyticsPeriod('week')" type="button">Week</button><button class="rounded-lg border border-white/20 px-4 py-2 text-sm font-bold" data-analytics-period="month" onclick="nsewaSetAnalyticsPeriod('month')" type="button">Month</button><button class="rounded-lg border border-white/20 px-4 py-2 text-sm font-bold" data-analytics-period="year" onclick="nsewaSetAnalyticsPeriod('year')" type="button">Year</button></div>
-<div class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4"><div class="rounded-xl border border-white/10 bg-slate-800 p-4"><p class="text-xs text-slate-300">कुल दर्ता प्रयोगकर्ता</p><strong class="mt-1 block text-3xl font-black" id="nsewa-an-total-users">—</strong><span class="text-[11px] text-slate-400">profiles table</span></div><div class="rounded-xl border border-white/10 bg-slate-800 p-4"><p class="text-xs text-slate-300">Page Views</p><strong class="mt-1 block text-3xl font-black" id="nsewa-an-page-views">—</strong><span class="text-[11px] text-slate-400" id="nsewa-an-page-caption">आज</span></div><div class="rounded-xl border border-white/10 bg-slate-800 p-4"><p class="text-xs text-slate-300">Unique Visitors</p><strong class="mt-1 block text-3xl font-black" id="nsewa-an-visitors">—</strong><span class="text-[11px] text-slate-400">गोप्य visitor ID</span></div><div class="rounded-xl border border-white/10 bg-slate-800 p-4"><p class="text-xs text-slate-300">Search Events</p><strong class="mt-1 block text-3xl font-black" id="nsewa-an-search-count">—</strong><span class="text-[11px] text-slate-400">खोजी गतिविधि</span></div></div>
-<div class="mt-4 grid gap-4 lg:grid-cols-5"><div class="rounded-xl border border-white/10 bg-slate-800 p-4 lg:col-span-3"><div class="flex flex-wrap items-center justify-between gap-2"><h4 class="font-extrabold">Website Growth / Traffic Graph</h4><span class="text-xs text-cyan-200" id="nsewa-an-period-label">आजको घण्टागत गतिविधि</span></div><div class="mt-4 flex min-h-52 items-end gap-1 border-b border-l border-white/20 px-2 pb-2" id="nsewa-analytics-chart"><p class="m-auto text-sm text-slate-400">Analytics SQL Setup गरेपछि वास्तविक graph देखिन्छ।</p></div><div class="mt-2 flex justify-between text-[10px] text-slate-400"><span>कम गतिविधि</span><span>Page views प्रति समयखण्ड</span><span>धेरै गतिविधि</span></div></div><div class="rounded-xl border border-white/10 bg-slate-800 p-4 lg:col-span-2"><h4 class="font-extrabold">धेरै खोजिएका शब्दहरू</h4><p class="mt-1 text-xs text-slate-400">Search शब्दको क्रम र संख्या</p><ol class="mt-3 space-y-2" id="nsewa-an-top-searches"><li class="text-sm text-slate-400">अहिलेसम्म तथ्याङ्क छैन।</li></ol></div></div>
-<div class="mt-4 rounded-xl border border-cyan-400/20 bg-cyan-950/30 p-4"><div class="flex flex-wrap items-center justify-between gap-2"><h4 class="font-bold">Analytics Database Setup</h4><span class="text-xs text-amber-200" id="nsewa-analytics-status">SQL Setup आवश्यक</span></div><p class="mt-1 text-xs leading-5 text-slate-300">पहिलो पटक मात्र SQL चलाउनुहोस्। यसले analytics events table, सुरक्षित insert policy र CEO मात्र चलाउन पाउने summary function बनाउँछ। Publishable key मात्र frontend मा प्रयोग हुन्छ; Secret/service_role key कहिल्यै नराख्नुहोस्।</p><div class="mt-3 flex flex-wrap gap-2"><button class="rounded-lg bg-cyan-700 px-3 py-2 text-sm font-bold" onclick="nsewaCopyAnalyticsSql()" type="button"><i class="fa-solid fa-copy mr-1"></i>SQL Copy</button><button class="rounded-lg border border-white/20 px-3 py-2 text-sm font-bold" onclick="nsewaDownloadAnalyticsSql()" type="button"><i class="fa-solid fa-download mr-1"></i>SQL Download</button></div><textarea aria-label="Analytics SQL" class="mt-3 min-h-44 w-full rounded-lg border border-slate-600 bg-slate-950 p-3 font-mono text-xs text-emerald-100" id="nsewa-analytics-sql" readonly=""></textarea></div>
+<div class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-5"><div class="rounded-xl border border-white/10 bg-slate-800 p-4"><p class="text-xs text-slate-300">कुल दर्ता प्रयोगकर्ता</p><strong class="mt-1 block text-3xl font-black" id="nsewa-an-total-users">—</strong><span class="text-[11px] text-slate-400">profiles · all time</span></div><div class="rounded-xl border border-white/10 bg-slate-800 p-4"><p class="text-xs text-slate-300">Page Views</p><strong class="mt-1 block text-3xl font-black" id="nsewa-an-page-views">—</strong><span class="text-[11px] text-slate-400" id="nsewa-an-page-caption">आज</span></div><div class="rounded-xl border border-white/10 bg-slate-800 p-4"><p class="text-xs text-slate-300">Unique Visitors</p><strong class="mt-1 block text-3xl font-black" id="nsewa-an-visitors">—</strong><span class="text-[11px] text-slate-400">page-view visitor IDs</span></div><div class="rounded-xl border border-white/10 bg-slate-800 p-4"><p class="text-xs text-slate-300">Search Events</p><strong class="mt-1 block text-3xl font-black" id="nsewa-an-search-count">—</strong><span class="text-[11px] text-slate-400">खोजी गतिविधि</span></div><div class="rounded-xl border border-white/10 bg-slate-800 p-4"><p class="text-xs text-slate-300">Product Actions</p><strong class="mt-1 block text-3xl font-black" id="nsewa-an-product-events">—</strong><span class="text-[11px] text-slate-400">view · click · cart · order</span></div></div>
+<div class="mt-4 grid gap-4 lg:grid-cols-5"><div class="rounded-xl border border-white/10 bg-slate-800 p-4 lg:col-span-3"><div class="flex flex-wrap items-center justify-between gap-2"><h4 class="font-extrabold">Website Growth / Traffic Graph</h4><span class="text-xs text-cyan-200" id="nsewa-an-period-label">आजको घण्टागत गतिविधि</span></div><div class="mt-4 flex min-h-52 items-end gap-1 border-b border-l border-white/20 px-2 pb-2" id="nsewa-analytics-chart"><p class="m-auto text-sm text-slate-400">SQL Setup पछि उपलब्ध वास्तविक events को graph देखिन्छ।</p></div><div class="mt-2 flex justify-between text-[10px] text-slate-400"><span>कम गतिविधि</span><span>Page views प्रति समयखण्ड</span><span>धेरै गतिविधि</span></div></div><div class="rounded-xl border border-white/10 bg-slate-800 p-4 lg:col-span-2"><h4 class="font-extrabold">धेरै खोजिएका शब्दहरू</h4><p class="mt-1 text-xs text-slate-400">Search शब्दको क्रम र संख्या</p><ol class="mt-3 space-y-2" id="nsewa-an-top-searches"><li class="text-sm text-slate-400">अहिलेसम्म तथ्याङ्क छैन।</li></ol></div></div>
+<div class="mt-4 grid gap-4 lg:grid-cols-4"><div class="rounded-xl border border-white/10 bg-slate-800 p-4"><h4 class="font-extrabold">Top Pages</h4><p class="mt-1 text-xs text-slate-400">धेरै हेरिएका page path</p><ol class="mt-3 space-y-2" id="nsewa-an-top-pages"><li class="text-sm text-slate-400">अहिलेसम्म तथ्याङ्क छैन।</li></ol></div><div class="rounded-xl border border-white/10 bg-slate-800 p-4"><h4 class="font-extrabold">Page Views by Referrer</h4><p class="mt-1 text-xs text-slate-400">Referrer hostname अनुसार page views</p><ol class="mt-3 space-y-2" id="nsewa-an-top-referrers"><li class="text-sm text-slate-400">अहिलेसम्म तथ्याङ्क छैन।</li></ol></div><div class="rounded-xl border border-white/10 bg-slate-800 p-4"><h4 class="font-extrabold">Top Product IDs / Actions</h4><p class="mt-1 text-xs text-slate-400">Product ID अनुसार event count</p><ol class="mt-3 space-y-2" id="nsewa-an-top-products"><li class="text-sm text-slate-400">अहिलेसम्म तथ्याङ्क छैन।</li></ol></div><div class="rounded-xl border border-white/10 bg-slate-800 p-4"><h4 class="font-extrabold">Event Breakdown</h4><p class="mt-1 text-xs text-slate-400">छानिएको अवधिमा रेकर्ड भएका event</p><ol class="mt-3 space-y-2" id="nsewa-an-event-breakdown"><li class="text-sm text-slate-400">अहिलेसम्म तथ्याङ्क छैन।</li></ol></div></div>
+<div class="mt-4 rounded-xl border border-amber-400/30 bg-amber-950/30 p-4"><div class="flex flex-wrap items-center justify-between gap-2"><h4 class="font-bold text-amber-100">Main Website Tracking Integration</h4><span class="rounded-md border border-amber-300/30 px-2 py-1 text-[10px] font-bold text-amber-200">PENDING · PUBLIC SITE</span></div><p class="mt-2 text-xs leading-5 text-amber-100">हालको Main Website <code>index(7).html</code> मा analytics event tracking भेटिएन। त्यसैले SQL Setup गरेपछि पनि सार्वजनिक visitor/page/search/product को data आफैँ आउँदैन। CEO Dashboard का admin page/search लाई public traffic मा मिसिन नदिन यो dashboard ले तिनलाई record गर्दैन। Main Website मा छुट्टै tracking जोडिएपछि मात्र public metrics भरिन थाल्छन् (नयाँ insert मा source=public_site पठाउनुपर्छ)।</p><p class="mt-2 text-[11px] text-amber-200" id="nsewa-an-last-event">अन्तिम event: —</p></div>
+<div class="mt-4 rounded-xl border border-white/10 bg-slate-950/70 p-4"><h4 class="font-bold text-slate-100">Analytics को अर्थ र सीमा</h4><ul class="mt-2 list-disc space-y-1 pl-5 text-xs leading-5 text-slate-300"><li>Unique Visitors भनेको page_view मा देखिएको distinct browser visitor ID हो; यो प्रमाणित व्यक्ति वा session संख्या होइन।</li><li>Registered Users भनेको <code>profiles</code> table का सबै rows हो; यो छानिएको अवधिको संख्या होइन।</li><li>Product Actions भनेको view/click/cart/checkout/order event को जम्मा संख्या हो, unique product वा completed order संख्या होइन।</li><li>Top Product सूचीमा product ID देखिन्छ; human-readable product name का लागि Main Website integration र product lookup जोड्नुपर्छ।</li><li>IP address वा direct personal identifier संकलन हुँदैन। Bot filtering, rate limiting र retention policy тусरी configure गर्न बाँकी छ।</li></ul></div>
+<div class="mt-4 rounded-xl border border-cyan-400/20 bg-cyan-950/30 p-4"><div class="flex flex-wrap items-center justify-between gap-2"><h4 class="font-bold">Analytics Database Setup</h4><span class="text-xs text-amber-200" id="nsewa-analytics-status">SQL Setup आवश्यक</span></div><p class="mt-1 text-xs leading-5 text-slate-300">यो transaction ले event table, indexes, restrictive RLS insert validation र CEO-only summary RPC तयार गर्छ। Existing records लाई legacy राखिन्छ र तिनका visitor IDs परिवर्तन हुँदैनन्। पुरानो र नयाँ दुवै data का लागि visitor_id को 16–80 character सीमा लागू हुन्छ; नयाँ public_site events मा event-specific validation लागू हुन्छ। SQL मा profiles table र CEO membership function को preflight छ; कुनै चरण असफल भए transaction rollback हुन्छ। Publishable key मात्र frontend मा प्रयोग गर्नुहोस्; Secret/service_role key कहिल्यै नराख्नुहोस्। SQL चलाउँदा Main Website tracking स्वतः थपिँदैन।</p><div class="mt-3 flex flex-wrap gap-2"><button class="rounded-lg bg-cyan-700 px-3 py-2 text-sm font-bold" onclick="nsewaCopyAnalyticsSql()" type="button"><i class="fa-solid fa-copy mr-1"></i>SQL Copy</button><button class="rounded-lg border border-white/20 px-3 py-2 text-sm font-bold" onclick="nsewaDownloadAnalyticsSql()" type="button"><i class="fa-solid fa-download mr-1"></i>SQL Download</button></div><textarea aria-label="Analytics SQL" class="mt-3 min-h-44 w-full rounded-lg border border-slate-600 bg-slate-950 p-3 font-mono text-xs text-emerald-100" id="nsewa-analytics-sql" readonly=""></textarea></div>
 </section>
 <section aria-labelledby="nsewa-ceo-payment-title" class="hidden mb-5 rounded-2xl border border-amber-400/30 bg-slate-900 p-4 text-white" id="ceo-payment-operations">
 <div class="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-400/20 bg-amber-950/40 px-3 py-2"><span class="text-xs font-bold uppercase tracking-wider text-amber-200"><i class="fa-solid fa-money-bill-transfer mr-2"></i>CEO Dashboard / PAYMENT OPERATIONS</span><button class="rounded-lg border border-white/20 px-3 py-1.5 text-xs font-bold hover:bg-white/10" onclick="nsewaCloseCeoFolders()" type="button">Folder सूचीमा फर्कनुहोस्</button></div><div class="mt-4 space-y-4" id="nsewa-pay-folder-shell"><div class="space-y-4" id="nsewa-pay-folder-home"><div class="rounded-2xl border border-cyan-400/20 bg-gradient-to-r from-slate-950 via-blue-950 to-slate-900 p-4 text-white"><div class="flex flex-wrap items-start justify-between gap-3"><div><p class="text-[10px] font-black uppercase tracking-[.22em] text-cyan-300">MERO SEWA · PAYMENT WORKSPACE</p><h4 class="mt-1 text-xl font-black">Payment Operations Folder Center</h4><p class="mt-1 max-w-3xl text-xs leading-5 text-slate-300">कामको प्रकारअनुसार folder खोल्नुहोस्। प्रत्येक folder मा सम्बन्धित form, register, review र history राखिएको छ। एउटै screen मा सबै section खोजिरहनु पर्दैन।</p></div><span class="rounded-lg border border-cyan-300/20 bg-cyan-300/10 px-3 py-2 text-[10px] font-bold text-cyan-100">14 WORKSPACES</span></div></div><div class="grid gap-2 rounded-xl border border-white/10 bg-slate-950/60 p-3 sm:grid-cols-2 lg:grid-cols-4"><div class="flex gap-2 rounded-lg bg-white/5 p-2"><span class="text-xs font-black text-cyan-300">01</span><span><b class="block text-xs text-slate-100">Payment verify</b><small class="text-[10px] text-slate-400">Gateway बाट प्रमाणित अवस्था</small></span></div><div class="flex gap-2 rounded-lg bg-white/5 p-2"><span class="text-xs font-black text-cyan-300">02</span><span><b class="block text-xs text-slate-100">Cases &amp; control</b><small class="text-[10px] text-slate-400">Refund, dispute र approval</small></span></div><div class="flex gap-2 rounded-lg bg-white/5 p-2"><span class="text-xs font-black text-cyan-300">03</span><span><b class="block text-xs text-slate-100">Reconcile &amp; account</b><small class="text-[10px] text-slate-400">Settlement र ledger review</small></span></div><div class="flex gap-2 rounded-lg bg-white/5 p-2"><span class="text-xs font-black text-cyan-300">04</span><span><b class="block text-xs text-slate-100">Payout &amp; audit</b><small class="text-[10px] text-slate-400">Evidence सहित payout record</small></span></div></div><div class="mb-3 grid gap-2 rounded-xl border border-cyan-400/20 bg-slate-950/70 p-3 sm:grid-cols-[minmax(0,1fr)_auto]" id="nsewa-pay-folder-tools">
@@ -3058,7 +2978,7 @@ body.nsewa-ceo-standalone #ceo-layout-access-modal{z-index:220!important}
   };
   if (typeof window.closeModal === 'function' && !window.closeModal.__ceoHubWrapped) {
     const originalCloseModal = window.closeModal;
-    const wrappedCloseModal = function(id){ originalCloseModal(id); if(['ceo-layout-studio','ceo-theme-studio','ceo-security-studio'].includes(id) && window.hasVerifiedCeoLayoutSession()) { document.getElementById('ceo-layout-hub')?.classList.remove('hidden'); } };
+    const wrappedCloseModal = function(id){ originalCloseModal(id); if(['ceo-layout-studio','ceo-security-studio'].includes(id) && window.hasVerifiedCeoLayoutSession()) { document.getElementById('ceo-layout-hub')?.classList.remove('hidden'); } };
     wrappedCloseModal.__ceoHubWrapped = true; window.closeModal = wrappedCloseModal;
   }
   window.openCeoLayoutAccess = function(){
@@ -3145,9 +3065,8 @@ body.nsewa-ceo-standalone #ceo-layout-access-modal{z-index:220!important}
     // Keep the verified Dashboard visible after explaining the supported deployment path.
     if(tool==='code'){await openCodeEditor();document.getElementById('ceo-layout-hub')?.classList.remove('hidden');return;}
     document.getElementById('ceo-layout-hub')?.classList.add('hidden');
-    const modalId=tool==='theme'?'ceo-theme-studio':tool==='security'?'ceo-security-studio':tool==='layout'?'ceo-layout-studio':'';
+    const modalId=tool==='security'?'ceo-security-studio':tool==='layout'?'ceo-layout-studio':'';
     if(tool==='layout')openLayoutStudio('advanced');
-    else if(tool==='theme')openThemeStudio();
     else if(tool==='security')openSecurityStudio();
     const modal=modalId&&document.getElementById(modalId);
     if(modal){modal.classList.remove('hidden');modal.classList.add('flex');modal.style.zIndex='1200';}
@@ -3169,7 +3088,7 @@ body.nsewa-ceo-standalone #ceo-layout-access-modal{z-index:220!important}
     const p=document.getElementById('ceo-layout-password');if(p)p.value='';const u=document.getElementById('ceo-layout-username');if(u)u.value='';const em=document.getElementById('ceo-layout-email');if(em)em.value='';const gate=document.getElementById('entry-gate');if(gate)gate.classList.remove('hidden');
   };
   window.downloadCeoLayoutBackup=function(){
-    const backup={product:'Nepali Sewa Layout Control',createdAt:new Date().toISOString(),notice:'Local browser settings only; not a full website/server backup.',layout:JSON.parse(localStorage.getItem('nsewa-layout')||'{}'),theme:localStorage.getItem('nsewa-theme')||'dhaka',language:localStorage.getItem('nsewa-language')||'ne',darkMode:localStorage.getItem('nsewa-dark-mode')||'off'};
+    const backup={product:'Nepali Sewa Layout Control',createdAt:new Date().toISOString(),notice:'Local browser settings only; not a full website/server backup.',layout:JSON.parse(localStorage.getItem('nsewa-layout')||'{}'),language:localStorage.getItem('nsewa-language')||'ne',darkMode:localStorage.getItem('nsewa-dark-mode')||'off'};
     const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='nepali-sewa-layout-backup.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
   };
   document.addEventListener('keydown',e=>{if(e.key==='Enter' && document.activeElement?.id==='ceo-layout-email'){e.preventDefault();window.sendCeoLayoutOtp();}if(e.key==='Enter' && document.activeElement?.id==='ceo-layout-otp'){e.preventDefault();window.verifyCeoLayoutOtp();}if(e.key==='Escape'){const a=document.getElementById('ceo-layout-access-modal');if(a&&!a.classList.contains('hidden'))closeCeoLayoutAccess();}});
@@ -3192,47 +3111,269 @@ button[aria-label="बन्द"]:hover,button[aria-label="बन्द गर�
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
-const ANALYTICS_SQL=`create table if not exists public.website_analytics_events (
-  id bigint generated by default as identity primary key,
-  event_type text not null check (event_type in ('page_view','search')),
-  visitor_id text not null check (length(visitor_id) between 16 and 80),
+const ANALYTICS_SQL=`BEGIN;
+
+-- Preflight: fail early with a useful message instead of creating a partial setup.
+DO $$
+BEGIN
+  IF to_regclass('public.profiles') IS NULL THEN
+    RAISE EXCEPTION 'Analytics setup stopped: public.profiles table was not found.';
+  END IF;
+  IF to_regprocedure('public.nsewa_payment_is_ceo()') IS NULL THEN
+    RAISE EXCEPTION 'Analytics setup stopped: public.nsewa_payment_is_ceo() is missing. Install/verify the CEO membership security function first.';
+  END IF;
+END $$;
+
+CREATE TABLE IF NOT EXISTS public.website_analytics_events (
+  id bigint GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  source text NOT NULL DEFAULT 'public_site',
+  event_type text NOT NULL,
+  visitor_id text NOT NULL,
   search_term text,
-  created_at timestamptz not null default now(),
-  constraint website_analytics_search_term_length check (search_term is null or length(search_term)<=120)
+  page_path text,
+  referrer_host text,
+  entity_id text,
+  created_at timestamptz NOT NULL DEFAULT now()
 );
-create index if not exists website_analytics_events_created_at_idx on public.website_analytics_events(created_at desc);
-create index if not exists website_analytics_events_type_idx on public.website_analytics_events(event_type);
-alter table public.website_analytics_events enable row level security;
-drop policy if exists "public can record website analytics" on public.website_analytics_events;
-create policy "public can record website analytics" on public.website_analytics_events for insert to anon,authenticated with check (event_type in ('page_view','search') and length(visitor_id) between 16 and 80 and (search_term is null or length(search_term)<=120));
-grant insert on public.website_analytics_events to anon,authenticated;
-grant usage,select on sequence public.website_analytics_events_id_seq to anon,authenticated;
-create or replace function public.nsewa_ceo_analytics_summary(p_period text default 'day') returns jsonb language plpgsql security definer set search_path='' as $$
-declare v_start timestamptz; v_step interval; v_slots integer; v_users bigint; v_views bigint; v_visitors bigint; v_searches bigint; v_top jsonb; v_series jsonb;
-begin
- if coalesce(auth.jwt()->'app_metadata'->>'role','') <> 'ceo' or not public.nsewa_payment_is_ceo() then raise exception 'CEO access required'; end if;
- if p_period is null or p_period not in ('day','week','month','year') then raise exception 'Invalid period'; end if;
- v_start:=case p_period when 'day' then date_trunc('day',now()) when 'week' then date_trunc('day',now())-interval '6 days' when 'month' then date_trunc('day',now())-interval '29 days' else date_trunc('month',now())-interval '11 months' end;
- v_step:=case p_period when 'day' then interval '1 hour' when 'year' then interval '1 month' else interval '1 day' end;
- v_slots:=case p_period when 'day' then 24 when 'week' then 7 when 'month' then 30 else 12 end;
- select count(*) into v_users from public.profiles;
- select count(*) filter(where event_type='page_view'),count(distinct visitor_id),count(*) filter(where event_type='search') into v_views,v_visitors,v_searches from public.website_analytics_events where created_at>=v_start;
- select coalesce(jsonb_agg(jsonb_build_object('term',q.search_term,'count',q.n) order by q.n desc),'[]'::jsonb) into v_top from (select lower(trim(search_term)) search_term,count(*) n from public.website_analytics_events where event_type='search' and created_at>=v_start and nullif(trim(search_term),'') is not null group by lower(trim(search_term)) order by count(*) desc limit 10) q;
- select coalesce(jsonb_agg(jsonb_build_object('label',to_char(b.bucket_start,case when p_period='day' then 'HH24:00' when p_period='year' then 'Mon YY' else 'DD Mon' end),'views',coalesce(e.n,0)) order by b.bucket_start),'[]'::jsonb) into v_series from (select generate_series(v_start,v_start+(v_slots-1)*v_step,v_step) bucket_start) b left join (select date_bin(v_step,created_at,v_start) bucket_start,count(*) n from public.website_analytics_events where event_type='page_view' and created_at>=v_start group by 1) e using(bucket_start);
- return jsonb_build_object('total_users',v_users,'page_views',v_views,'unique_visitors',v_visitors,'search_count',v_searches,'top_searches',v_top,'series',v_series,'period',p_period,'generated_at',now());
-end; $$;
-revoke all on function public.nsewa_ceo_analytics_summary(text) from public;
-grant execute on function public.nsewa_ceo_analytics_summary(text) to authenticated;`;
-let period='day';let loading=false;
+
+-- Existing records are deliberately classified as legacy, never silently counted as public traffic.
+-- Legacy rows retain their existing visitor IDs and historical search_term values;
+-- stricter event validation applies only to new public_site rows.
+ALTER TABLE public.website_analytics_events ADD COLUMN IF NOT EXISTS source text NOT NULL DEFAULT 'legacy';
+ALTER TABLE public.website_analytics_events ADD COLUMN IF NOT EXISTS search_term text;
+ALTER TABLE public.website_analytics_events ADD COLUMN IF NOT EXISTS page_path text;
+ALTER TABLE public.website_analytics_events ADD COLUMN IF NOT EXISTS referrer_host text;
+ALTER TABLE public.website_analytics_events ADD COLUMN IF NOT EXISTS entity_id text;
+
+-- Replace the known legacy event-type constraint so the new event taxonomy is accepted.
+ALTER TABLE public.website_analytics_events DROP CONSTRAINT IF EXISTS website_analytics_events_event_type_check;
+ALTER TABLE public.website_analytics_events ADD CONSTRAINT website_analytics_events_event_type_check
+  CHECK (event_type IN ('page_view','search','product_view','product_click','add_to_cart','checkout_started','order_completed'));
+
+ALTER TABLE public.website_analytics_events DROP CONSTRAINT IF EXISTS website_analytics_source_check;
+ALTER TABLE public.website_analytics_events ADD CONSTRAINT website_analytics_source_check
+  CHECK (source IN ('public_site','legacy'));
+ALTER TABLE public.website_analytics_events DROP CONSTRAINT IF EXISTS website_analytics_search_term_length;
+ALTER TABLE public.website_analytics_events ADD CONSTRAINT website_analytics_search_term_length
+  CHECK (source='legacy' OR search_term IS NULL OR length(search_term) BETWEEN 1 AND 120);
+ALTER TABLE public.website_analytics_events DROP CONSTRAINT IF EXISTS website_analytics_page_path_check;
+ALTER TABLE public.website_analytics_events ADD CONSTRAINT website_analytics_page_path_check
+  CHECK (page_path IS NULL OR (length(page_path) <= 240 AND left(page_path,1)='/' AND position('?' IN page_path)=0 AND position('#' IN page_path)=0));
+ALTER TABLE public.website_analytics_events DROP CONSTRAINT IF EXISTS website_analytics_referrer_host_check;
+ALTER TABLE public.website_analytics_events ADD CONSTRAINT website_analytics_referrer_host_check
+  CHECK (referrer_host IS NULL OR length(referrer_host) <= 180);
+ALTER TABLE public.website_analytics_events DROP CONSTRAINT IF EXISTS website_analytics_entity_id_check;
+ALTER TABLE public.website_analytics_events ADD CONSTRAINT website_analytics_entity_id_check
+  CHECK (entity_id IS NULL OR length(entity_id) <= 120);
+-- Preserve the existing 16-80 character visitor ID contract. Do not impose a
+-- UUID/hex format on legacy IDs; existing production data includes other 36-char IDs.
+ALTER TABLE public.website_analytics_events DROP CONSTRAINT IF EXISTS website_analytics_visitor_id_format_check;
+ALTER TABLE public.website_analytics_events DROP CONSTRAINT IF EXISTS website_analytics_events_visitor_id_check;
+ALTER TABLE public.website_analytics_events ADD CONSTRAINT website_analytics_events_visitor_id_check
+  CHECK (length(visitor_id) BETWEEN 16 AND 80);
+ALTER TABLE public.website_analytics_events DROP CONSTRAINT IF EXISTS website_analytics_search_event_check;
+ALTER TABLE public.website_analytics_events ADD CONSTRAINT website_analytics_search_event_check
+  CHECK (source='legacy' OR ((event_type='search' AND nullif(btrim(search_term),'') IS NOT NULL) OR (event_type<>'search' AND search_term IS NULL)));
+
+CREATE INDEX IF NOT EXISTS website_analytics_events_created_at_idx
+  ON public.website_analytics_events(created_at DESC);
+CREATE INDEX IF NOT EXISTS website_analytics_events_source_created_idx
+  ON public.website_analytics_events(source,created_at DESC,event_type);
+CREATE INDEX IF NOT EXISTS website_analytics_events_type_created_idx
+  ON public.website_analytics_events(event_type,created_at DESC);
+CREATE INDEX IF NOT EXISTS website_analytics_events_page_path_idx
+  ON public.website_analytics_events(page_path) WHERE event_type='page_view';
+CREATE INDEX IF NOT EXISTS website_analytics_events_entity_idx
+  ON public.website_analytics_events(entity_id) WHERE entity_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS website_analytics_events_search_term_idx
+  ON public.website_analytics_events(search_term) WHERE event_type='search';
+CREATE INDEX IF NOT EXISTS website_analytics_events_visitor_idx
+  ON public.website_analytics_events(visitor_id,created_at DESC) WHERE event_type='page_view';
+
+ALTER TABLE public.website_analytics_events ENABLE ROW LEVEL SECURITY;
+
+-- Remove the previous known policy. The restrictive policy below also prevents any
+-- other permissive INSERT policy from bypassing analytics validation.
+DROP POLICY IF EXISTS "public can record website analytics" ON public.website_analytics_events;
+DROP POLICY IF EXISTS "nsewa analytics insert permissive" ON public.website_analytics_events;
+DROP POLICY IF EXISTS "nsewa analytics insert validation" ON public.website_analytics_events;
+CREATE POLICY "nsewa analytics insert permissive"
+  ON public.website_analytics_events AS PERMISSIVE FOR INSERT TO anon,authenticated
+  WITH CHECK (true);
+CREATE POLICY "nsewa analytics insert validation"
+  ON public.website_analytics_events AS RESTRICTIVE FOR INSERT TO anon,authenticated
+  WITH CHECK (
+    source='public_site'
+    AND event_type IN ('page_view','search','product_view','product_click','add_to_cart','checkout_started','order_completed')
+    AND length(visitor_id) BETWEEN 16 AND 80
+    AND (search_term IS NULL OR length(search_term) BETWEEN 1 AND 120)
+    AND (page_path IS NULL OR (length(page_path)<=240 AND left(page_path,1)='/' AND position('?' IN page_path)=0 AND position('#' IN page_path)=0))
+    AND (referrer_host IS NULL OR length(referrer_host)<=180)
+    AND (entity_id IS NULL OR length(entity_id)<=120)
+    AND ((event_type='search' AND nullif(btrim(search_term),'') IS NOT NULL) OR (event_type<>'search' AND search_term IS NULL))
+    AND (event_type<>'page_view' OR page_path IS NOT NULL)
+    AND (event_type NOT IN ('product_view','product_click','add_to_cart','checkout_started','order_completed') OR nullif(btrim(entity_id),'') IS NOT NULL)
+  );
+
+-- No client-side read, update, or delete access. Only the event fields are insertable.
+REVOKE ALL ON TABLE public.website_analytics_events FROM PUBLIC,anon,authenticated;
+GRANT INSERT (source,event_type,visitor_id,search_term,page_path,referrer_host,entity_id)
+  ON TABLE public.website_analytics_events TO anon,authenticated;
+
+-- Discover the actual identity/serial sequence rather than assuming its generated name.
+DO $$
+DECLARE v_seq text;
+BEGIN
+  v_seq := pg_get_serial_sequence('public.website_analytics_events','id');
+  IF v_seq IS NULL THEN
+    RAISE EXCEPTION 'Analytics setup stopped: website_analytics_events.id has no identity/serial sequence.';
+  END IF;
+  EXECUTE format('REVOKE ALL ON SEQUENCE %s FROM PUBLIC,anon,authenticated',v_seq::regclass);
+  EXECUTE format('GRANT USAGE ON SEQUENCE %s TO anon,authenticated',v_seq::regclass);
+END $$;
+
+COMMENT ON TABLE public.website_analytics_events IS
+  'Mero Sewa website analytics. Public inserts only; raw IPs and direct personal identifiers are not collected.';
+
+CREATE OR REPLACE FUNCTION public.nsewa_ceo_analytics_summary(p_period text DEFAULT 'day')
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path=''
+AS $$
+DECLARE
+  v_start timestamptz; v_step interval; v_slots integer;
+  v_users bigint; v_views bigint; v_visitors bigint; v_searches bigint; v_product_events bigint;
+  v_top_searches jsonb; v_top_pages jsonb; v_top_referrers jsonb; v_top_products jsonb; v_event_breakdown jsonb; v_series jsonb; v_last_event timestamptz;
+BEGIN
+  -- Match the frontend's case-insensitive app_metadata check and require active CEO membership too.
+  IF lower(coalesce(auth.jwt()->'app_metadata'->>'role','')) <> 'ceo'
+     OR auth.uid() IS NULL
+     OR NOT public.nsewa_payment_is_ceo() THEN
+    RAISE EXCEPTION 'CEO access required' USING ERRCODE='42501';
+  END IF;
+  IF p_period IS NULL OR p_period NOT IN ('day','week','month','year') THEN
+    RAISE EXCEPTION 'Invalid period';
+  END IF;
+
+  v_start := CASE p_period
+    WHEN 'day' THEN date_trunc('day',now())
+    WHEN 'week' THEN date_trunc('day',now())-interval '6 days'
+    WHEN 'month' THEN date_trunc('day',now())-interval '29 days'
+    ELSE date_trunc('month',now())-interval '11 months' END;
+  v_step := CASE p_period WHEN 'day' THEN interval '1 hour' WHEN 'year' THEN interval '1 month' ELSE interval '1 day' END;
+  v_slots := CASE p_period WHEN 'day' THEN 24 WHEN 'week' THEN 7 WHEN 'month' THEN 30 ELSE 12 END;
+
+  SELECT count(*) INTO v_users FROM public.profiles;
+  SELECT count(*) FILTER(WHERE event_type='page_view'),
+         count(DISTINCT visitor_id) FILTER(WHERE event_type='page_view'),
+         count(*) FILTER(WHERE event_type='search'),
+         count(*) FILTER(WHERE event_type IN ('product_view','product_click','add_to_cart','checkout_started','order_completed')),
+         max(created_at)
+    INTO v_views,v_visitors,v_searches,v_product_events,v_last_event
+    FROM public.website_analytics_events
+   WHERE source='public_site' AND created_at>=v_start;
+
+  SELECT coalesce(jsonb_agg(jsonb_build_object('term',q.term,'count',q.n) ORDER BY q.n DESC),'[]'::jsonb)
+    INTO v_top_searches FROM (
+      SELECT lower(trim(search_term)) term,count(*) n
+        FROM public.website_analytics_events
+       WHERE source='public_site' AND event_type='search' AND created_at>=v_start AND nullif(trim(search_term),'') IS NOT NULL
+       GROUP BY lower(trim(search_term)) ORDER BY count(*) DESC LIMIT 10
+    ) q;
+  SELECT coalesce(jsonb_agg(jsonb_build_object('path',q.page_path,'views',q.n) ORDER BY q.n DESC),'[]'::jsonb)
+    INTO v_top_pages FROM (
+      SELECT page_path,count(*) n FROM public.website_analytics_events
+       WHERE source='public_site' AND event_type='page_view' AND created_at>=v_start AND page_path IS NOT NULL
+       GROUP BY page_path ORDER BY count(*) DESC LIMIT 10
+    ) q;
+  SELECT coalesce(jsonb_agg(jsonb_build_object('host',q.referrer_host,'page_views',q.n) ORDER BY q.n DESC),'[]'::jsonb)
+    INTO v_top_referrers FROM (
+      SELECT referrer_host,count(*) n FROM public.website_analytics_events
+       WHERE source='public_site' AND event_type='page_view' AND created_at>=v_start AND referrer_host IS NOT NULL
+       GROUP BY referrer_host ORDER BY count(*) DESC LIMIT 10
+    ) q;
+  SELECT coalesce(jsonb_agg(jsonb_build_object('entity_id',q.entity_id,'actions',q.n) ORDER BY q.n DESC),'[]'::jsonb)
+    INTO v_top_products FROM (
+      SELECT entity_id,count(*) n FROM public.website_analytics_events
+       WHERE source='public_site' AND event_type IN ('product_view','product_click','add_to_cart','checkout_started','order_completed')
+         AND created_at>=v_start AND entity_id IS NOT NULL
+       GROUP BY entity_id ORDER BY count(*) DESC LIMIT 10
+    ) q;
+  SELECT coalesce(jsonb_agg(jsonb_build_object('event_type',q.event_type,'count',q.n) ORDER BY q.n DESC),'[]'::jsonb)
+    INTO v_event_breakdown FROM (
+      SELECT event_type,count(*) n FROM public.website_analytics_events
+       WHERE source='public_site' AND created_at>=v_start
+       GROUP BY event_type ORDER BY count(*) DESC
+    ) q;
+  SELECT coalesce(jsonb_agg(jsonb_build_object(
+      'label',to_char(b.bucket_start,CASE WHEN p_period='day' THEN 'HH24:00' WHEN p_period='year' THEN 'Mon YY' ELSE 'DD Mon' END),
+      'views',coalesce(e.n,0)) ORDER BY b.bucket_start),'[]'::jsonb)
+    INTO v_series
+    FROM (SELECT generate_series(v_start,v_start+(v_slots-1)*v_step,v_step) bucket_start) b
+    LEFT JOIN (
+      SELECT date_trunc(CASE WHEN p_period='day' THEN 'hour' WHEN p_period='year' THEN 'month' ELSE 'day' END,created_at) bucket_start,count(*) n
+        FROM public.website_analytics_events
+       WHERE source='public_site' AND event_type='page_view' AND created_at>=v_start
+       GROUP BY 1
+    ) e USING(bucket_start);
+
+  RETURN jsonb_build_object(
+    'total_users',v_users,'page_views',v_views,'unique_visitors',v_visitors,'search_count',v_searches,
+    'product_events',v_product_events,'top_searches',v_top_searches,'top_pages',v_top_pages,
+    'top_referrers',v_top_referrers,'top_products',v_top_products,'event_breakdown',v_event_breakdown,
+    'series',v_series,'last_event_at',v_last_event,'period',p_period,'generated_at',now()
+  );
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.nsewa_ceo_analytics_summary(text) FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.nsewa_ceo_analytics_summary(text) TO authenticated;
+
+COMMIT;
+`;
+let period='day',loading=false,pendingReload=false,lastData=null;
 function status(t,ok=false){const e=$('nsewa-analytics-status');if(e){e.textContent=t;e.className='text-xs '+(ok?'text-emerald-300':'text-amber-200');}}
-function visitorId(){let id=localStorage.getItem('nsewa-analytics-visitor');if(!id){const a=new Uint8Array(18);crypto.getRandomValues(a);id=Array.from(a,x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem('nsewa-analytics-visitor',id);}return id;}
-async function record(type,term){try{if(document.body.classList.contains('nsewa-ceo-standalone'))return;if(!window.nsewaSupabaseReady||!window.nsewaSupabase)return;if(!['page_view','search'].includes(type))return;const safeTerm=type==='search'?String(term||'').replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim().slice(0,120):null;await window.nsewaSupabase.from('website_analytics_events').insert({event_type:type,visitor_id:visitorId(),search_term:safeTerm||null});}catch(e){console.debug('Analytics event not recorded',e);}}
-function draw(data){$('nsewa-an-total-users').textContent=Number(data.total_users||0).toLocaleString('en-US');$('nsewa-an-page-views').textContent=Number(data.page_views||0).toLocaleString('en-US');$('nsewa-an-visitors').textContent=Number(data.unique_visitors||0).toLocaleString('en-US');$('nsewa-an-search-count').textContent=Number(data.search_count||0).toLocaleString('en-US');$('nsewa-an-page-caption').textContent=({day:'आज',week:'पछिल्लो ७ दिन',month:'पछिल्लो ३० दिन',year:'पछिल्लो १२ महिना'})[period];$('nsewa-an-period-label').textContent=({day:'आजको घण्टागत गतिविधि',week:'पछिल्लो ७ दिनको गतिविधि',month:'पछिल्लो ३० दिनको गतिविधि',year:'१२ महिनाको गतिविधि'})[period];const chart=$('nsewa-analytics-chart');chart.replaceChildren();const rows=Array.isArray(data.series)?data.series:[];const max=Math.max(1,...rows.map(x=>Number(x.views)||0));rows.forEach(r=>{const wrap=document.createElement('div');wrap.className='flex min-w-0 flex-1 flex-col items-center justify-end gap-1';wrap.title=(r.label||'')+': '+r.views+' views';const bar=document.createElement('div');bar.className='w-full max-w-7 rounded-t bg-gradient-to-t from-blue-700 to-cyan-300';bar.style.height=Math.max(3,(Number(r.views)||0)/max*150)+'px';bar.style.minHeight='3px';wrap.appendChild(bar);const label=document.createElement('span');label.className='w-full truncate text-center text-[9px] text-slate-400';label.textContent=r.label||'';wrap.appendChild(label);chart.appendChild(wrap);});const list=$('nsewa-an-top-searches');list.replaceChildren();const tops=Array.isArray(data.top_searches)?data.top_searches:[];if(!tops.length){const li=document.createElement('li');li.className='text-sm text-slate-400';li.textContent='यो अवधिमा खोजी तथ्याङ्क भेटिएन।';list.appendChild(li);}tops.forEach((x,i)=>{const li=document.createElement('li');li.className='flex items-center justify-between gap-2 rounded-lg bg-slate-900 px-3 py-2 text-sm';const t=document.createElement('span');t.className='min-w-0 truncate';t.textContent=(i+1)+'. '+x.term;const n=document.createElement('b');n.className='shrink-0 text-cyan-200';n.textContent=Number(x.count||0).toLocaleString();li.append(t,n);list.appendChild(li);});}
-window.nsewaSetAnalyticsPeriod=function(v){if(!['day','week','month','year'].includes(v))return;period=v;document.querySelectorAll('[data-analytics-period]').forEach(b=>{const on=b.dataset.analyticsPeriod===v;b.classList.toggle('bg-cyan-600',on);b.classList.toggle('border',!on);b.classList.toggle('border-white/20',!on);});window.nsewaLoadAnalytics();};
-window.nsewaLoadAnalytics=async function(){if(loading)return;if(!window.hasVerifiedCeoLayoutSession?.()){status('CEO session आवश्यक छ।');return;}if(!window.nsewaSupabaseReady||!window.nsewaSupabase){status('Supabase client उपलब्ध छैन।');return;}loading=true;status('वास्तविक analytics data लोड हुँदैछ…');try{await window.nsewaCeoBackend.requireCeo();const {data,error}=await window.nsewaSupabase.rpc('nsewa_ceo_analytics_summary',{p_period:period});if(error)throw error;if(!data)throw new Error('Analytics function ले data दिएन।');draw(data);status('Supabase बाट वास्तविक तथ्याङ्क सफलतापूर्वक लोड भयो।',true);}catch(e){status('Analytics SQL चलाइएको छैन वा CEO RLS अनुमति छैन: '+(e.message||'अज्ञात त्रुटि'));}finally{loading=false;}};
-window.nsewaCopyAnalyticsSql=async function(){try{await navigator.clipboard.writeText(ANALYTICS_SQL);status('SQL Copy भयो। Supabase SQL Editor मा Paste गरेर Run गर्नुहोस्।',true);}catch(_){$('nsewa-analytics-sql').focus();$('nsewa-analytics-sql').select();status('SQL चयन गरियो। Ctrl+C थिचेर Copy गर्नुहोस्।');}};
-window.nsewaDownloadAnalyticsSql=function(){const a=document.createElement('a');const u=URL.createObjectURL(new Blob([ANALYTICS_SQL],{type:'text/sql;charset=utf-8'}));a.href=u;a.download='mero-sewa-analytics-setup.sql';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
-document.addEventListener('DOMContentLoaded',()=>{const e=$('nsewa-analytics-sql');if(e)e.value=ANALYTICS_SQL;record('page_view');['ns-market-search','help-search'].forEach(id=>{const search=$(id);if(!search)return;let last='';const send=()=>{const q=search.value.trim().replace(/\s+/g,' ').slice(0,120);if(q&&q!==last){last=q;record('search',q);}};search.addEventListener('change',send);search.addEventListener('keydown',ev=>{if(ev.key==='Enter')send();});});});
+function fmt(v){return Number(v||0).toLocaleString('en-US');}
+function fillList(id,rows,labelKey,countKey,empty){const list=$(id);if(!list)return;list.replaceChildren();if(!Array.isArray(rows)||!rows.length){const li=document.createElement('li');li.className='text-sm text-slate-400';li.textContent=empty||'यो अवधिमा तथ्याङ्क भेटिएन।';list.appendChild(li);return;}rows.forEach((x,i)=>{const li=document.createElement('li');li.className='flex items-center justify-between gap-2 rounded-lg bg-slate-900 px-3 py-2 text-sm';const t=document.createElement('span');t.className='min-w-0 truncate';t.textContent=(i+1)+'. '+String(x[labelKey]??'—');const n=document.createElement('b');n.className='shrink-0 text-cyan-200';n.textContent=fmt(x[countKey]);li.append(t,n);list.appendChild(li);});}
+function clearAnalyticsView(){lastData=null;['nsewa-an-total-users','nsewa-an-page-views','nsewa-an-visitors','nsewa-an-search-count','nsewa-an-product-events'].forEach(id=>{const e=$(id);if(e)e.textContent='—';});['nsewa-an-top-searches','nsewa-an-top-pages','nsewa-an-top-referrers','nsewa-an-top-products','nsewa-an-event-breakdown'].forEach(id=>fillList(id,[], '', '', 'Data उपलब्ध छैन।'));const chart=$('nsewa-analytics-chart');if(chart){chart.replaceChildren();const p=document.createElement('p');p.className='m-auto text-sm text-slate-400';p.textContent='तथ्याङ्क लोड हुन बाँकी छ।';chart.appendChild(p);}const last=$('nsewa-an-last-event');if(last)last.textContent='अन्तिम event: —';}
+function draw(data,selectedPeriod){
+ const put=(id,v)=>{const e=$(id);if(e)e.textContent=v;};
+ put('nsewa-an-total-users',fmt(data.total_users));put('nsewa-an-page-views',fmt(data.page_views));put('nsewa-an-visitors',fmt(data.unique_visitors));put('nsewa-an-search-count',fmt(data.search_count));put('nsewa-an-product-events',fmt(data.product_events));
+ put('nsewa-an-page-caption',({day:'आज',week:'पछिल्लो ७ दिन',month:'पछिल्लो ३० दिन',year:'पछिल्लो १२ महिना'})[selectedPeriod]);
+ put('nsewa-an-period-label',({day:'आजको घण्टागत गतिविधि',week:'पछिल्लो ७ दिनको गतिविधि',month:'पछिल्लो ३० दिनको गतिविधि',year:'१२ महिनाको गतिविधि'})[selectedPeriod]);
+ const chart=$('nsewa-analytics-chart');if(chart){chart.replaceChildren();const rows=Array.isArray(data.series)?data.series:[];const max=Math.max(1,...rows.map(x=>Number(x.views)||0));rows.forEach(r=>{const wrap=document.createElement('div');wrap.className='flex min-w-0 flex-1 flex-col items-center justify-end gap-1';wrap.title=(r.label||'')+': '+fmt(r.views)+' views';const bar=document.createElement('div');bar.className='w-full max-w-7 rounded-t bg-gradient-to-t from-blue-700 to-cyan-300';bar.style.height=Math.max(3,(Number(r.views)||0)/max*150)+'px';bar.style.minHeight='3px';wrap.appendChild(bar);const label=document.createElement('span');label.className='w-full truncate text-center text-[9px] text-slate-400';label.textContent=r.label||'';wrap.appendChild(label);chart.appendChild(wrap);});}
+ fillList('nsewa-an-top-searches',data.top_searches,'term','count','यो अवधिमा search data भेटिएन।');
+ fillList('nsewa-an-top-pages',data.top_pages,'path','views','Page path data छैन।');
+ fillList('nsewa-an-top-referrers',data.top_referrers,'host','page_views','Referrer page-view data छैन।');
+ fillList('nsewa-an-top-products',data.top_products,'entity_id','actions','Product interaction data छैन।');
+ fillList('nsewa-an-event-breakdown',data.event_breakdown,'event_type','count','कुनै event भेटिएन।');
+ const last=$('nsewa-an-last-event');if(last)last.textContent='अन्तिम public-site event: '+(data.last_event_at?new Date(data.last_event_at).toLocaleString():'अहिलेसम्म event छैन');
+}
+window.nsewaSetAnalyticsPeriod=function(v){if(!['day','week','month','year'].includes(v))return;period=v;clearAnalyticsView();document.querySelectorAll('[data-analytics-period]').forEach(b=>{const on=b.dataset.analyticsPeriod===v;b.classList.toggle('bg-cyan-600',on);b.classList.toggle('border',!on);b.classList.toggle('border-white/20',!on);});window.nsewaLoadAnalytics();};
+window.nsewaLoadAnalytics=async function(){
+ if(loading){pendingReload=true;return;}
+ if(!window.hasVerifiedCeoLayoutSession?.()){clearAnalyticsView();status('CEO session आवश्यक छ।');return;}
+ if(!window.nsewaSupabaseReady||!window.nsewaSupabase){clearAnalyticsView();status('Supabase client उपलब्ध छैन।');return;}
+ loading=true;const requestedPeriod=period;clearAnalyticsView();status('Analytics data लोड हुँदैछ…');
+ try{
+  await window.nsewaCeoBackend.requireCeo();
+  const {data,error}=await window.nsewaSupabase.rpc('nsewa_ceo_analytics_summary',{p_period:requestedPeriod});
+  if(error)throw error;if(!data)throw new Error('Analytics function ले data दिएन।');if(!window.hasVerifiedCeoLayoutSession?.())throw new Error('CEO session expired');
+  if(requestedPeriod===period){lastData=data;draw(data,requestedPeriod);status('Database summary सफलतापूर्वक लोड भयो। Public-site tracking जोडिएको पुष्टि भने होइन।',true);}
+ }catch(e){if(requestedPeriod===period){clearAnalyticsView();status('Analytics SQL/function उपलब्ध छैन वा CEO अनुमति छैन: '+(e?.message||'अज्ञात त्रुटि'));}}
+ finally{loading=false;if(pendingReload){pendingReload=false;window.nsewaLoadAnalytics();}}
+};
+window.nsewaExportAnalyticsCsv=function(){
+ if(!lastData){status('CSV Export अघि Analytics data load गर्नुहोस्।');return;}
+ const rows=[['section','name','value'],['summary','period',lastData.period||period],['summary','generated_at',lastData.generated_at||''],['summary','last_event_at',lastData.last_event_at||''],['summary','registered_profiles',lastData.total_users],['summary','page_views',lastData.page_views],['summary','unique_visitors',lastData.unique_visitors],['summary','search_events',lastData.search_count],['summary','product_events',lastData.product_events]];
+ for(const x of lastData.series||[])rows.push(['traffic_series',x.label,x.views]);for(const x of lastData.top_searches||[])rows.push(['top_searches',x.term,x.count]);for(const x of lastData.top_pages||[])rows.push(['top_pages',x.path,x.views]);for(const x of lastData.top_referrers||[])rows.push(['top_referrers',x.host,x.page_views]);for(const x of lastData.top_products||[])rows.push(['top_products',x.entity_id,x.actions]);for(const x of lastData.event_breakdown||[])rows.push(['event_breakdown',x.event_type,x.count]);
+ const cell=v=>{let x=String(v??'');if(/^[=+@\-\t\r]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"';};
+ const csv=rows.map(r=>r.map(cell).join(',')).join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='mero-sewa-analytics-'+period+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+window.nsewaCopyAnalyticsSql=async function(){try{await navigator.clipboard.writeText(ANALYTICS_SQL);status('SQL Copy भयो। Supabase SQL Editor मा Paste गर्नुहोस्।',true);}catch(_){const e=$('nsewa-analytics-sql');if(e){e.focus();e.select();}status('SQL चयन गरियो। Ctrl+C थिचेर Copy गर्नुहोस्।');}};
+window.nsewaDownloadAnalyticsSql=function(){const a=document.createElement('a');const u=URL.createObjectURL(new Blob([ANALYTICS_SQL],{type:'text/sql;charset=utf-8'}));a.href=u;a.download='mero-sewa-analytics-setup.sql';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);};
+document.addEventListener('DOMContentLoaded',()=>{const e=$('nsewa-analytics-sql');if(e)e.value=ANALYTICS_SQL;});
 })();
 </script>
 <script>
@@ -3317,7 +3458,7 @@ document.addEventListener('DOMContentLoaded',()=>{const e=$('nsewa-analytics-sql
   const oldLogout=window.logoutUser;
   window.logoutUser=function(){
     try{window.nsewaCeoLayoutSessionVerified=false;}catch(_){}
-    ['ceo-settings-modal','ceo-security-studio','ceo-layout-studio','ceo-theme-studio','ceo-layout-hub','ceo-layout-access-modal'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.add('hidden');});
+    ['ceo-settings-modal','ceo-security-studio','ceo-layout-studio','ceo-layout-hub','ceo-layout-access-modal'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.add('hidden');});
     if(typeof oldLogout==='function')oldLogout();
     window.syncNsewaRoleVisibility();
   };
@@ -3883,7 +4024,7 @@ document.addEventListener('DOMContentLoaded',()=>{const e=$('nsewa-analytics-sql
           website_analytics_events, nsewa_marketplace_reports,
           nsewa_ceo_dashboard_state and audit_logs.
   Dashboard state keys: marketplace, ai_settings, layout_preferences,
-          theme_preferences, security_preferences.
+          security_preferences.
   Dashboard RPCs: nsewa_ceo_get_dashboard_state(text),
           nsewa_ceo_save_dashboard_state(text,jsonb,text), nsewa_is_ceo().
   Authorization: this page requires server-managed app_metadata.role='ceo'

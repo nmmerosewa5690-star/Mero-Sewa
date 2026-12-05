@@ -5309,6 +5309,7 @@ return {};
       pubCart.push({ id: p.id, title: p.title, price: unitPrice, qty: 1, max: p.stock_qty, img: p.image_url || '' });
     }
     updateCartCounter();
+    if (typeof window.nsewaAnalyticsTrack === 'function') window.nsewaAnalyticsTrack('add_to_cart', { entity_id: prodId });
     showV15Toast(p.title + ' कार्टमा थपियो');
   };
 
@@ -5334,6 +5335,7 @@ return {};
     var p = pubProducts.find(function(x) { return x.id === prodId; });
     if (!p) return;
     trackInterest('view', p);
+    if (typeof window.nsewaAnalyticsTrack === 'function') { window.nsewaAnalyticsTrack('product_click', { entity_id: prodId }); window.nsewaAnalyticsTrack('product_view', { entity_id: prodId }); }
     var old = document.getElementById('nsewa-pub-qv');
     if (old) old.remove();
 
@@ -5383,6 +5385,7 @@ return {};
 
   // दायाँबाट खुल्ने Sliding Side-Cart Drawer
   window.openPubCheckoutModal = function() {
+    if (Array.isArray(pubCart) && pubCart.length && typeof window.nsewaAnalyticsTrack === 'function') { pubCart.forEach(function(item) { if (item && item.id != null) window.nsewaAnalyticsTrack('checkout_started', { entity_id: String(item.id) }); }); }
     var old = document.getElementById('nsewa-pub-checkout-modal');
     if (old) old.remove();
 
@@ -5517,7 +5520,7 @@ return {};
   window.nsewaSetPubSearch = function(query) {
     activePubSearch = String(query == null ? '' : query).trim().toLocaleLowerCase();
     window.__nsewaActiveMarketSearch = activePubSearch;
-    if (activePubSearch.length >= 2) trackInterestSearch(activePubSearch);
+    if (activePubSearch.length >= 2) { trackInterestSearch(activePubSearch); if (typeof window.nsewaAnalyticsTrack === 'function') window.nsewaAnalyticsTrack('search', { search_term: activePubSearch }); }
     loadPublicStorefront();
     return true;
   };
@@ -7392,6 +7395,103 @@ body.nsewa-user-menu-open{
   }
   window.addEventListener('nsewa:supabase-ready',loadPublished);
   if(window.nsewaSupabaseReady&&window.nsewaSupabase)loadPublished();
+})();
+</script>
+
+
+<!-- Mero-Sewa public website analytics tracking -->
+<script id="nsewa-public-analytics-tracking">
+(function () {
+  'use strict';
+  if (window.__nsewaPublicAnalyticsInstalled) return;
+  window.__nsewaPublicAnalyticsInstalled = true;
+
+  var STORAGE_KEY = 'nsewa_public_analytics_visitor_v1';
+  var pending = [];
+  var client = function () { return window.nsewaSupabaseReady && window.nsewaSupabase && typeof window.nsewaSupabase.from === 'function' ? window.nsewaSupabase : null; };
+
+  function makeVisitorId() {
+    try {
+      if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID().toLowerCase();
+    } catch (_) {}
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+      var r = Math.random() * 16 | 0;
+      return (c === 'x' ? r : (r & 3 | 8)).toString(16);
+    });
+  }
+  function visitorId() {
+    try {
+      var value = localStorage.getItem(STORAGE_KEY);
+      if (value && value.length >= 16 && value.length <= 80) return value;
+      value = makeVisitorId();
+      localStorage.setItem(STORAGE_KEY, value);
+      return value;
+    } catch (_) { return makeVisitorId(); }
+  }
+  function pagePath() {
+    var value = String(location.pathname || '/').split('?')[0].split('#')[0];
+    if (!value || value.charAt(0) !== '/') value = '/';
+    return value.slice(0, 240);
+  }
+  function referrerHost() {
+    try {
+      if (!document.referrer) return null;
+      var host = new URL(document.referrer).hostname.toLowerCase();
+      return host && host !== location.hostname.toLowerCase() ? host.slice(0, 180) : null;
+    } catch (_) { return null; }
+  }
+  function validSearchTerm(value) {
+    var term = String(value == null ? '' : value).trim().slice(0, 120);
+    // Avoid recording likely email addresses or phone numbers as search analytics.
+    if (term.length < 1 || /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(term) || /(?:\+?\d[\d\s().-]{6,}\d)/.test(term)) return null;
+    return term;
+  }
+  function insertRow(row) {
+    var sb = client();
+    if (!sb) { pending.push(row); return; }
+    try {
+      sb.from('website_analytics_events').insert(row).then(function (result) {
+        if (result && result.error) console.warn('[Mero-Sewa Analytics] Event not recorded:', result.error.message);
+      }).catch(function (error) { console.warn('[Mero-Sewa Analytics] Event not recorded:', error && error.message ? error.message : error); });
+    } catch (error) { console.warn('[Mero-Sewa Analytics] Event not recorded:', error); }
+  }
+  function track(eventType, details) {
+    var allowed = ['page_view', 'search', 'product_view', 'product_click', 'add_to_cart', 'checkout_started'];
+    if (allowed.indexOf(eventType) === -1) return false;
+    details = details || {};
+    var row = {
+      source: 'public_site',
+      event_type: eventType,
+      visitor_id: visitorId(),
+      page_path: pagePath(),
+      referrer_host: referrerHost(),
+      search_term: null,
+      entity_id: null
+    };
+    if (eventType === 'search') {
+      row.search_term = validSearchTerm(details.search_term);
+      if (!row.search_term) return false;
+    }
+    if (['product_view', 'product_click', 'add_to_cart', 'checkout_started'].indexOf(eventType) !== -1) {
+      var id = String(details.entity_id == null ? '' : details.entity_id).trim().slice(0, 120);
+      if (!id) return false;
+      row.entity_id = id;
+    }
+    insertRow(row);
+    return true;
+  }
+  window.nsewaAnalyticsTrack = track;
+
+  function flush() {
+    if (!client() || !pending.length) return;
+    var batch = pending.splice(0, pending.length);
+    batch.forEach(insertRow);
+  }
+  window.addEventListener('nsewa:supabase-ready', flush);
+  flush();
+
+  // One page_view per full page load. SPA tab changes are not separate page views.
+  track('page_view');
 })();
 </script>
 

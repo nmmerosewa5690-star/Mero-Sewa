@@ -5196,8 +5196,14 @@ document.addEventListener('DOMContentLoaded', async function(){
               <label class="text-sm font-semibold">सम्पर्क फोन<input id="nsewa-wb-phone" maxlength="40" class="mt-1 w-full rounded-lg border p-2" /></label>
               <label class="text-sm font-semibold">सम्पर्क इमेल<input id="nsewa-wb-email" type="email" maxlength="120" class="mt-1 w-full rounded-lg border p-2" /></label>
               <label class="text-sm font-semibold sm:col-span-2">कार्यालय ठेगाना<input id="nsewa-wb-address" maxlength="180" class="mt-1 w-full rounded-lg border p-2" /></label><label class="text-sm font-semibold sm:col-span-2">Footer विशेषताहरू (प्रत्येक लाइनमा एउटा)<textarea id="nsewa-wb-footer-features" rows="4" class="mt-1 w-full rounded-lg border p-2"></textarea></label><label class="text-sm font-semibold sm:col-span-2">Footer प्रतिबद्धता<textarea id="nsewa-wb-commitment" rows="3" maxlength="500" class="mt-1 w-full rounded-lg border p-2"></textarea></label>
+              <div class="sm:col-span-2 mt-2 border-t pt-3"><h4 class="font-extrabold text-slate-800">मुख्य Banner (Homepage Hero)</h4><p class="mt-1 text-xs text-slate-500">मुख्य वेबसाइटको माथिल्लो Banner को Badge, शीर्षक, विवरण र फोटो यहीँबाट परिवर्तन हुन्छ।</p></div>
+              <label class="text-sm font-semibold">Banner Badge<input id="nsewa-wb-hero-badge" maxlength="100" class="mt-1 w-full rounded-lg border p-2" /></label>
+              <label class="text-sm font-semibold">Banner शीर्षक<input id="nsewa-wb-hero-title" maxlength="220" class="mt-1 w-full rounded-lg border p-2" /></label>
+              <label class="text-sm font-semibold sm:col-span-2">Banner विवरण<textarea id="nsewa-wb-hero-body" rows="3" maxlength="700" class="mt-1 w-full rounded-lg border p-2"></textarea></label>
+              <label class="text-sm font-semibold sm:col-span-2">Banner फोटो URL<input id="nsewa-wb-hero-image" maxlength="500" placeholder="https://..." class="mt-1 w-full rounded-lg border p-2" /></label>
+              <label class="text-sm font-semibold sm:col-span-2">Banner फोटो Upload (PNG/JPG/WebP/GIF, अधिकतम 8MB)<input id="nsewa-wb-hero-image-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="mt-1 block w-full rounded-lg border p-2 text-sm" /></label>
               <label class="text-sm font-semibold sm:col-span-2">Logo image URL<input id="nsewa-wb-logo" maxlength="500" placeholder="https://..." class="mt-1 w-full rounded-lg border p-2" /></label>
-              <label class="text-sm font-semibold sm:col-span-2">Logo upload (PNG/JPG/WebP, अधिकतम 8MB)<input id="nsewa-wb-logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="mt-1 block w-full rounded-lg border p-2 text-sm" /></label>
+              <label class="text-sm font-semibold sm:col-span-2">Logo upload (PNG/JPG/WebP/GIF, अधिकतम 8MB)<input id="nsewa-wb-logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="mt-1 block w-full rounded-lg border p-2 text-sm" /></label>
             </div>
           </section>
           <section id="nsewa-wb-nav" class="rounded-xl border bg-white p-4">
@@ -5245,7 +5251,8 @@ document.addEventListener('DOMContentLoaded', async function(){
   const $ = id => document.getElementById(id);
   const BUCKET = 'nsewa-website-media';
   const DEFAULT_CONTENT = {
-    site:{name:'नेपाली सेवा',tagline:'विश्वासिलो सेवा, आफ्नै नेपाली शैलीमा',phone:'+977 9769259661',email:'nmmerosewa5690@gmail.com',address:'न्यूरोड, काठमाडौँ, नेपाल',logoUrl:'',footerFeatures:['७७ वटै जिल्लामा प्राविधिक र बिक्रेताको पहुँच','नागरिकता र CV जाँच गरी OTP द्वारा स्वीकृति','नेपाली प्रयोगकर्ताका लागि डिजिटल सेवा र सहयोग'],commitment:'विश्वास, पारदर्शिता र गुणस्तरीय सेवामार्फत सबै नेपालीलाई एउटै डिजिटल सेवामञ्चमा जोड्ने हाम्रो लक्ष्य हो.'},
+    site:{name:'नेपाली सेवा',tagline:'नेपालको सेवा बजार, एउटै डिजिटल प्लेटफर्ममा!',phone:'+977 9769259661',email:'nmmerosewa5690@gmail.com',address:'न्यूरोड, काठमाडौँ, नेपाल',logoUrl:'',footerFeatures:['७७ वटै जिल्लामा प्राविधिक र बिक्रेताको पहुँच','नागरिकता र CV जाँच गरी OTP द्वारा स्वीकृति','ओरिजिनल सामानको बिक्रीमा ५% र वर्कर कमाइमा १०% कोष','नेपाली प्रयोगकर्ताका लागि डिजिटल सेवा र सहयोग'],commitment:'विश्वास, पारदर्शिता र गुणस्तरीय सेवामार्फत सबै नेपालीलाई एउटै डिजिटल सेवामञ्चमा जोड्ने हाम्रो लक्ष्य हो.'},
+    hero:{badge:'सुरक्षा र प्रमाणिकरणलाई प्राथमिकता',title:'हाम्रा लागि सबै सेवा, सामान र रोजगारीका अवसर — एउटै प्लेटफर्ममा!',body:'घरायसी सेवा, निर्माण, प्रविधि, कृषि, शिक्षा, स्वास्थ्य, यातायात, सामान किनबेच, रोजगारी र कामदार खोज्ने सुविधा — नेपालभर एउटै डिजिटल मञ्चमा खोज्नुहोस् र जोडिनुहोस्।',imageUrl:''},
     navigation:[
       {key:'home',label:'गृहपृष्ठ',visible:true},
       {key:'workers',label:'प्राविधिक (Workers)',visible:true},
@@ -5274,6 +5281,7 @@ document.addEventListener('DOMContentLoaded', async function(){
     const c=clone(DEFAULT_CONTENT);
     if(value && typeof value==='object' && !Array.isArray(value)){
       if(value.site)c.site={...c.site,...value.site};
+      if(value.hero && typeof value.hero==='object' && !Array.isArray(value.hero))c.hero={...c.hero,...value.hero};
       if(Array.isArray(value.navigation))c.navigation=value.navigation;
       if(Array.isArray(value.extraNavigation))c.extraNavigation=value.extraNavigation;
       if(Array.isArray(value.sections))c.sections=value.sections;
@@ -5361,6 +5369,7 @@ document.addEventListener('DOMContentLoaded', async function(){
       footerFeatures:safeText($('nsewa-wb-footer-features').value,1200).split(/\r?\n/).map(x=>x.trim()).filter(Boolean).slice(0,8),
       commitment:safeText($('nsewa-wb-commitment').value,500)
     };
+    c.hero={badge:safeText($('nsewa-wb-hero-badge').value,100),title:safeText($('nsewa-wb-hero-title').value,220),body:safeText($('nsewa-wb-hero-body').value,700),imageUrl:safeImageUrl($('nsewa-wb-hero-image').value)};
     c.navigation=Array.from($('nsewa-wb-primary-nav').children).map(row=>({key:row.dataset.navKey,label:safeText(readField(row,'label'),70),visible:!!row.querySelector('[data-field="visible"]')?.checked}));
     c.extraNavigation=Array.from($('nsewa-wb-extra-nav').children).map(row=>({label:safeText(readField(row,'label'),60),url:safeImageUrl(readField(row,'url'))})).filter(x=>x.label&&x.url);
     c.sections=Array.from($('nsewa-wb-section-list').querySelectorAll('article')).map(card=>{
@@ -5385,6 +5394,10 @@ document.addEventListener('DOMContentLoaded', async function(){
     $('nsewa-wb-logo').value=editorContent.site.logoUrl||'';
     $('nsewa-wb-footer-features').value=Array.isArray(editorContent.site.footerFeatures)?editorContent.site.footerFeatures.join('\n'):'';
     $('nsewa-wb-commitment').value=editorContent.site.commitment||'';
+    $('nsewa-wb-hero-badge').value=editorContent.hero.badge||'';
+    $('nsewa-wb-hero-title').value=editorContent.hero.title||'';
+    $('nsewa-wb-hero-body').value=editorContent.hero.body||'';
+    $('nsewa-wb-hero-image').value=editorContent.hero.imageUrl||'';
     $('nsewa-wb-theme').value=themeNames.includes(editorContent.layout.theme)?editorContent.layout.theme:'newari';
     $('nsewa-wb-font').value=editorContent.layout.fontScale||100;
     $('nsewa-wb-width').value=editorContent.layout.contentWidth||1280;
@@ -5450,19 +5463,29 @@ document.addEventListener('DOMContentLoaded', async function(){
       });
     }catch(e){root.textContent='इतिहास पढ्न सकिएन: '+(e.message||e);}
   }
+  let saveInProgress=false;
   async function saveDraft(publish=false){
+    if(saveInProgress)return;
+    const buttons=['nsewa-wb-save','nsewa-wb-save-bottom','nsewa-wb-publish','nsewa-wb-publish-bottom'].map($);
     try{
+      if(!editorClient||!editorUser?.id)throw new Error('CEO Supabase session उपलब्ध छैन। Website Builder पुनः खोल्नुहोस्।');
       if(publish&&!window.confirm('यो Website परिवर्तन सार्वजनिक वेबसाइटमा प्रकाशित गर्ने हो?'))return;
+      saveInProgress=true;buttons.forEach(b=>{if(b)b.disabled=true;});
       const c=collectForm();
       const {error}=await editorClient.from('nsewa_website_drafts').upsert({site_key:'main',content:c,updated_at:new Date().toISOString(),updated_by:editorUser.id},{onConflict:'site_key'});
       if(error)throw error;
-      if(!publish){status('Draft सुरक्षित भयो। सार्वजनिक वेबसाइटमा परिवर्तन देखाउन Publish गर्नुहोस्।','ok');return;}
+      if(!publish){status('Draft Supabase मा सुरक्षित भयो। सार्वजनिक वेबसाइटमा देखाउन Publish गर्नुहोस्।','ok');return;}
       const {data,error:pubError}=await editorClient.rpc('nsewa_publish_website_content');
       if(pubError)throw pubError;
-      publishedVersion=data;
-      $('nsewa-wb-version').textContent='प्रकाशित संस्करण: '+data+' · '+new Date().toLocaleString();
-      status('Publish सफल भयो। index.html ले नयाँ प्रकाशित सामग्री पढ्नेछ।','ok');
+      const {data:published,error:verifyError}=await editorClient.from('nsewa_website_published').select('version,published_at').eq('site_key','main').maybeSingle();
+      if(verifyError)throw verifyError;
+      if(!published||Number(published.version)!==Number(data))throw new Error('Publish RPC पछि Published table को version मिलेन; live update पुष्टि भएन।');
+      publishedVersion=published.version;
+      $('nsewa-wb-version').textContent='प्रकाशित संस्करण: '+published.version+' · '+new Date(published.published_at||Date.now()).toLocaleString();
+      await loadHistory();
+      status('Publish सफल भयो र Supabase Published row पुनःपढेर पुष्टि गरियो। Visitor ले Main Website refresh गर्दा नयाँ सामग्री देख्नेछ।','ok');
     }catch(e){status((publish?'Publish':'Draft Save')+' असफल: '+(e.message||e),'error');}
+    finally{saveInProgress=false;buttons.forEach(b=>{if(b)b.disabled=false;});}
   }
   function addSection(type='text'){
     editorContent.sections.push({type,title:type==='hero'?'नयाँ मुख्य Banner':'नयाँ Section',body:'यहाँ आफ्नो सामग्री लेख्नुहोस्।',imageUrl:'',ctaLabel:'',ctaTarget:'home',cards:[],visible:true});
@@ -5478,8 +5501,9 @@ document.addEventListener('DOMContentLoaded', async function(){
     $('nsewa-wb-reload').addEventListener('click',()=>loadDraft().catch(e=>status('Draft लोड भएन: '+e.message,'error')));
     $('nsewa-wb-history-refresh').addEventListener('click',()=>loadHistory());
     $('nsewa-wb-add-section').addEventListener('click',()=>addSection('text'));
-    $('nsewa-wb-add-link').addEventListener('click',()=>{editorContent.extraNavigation.push({label:'नयाँ Link',url:'https://'});renderExtraNav();});
+    $('nsewa-wb-add-link').addEventListener('click',()=>{if(editorContent.extraNavigation.length>=8){status('अधिकतम ८ वटा बाह्य मेनु लिंक राख्न मिल्छ।','error');return;}editorContent.extraNavigation.push({label:'नयाँ Link',url:'https://'});renderExtraNav();});
     $('nsewa-wb-logo-file').addEventListener('change',()=>uploadImage($('nsewa-wb-logo-file'),$('nsewa-wb-logo')));
+    $('nsewa-wb-hero-image-file').addEventListener('change',()=>uploadImage($('nsewa-wb-hero-image-file'),$('nsewa-wb-hero-image')));
     $('nsewa-wb-section-list').addEventListener('change',e=>{const row=e.target.closest('article');if(!row)return;const i=Number(row.dataset.index);if(!editorContent.sections[i])return;const fieldName=e.target.dataset.field;if(fieldName==='type')editorContent.sections[i].type=e.target.value;if(fieldName==='visible')editorContent.sections[i].visible=e.target.checked;});
   }
   window.nsewaOpenWebsiteBuilder=openBuilder;
